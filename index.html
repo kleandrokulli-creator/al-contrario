@@ -279,7 +279,7 @@ option{color:#26102e;background:#fff}
 <div id="word" aria-live="off"><span></span></div>
 <div id="calls"><button id="no">Passo</button><button id="yes">Giusta</button></div>
 <div class="extra" id="xw">
-  <div id="kind"><select id="cat" aria-label="Parole"></select><select id="pace" aria-label="Tempo"><option value="">60 secondi</option><option value="free">Senza tempo</option></select></div>
+  <div id="kind"><select id="cat" aria-label="Parole"></select><select id="pace" aria-label="Tempo"></select></div>
   <div id="tips"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Giusta</strong>inclina in giù</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11l8-8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Passo</strong>inclina in su</span></div></div>
   <p id="tap-tip"></p>
 </div>
@@ -614,9 +614,13 @@ const WORDS = {
   Oggetti: `Ombrello|Telecomando|Frigorifero|Lavatrice|Aspirapolvere|Asciugacapelli|Spazzolino|Carta igienica|Specchio|Forbici|Martello|Cacciavite|Scala|Candela|Lampadina|Sveglia|Orologio|Occhiali da sole|Zaino|Valigia|Portafoglio|Chiavi|Cuffie|Caricabatterie|Tastiera|Stampante|Macchina fotografica|Chitarra|Pianoforte|Tamburo|Pallone|Racchetta|Bicicletta|Monopattino|Casco|Skateboard|Aquilone|Dado|Puzzle|Libro|Matita|Gomma da cancellare|Colla|Cuscino|Coperta|Materasso|Divano|Forchetta|Moka|Pentola|Cavatappi|Grattugia|Stuzzicadenti|Rossetto|Ciabatte|Costume da bagno`
 };
 for (const k in WORDS) WORDS[k] = WORDS[k].split('|');
-const ALL = 'Un po\' di tutto', ROUND = 60, COUNT = 3, seen = new Set();
+const ALL = 'Un po\' di tutto', TIMES = [30, 60, 90, 120, 180, 0], COUNT = 3, seen = new Set();
 let round = {phase: 'ready'}, cat = ALL, tilt = false, level = false, askedTilt = false;   // phase: ready | count | guess | result
-let free = false;             // no clock: everyone has a phone on the forehead and asks yes-or-no questions
+let secs = 60;                // seconds in a round, one of TIMES
+let free = false;             // secs is 0, no clock: everyone has a phone on the forehead and asks yes-or-no questions
+const PACEKEY = KEY + '-tempo';
+function setPace(x) { secs = TIMES.includes(x) ? x : 60; free = !secs; }
+try { setPace(Number(localStorage.getItem(PACEKEY) ?? 60)); } catch {}
 const guessing = () => round.phase === 'count' || round.phase === 'guess';
 const right = () => round.list.filter(x => x.ok).length;
 function newWord() {
@@ -627,18 +631,18 @@ function newWord() {
 }
 // Countdown, last seconds and final buzzer in one file, started by the tap: iPhones let no sound start by itself later
 function roundSound() {
-  const sr = 22050, s = new Float32Array((COUNT + (free ? .5 : ROUND + 1.4)) * sr | 0);
+  const sr = 22050, s = new Float32Array((COUNT + (free ? .5 : secs + 1.4)) * sr | 0);
   const tone = (at, hz, len, vol) => { for (let i = 0, a = at * sr | 0, n = len * sr; i < n; i++) s[a + i] = vol * Math.sin(6.283 * hz * i / sr) * Math.min(1, i / 90, (n - i) / 400); };
   for (let i = 0; i < COUNT; i++) tone(i, 620, .14, .6);
   tone(COUNT, 930, .35, .6);
   if (free) return wav(s, sr);
-  for (let i = 5; i > 0; i--) tone(COUNT + ROUND - i, 1250, .08, .6);
-  tone(COUNT + ROUND, 185, 1.1, .5); for (let i = (COUNT + ROUND) * sr; i < s.length; i++) s[i] = Math.max(-.6, Math.min(.6, s[i] * 4));
+  for (let i = 5; i > 0; i--) tone(COUNT + secs - i, 1250, .08, .6);
+  tone(COUNT + secs, 185, 1.1, .5); for (let i = (COUNT + secs) * sr; i < s.length; i++) s[i] = Math.max(-.6, Math.min(.6, s[i] * 4));
   return wav(s, sr);
 }
 function startRound() {
   msg = ''; level = false;
-  round = {phase: 'count', n: COUNT, left: ROUND, list: [], word: '', flash: '', url: URL.createObjectURL(roundSound()), t0: performance.now(), timer: setInterval(beat, 100)};
+  round = {phase: 'count', n: COUNT, left: secs, list: [], word: '', flash: '', url: URL.createObjectURL(roundSound()), t0: performance.now(), timer: setInterval(beat, 100)};
   audio.src = round.url; speed(); audio.play().catch(() => {});
   try { round.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
   stayOn(); render(); arrive();
@@ -651,8 +655,8 @@ function beat() {
     return;
   }
   if (free) return;
-  if (t >= COUNT + ROUND) return endRound();
-  const left = Math.ceil(COUNT + ROUND - t);
+  if (t >= COUNT + secs) return endRound();
+  const left = Math.ceil(COUNT + secs - t);
   let news = left !== round.left; round.left = left;
   if (round.flash && performance.now() > round.until) { round.flash = ''; round.word = newWord(); news = true; }
   if (news) render();
@@ -981,7 +985,8 @@ addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
 $('yes').onclick = () => mark(true); $('no').onclick = () => mark(false);
 $('cat').append(...[ALL, ...Object.keys(WORDS)].map(c => el('option', {textContent: c, value: c}))); $('cat').onchange = e => { cat = e.target.value; };
-$('pace').onchange = e => { free = !!e.target.value; msg = ''; render(); };
+$('pace').append(...TIMES.map(x => el('option', {value: x, textContent: x ? x + ' secondi' : 'Senza tempo'}))); $('pace').value = secs;
+$('pace').onchange = e => { setPace(+e.target.value); try { localStorage.setItem(PACEKEY, secs); } catch {} msg = ''; render(); };
 $('many').append(...Array.from({length: HUES.length - 2}, (_, i) => el('label', {}, el('input', {type: 'radio', name: 'many', id: 'many-' + (i + 3), onchange: () => { form.n = i + 3; if (form.me >= form.n) form.me = -1; msg = ''; render(); }}), String(i + 3))));
 $('code').oninput = e => { form.code = e.target.value = e.target.value.replace(/\D/g, ''); msg = ''; if (form.code.length === 4) e.target.blur(); };
 $('room').onsubmit = e => { e.preventDefault(); $('code').blur(); };
