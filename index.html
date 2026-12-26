@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Al contrario</title>
-<meta name="description" content="Registra una frase, ascoltala al contrario e fai indovinare gli altri. Senza annunci.">
+<title>Giochini</title>
+<meta name="description" content="Giochi di gruppo da fare con un solo telefono, senza annunci: Al contrario e La bomba.">
 <meta name="theme-color" content="#ff7a2f" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#1f0a27" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Al contrario">
+<meta name="apple-mobile-web-app-title" content="Giochini">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ff7a2f;--ink:#26102e;--shell:#26102e;--shell2:#3b1d46;--btn:#26102e;--btnink:#fff;--soft:rgba(38,16,46,.14)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}}
+:root{color-scheme:light;--hi:#ffd83d;--onshell:#ffd83d;--bg:#ff7a2f;--ink:#26102e;--shell:#26102e;--shell2:#3b1d46;--btn:#26102e;--btnink:#fff;--soft:rgba(38,16,46,.14)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14);--onshell:#26102e}}
+:root[data-game=bomba]{--bg:#ffd83d;--hi:#ff7a2f}
+@media(prefers-color-scheme:dark){:root[data-game=bomba]{--bg:#1f0a27;--hi:#ffd83d}}
+:root[data-game=hub]{color-scheme:dark;--bg:#26102e;--ink:#fff;--soft:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -40,6 +43,7 @@ button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:10
 button:active{transform:translateY(1px)}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#title:focus-visible{outline:0}
 button.plain{background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 /* the deck: the big round button is what you do in this step */
 #slots{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;gap:8px}
@@ -50,7 +54,7 @@ button.plain{background:none;text-decoration:underline;text-underline-offset:4px
 #go{font-size:18px;min-width:120px}
 #go i{width:92px;height:92px;background:var(--btn);color:var(--btnink)}
 #go i svg{width:38px;height:38px}
-.slot.hot i{background:#ffd83d;color:#26102e}
+.slot.hot i{background:var(--hi);color:#26102e}
 .slot:disabled{opacity:.45}
 .recording #go i{animation:beat 1.1s infinite}
 @keyframes beat{50%{transform:scale(1.07)}}
@@ -66,14 +70,14 @@ button.plain{background:none;text-decoration:underline;text-underline-offset:4px
 #who{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #who button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;text-align:left}
 #who span,.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#who [aria-pressed=true]{background:#ffd83d;color:#26102e}
+#who [aria-pressed=true]{background:var(--hi);color:#26102e}
 b{font:400 22px "Dela Gothic One",Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 /* players and points */
 #people{display:grid;gap:10px}
 #players{display:grid;gap:8px}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(40px,auto) 48px;gap:6px;align-items:center;background:var(--soft);border-radius:16px;padding:6px}
 .pl.edit{grid-template-columns:minmax(0,1fr) auto auto}
-.pl.top{--ink:#26102e;--soft:rgba(38,16,46,.14);background:#ffd83d;color:#26102e}
+.pl.top{--ink:#26102e;--soft:rgba(38,16,46,.14);background:var(--hi);color:#26102e}
 .pl button{padding:8px 14px}.pl .pt{padding:0;font-size:26px;line-height:1}
 .pl .pt:disabled{opacity:.45}
 .name{font-weight:700;padding-left:10px}
@@ -85,18 +89,54 @@ input::placeholder{color:#6b5a72;opacity:1}
 footer{margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:var(--bg);z-index:1}
 #next{width:100%;min-height:60px;font-size:19px;overflow-wrap:anywhere}
 #next.main{background:var(--btn);color:var(--btnink)}
-.home header{justify-content:center;padding-top:8px}
-.home h1{font-size:clamp(34px,10vw,50px)}
-.home #tape{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
+.home header{justify-content:center;padding-top:8px;position:relative}
+.home #back{position:absolute;left:0}
+.home h1{font-size:clamp(28px,8.8vw,48px)}
+header h1{margin-right:auto}.home h1{margin-inline:auto}
+#back{display:grid;place-items:center;width:44px;min-height:44px;padding:0;flex:none}
+#back svg{width:22px;height:22px}
+/* the list of games */
+.hub header{padding-top:14px}.hub h1{font-size:clamp(40px,12vw,60px)}
+.hub #head{text-align:left}.hub h2{font:500 19px/1.4 Figtree,system-ui,sans-serif}
+#hub{display:grid;gap:14px;flex:1 0 auto;grid-auto-rows:minmax(170px,1fr);max-height:560px;padding:4px 0 20px}
+.hub footer{display:none}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:6px;border-radius:26px;padding:20px 14px 20px 22px;color:#26102e;text-decoration:none;overflow:hidden}
+.card strong{display:block;font:400 clamp(25px,7.6vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:8px}
+.card svg{width:100%;height:auto;display:block}
+.card:active{transform:scale(.985)}.card:focus-visible{outline-color:#fff}
+/* the bomb */
+#bomb{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:min(82vw,400px)}
+#syl{font-family:"Dela Gothic One",Figtree,sans-serif;fill:var(--onshell)}
+#burst{display:none}.boom #burst{display:block}.boom #whole,.end #spark{display:none}
+.lit #title{font-size:clamp(34px,11vw,54px)}
+.lit #go i{width:124px;height:124px}.lit #go i svg{width:54px;height:54px}.lit #go{font-size:20px;max-width:100%}.lit #go span{overflow-wrap:anywhere}
+.lit #slots{grid-template-columns:minmax(0,1fr)}.lit #left,.lit #right{display:none}
+.lit #whole{animation:beat .9s infinite;transform-origin:200px 215px}
+.lit #spark{animation:spark .18s infinite alternate;transform-origin:318px 44px}
+@keyframes spark{to{transform:scale(.62) rotate(24deg)}}
+.boom #burst{animation:burst .45s cubic-bezier(.2,1.6,.4,1);transform-origin:200px 190px}
+@keyframes burst{from{transform:scale(.2) rotate(-20deg)}}
+:root:has(.boom) body{animation:flash .5s}
+@keyframes flash{from{background:#fff}}
+#lives{width:100%;display:grid;gap:8px}
+#lives.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.life{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:6px 14px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700;text-align:left}
+.life span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.life[aria-pressed=true]{background:var(--hi);color:#26102e}
+.life.out{opacity:.5}
+.life i{display:flex;gap:3px;flex:none}.life i svg{width:20px;height:20px;fill:currentColor}.life i .no{opacity:.22}
+.two .life{padding-inline:10px}.two .life i{gap:1px}.two .life i svg{width:16px;height:16px}
+.name small{display:block;font-weight:500;font-size:14px}
+.home #tape,.home #bomb{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
 .home #say{min-height:0}
 @media(max-height:620px){main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
-#tape{min-height:64px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
-@media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i{animation:none}}
+#tape{min-height:64px}#bomb{min-height:90px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
+@media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
 </style>
 </head>
 <body>
 <main id="app">
-<header><h1>Al contrario</h1><button id="side"></button></header>
+<header><button id="back" aria-label="Torna ai giochi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="logo">Giochini</h1><button id="side"></button></header>
 <nav id="steps" aria-label="Passaggi del turno"></nav>
 <div id="head"><h2 id="title" tabindex="-1"></h2><p id="say" role="status"></p></div>
 
@@ -121,6 +161,25 @@ footer{margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:va
   </g>
 </svg>
 
+<svg id="bomb" viewBox="0 0 400 370" role="img" hidden>
+  <g id="whole">
+    <path d="M268 92C282 52 300 62 318 44" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="round"/>
+    <g id="spark"><path d="M318 4l9 25 25-9-13 23 23 13-26 5 4 26-20-17-17 20-1-26-26 3 20-17-17-20 26 4z" fill="#e3203f"/><circle cx="318" cy="45" r="11" fill="#fff"/></g>
+    <rect x="222" y="66" width="70" height="44" rx="9" fill="var(--shell2)" transform="rotate(27 257 88)"/>
+    <circle cx="190" cy="222" r="142" fill="var(--shell)"/>
+    <path d="M84 196a112 112 0 0 1 62-76" fill="none" stroke="var(--shell2)" stroke-width="17" stroke-linecap="round"/>
+    <text id="syl" x="190" y="222" text-anchor="middle" dominant-baseline="central"></text>
+  </g>
+  <g id="burst"><path id="burst1" fill="#e3203f"/><path id="burst2" fill="#ff7a2f"/><path id="burst3" fill="#fff"/></g>
+</svg>
+
+<div id="hub">
+  <a class="card" id="open-contrario" href="#contrario" style="background:#ff7a2f"><span><strong>Al contrario</strong>Uno registra una frase, gli altri la indovinano sentendola al contrario.</span>
+    <svg viewBox="0 0 160 110" aria-hidden="true"><g transform="rotate(-7 80 55)"><rect x="8" y="8" width="144" height="94" rx="10" fill="#26102e"/><rect x="19" y="18" width="122" height="58" rx="5" fill="#fff"/><path d="M19 42h122v29a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5z" fill="#ffd83d"/><g fill="#26102e"><rect x="28" y="28" width="4" height="6" rx="2"/><rect x="37" y="24" width="4" height="14" rx="2"/><rect x="46" y="22" width="4" height="18" rx="2"/><rect x="55" y="26" width="4" height="10" rx="2"/><rect x="64" y="23" width="4" height="16" rx="2"/><rect x="73" y="28" width="4" height="6" rx="2"/><rect x="82" y="24" width="4" height="14" rx="2"/><rect x="91" y="22" width="4" height="18" rx="2"/><rect x="100" y="26" width="4" height="10" rx="2"/><rect x="109" y="24" width="4" height="14" rx="2"/><rect x="118" y="28" width="4" height="6" rx="2"/><rect x="127" y="26" width="4" height="10" rx="2"/><rect x="44" y="47" width="72" height="23" rx="11.5"/></g><circle cx="58" cy="58.500" r="7.500" fill="#fff"/><circle cx="102" cy="58.500" r="7.500" fill="#fff"/><path d="M79 52v13l-8-6.500zM88 52v13l-8-6.500z" fill="#ffd83d"/><path d="M38 102l6-17h72l6 17z" fill="#ff7a2f"/></g></svg></a>
+  <a class="card" id="open-bomba" href="#bomba" style="background:#ffd83d"><span><strong>La bomba</strong>Di' una parola con la sillaba e passa il telefono prima che esploda.</span>
+    <svg viewBox="40 0 330 370" aria-hidden="true"><path d="M268 92C282 52 300 62 318 44" fill="none" stroke="#26102e" stroke-width="11" stroke-linecap="round"/><path d="M318 4l9 25 25-9-13 23 23 13-26 5 4 26-20-17-17 20-1-26-26 3 20-17-17-20 26 4z" fill="#e3203f"/><circle cx="318" cy="45" r="11" fill="#fff"/><rect x="222" y="66" width="70" height="44" rx="9" fill="#3b1d46" transform="rotate(27 257 88)"/><circle cx="190" cy="222" r="142" fill="#26102e"/><path d="M84 196a112 112 0 0 1 62-76" fill="none" stroke="#5a3568" stroke-width="17" stroke-linecap="round"/><text x="190" y="222" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="86" fill="#ffd83d">TRA</text></svg></a>
+</div>
+
 <div id="slots">
   <button class="slot" id="left"><i></i><span></span></button>
   <button class="slot" id="go"><i></i><span></span></button>
@@ -141,6 +200,8 @@ footer{margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:va
 </div>
 <div class="extra" id="x3"><div id="tries" role="group" aria-label="Tentativi"></div></div>
 <div class="extra" id="x4"><div id="who" role="group" aria-label="Chi ha indovinato?"></div></div>
+
+<div class="extra" id="xb"><div id="lives"></div></div>
 
 <section id="people">
   <div id="players"></div>
@@ -170,10 +231,14 @@ const IDEAS = [
 const ICON = {
   rec: '<circle cx="12" cy="12" r="9" fill="#e3203f"/>', stop: '<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/>',
   rev: '<path d="M12 4v16L1 12zM23 4v16L12 12z" fill="currentColor"/>', fwd: '<path d="M6 3l15 9-15 9z" fill="currentColor"/>',
+  fire: '<path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 3-9 2 1 3 3 3 5 2-2 4-5 3-10z" fill="currentColor"/>',
+  pass: '<path d="M4 12h15M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   send: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 
-let view = 'home';            // home (who plays) | play (the four steps) | score
+let game = null;              // null (the list of games) | contrario | bomba
+let view = 'hub';             // hub | home (who plays) | play | score
+let epoch = 0;                // grows when Al contrario is left: a recording from before is thrown away
 let step = 1, far = 1;        // current step, and the furthest one reached this turn
 let state = 'idle';           // idle | asking | rec | busy
 let phrase = null, tries = [], shown = null, heard = false, revealed = false, noMicYet = false;
@@ -181,12 +246,12 @@ let now = null, rec = null, rate = 1, msg = '', idea = -1, angle = 0, last = 0, 
 const audio = new Audio();
 
 /* ---------- audio ---------- */
-function wav(s) {
+function wav(s, sr = SR) {
   const v = new DataView(new ArrayBuffer(44 + s.length * 2));
   const str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   str(0, 'RIFF'); v.setUint32(4, 36 + s.length * 2, true); str(8, 'WAVEfmt ');
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
   str(36, 'data'); v.setUint32(40, s.length * 2, true);
   for (let i = 0; i < s.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s[i])) * 32767, true);
   return new Blob([v.buffer], {type: 'audio/wav'});
@@ -240,10 +305,12 @@ async function record(kind) {
   halt(); msg = '';
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return noMic();
   state = 'asking'; render();
+  const ep = epoch;
   let ctx = null, stream;
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
   try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}}); }
   catch (e) { ctx?.close(); return noMic(e); }
+  if (ep !== epoch) { stream.getTracks().forEach(t => t.stop()); ctx?.close(); state = 'idle'; return render(); }
   const parts = [], mr = new MediaRecorder(stream);
   const r = rec = {kind, mr, t0: performance.now(), levels: [], next: 0, meter: null};
   if (ctx) { ctx.resume?.(); const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an); r.meter = {an, d: new Uint8Array(1024)}; }
@@ -251,22 +318,27 @@ async function record(kind) {
   mr.onstop = async () => {
     clearTimeout(r.timer); stream.getTracks().forEach(t => t.stop()); ctx?.close(); rec = null;
     state = 'busy'; render();
-    await accept(new Blob(parts, {type: mr.mimeType}), kind, 'Non ho sentito niente. Avvicinati al microfono e riprova.');
+    await accept(new Blob(parts, {type: mr.mimeType}), kind, 'Non ho sentito niente. Avvicinati al microfono e riprova.', ep);
   };
   mr.start();
   r.timer = setTimeout(finish, MAX * 1000);
   state = 'rec'; render(); loop();
 }
 function finish() { if (rec && rec.mr.state !== 'inactive') rec.mr.stop(); }
-async function accept(blob, kind, silent) {
+async function accept(blob, kind, silent, ep = epoch) {
   let t = null, bad = false;
   try { t = await toTake(blob); } catch { bad = true; }
   state = 'idle';
+  if (ep !== epoch) return render();
   if (!t) { msg = bad ? 'Non riesco a leggere questo audio. Prova con un altro file.' : silent; return render(); }
   if (kind === 'try') { tries.push(t); shown = t; return render(); }
   clearTurn(); phrase = shown = t; goTo(2);
 }
-document.addEventListener('visibilitychange', () => document.hidden && finish());
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  finish();
+  if (bomb.phase === 'lit') { putOut(); msg = 'Giro interrotto: nessuno perde una vita.'; render(); }
+});
 
 /* ---------- the turn ---------- */
 function clearTurn() {
@@ -278,47 +350,53 @@ function goTo(n) {
   shown = n === 3 && tries.length ? tries.at(-1) : phrase;
   render(); arrive();
 }
-function show(v) { halt(); view = v; msg = ''; note(''); undo = null; drawPeople(); render(); arrive(); }
+function show(v) { view = v; msg = ''; halt(); note(''); undo = null; drawPeople(); render(); arrive(); }
 let since = -1e3;              // when this screen appeared
 function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus({preventScroll: true}); }
 
 /* ---------- players and points ---------- */
 const KEY = 'al-contrario';
-let sc = {p: [], turn: 0};    // p: players in turn order {id, n: name, s: points}; turn: id of who records
+const LIVES = 3;
+// p: players in turn order {id, n: name, s: points in Al contrario, v: lives and w: wins in La bomba};
+// turn: id of who records; b: id of who lights the bomb
+let sc = {p: [], turn: 0, b: 0};
 let won = new Set(), undo = null;
 try {
   const o = JSON.parse(localStorage.getItem(KEY));
-  if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id)), turn: o.turn};
+  if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id))
+    .map(x => ({...x, v: [0, 1, 2, 3].includes(x.v) ? x.v : LIVES, w: Number.isFinite(x.w) ? x.w : 0})), turn: o.turn, b: o.b};
 } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
 const player = id => sc.p.find(x => x.id === id);
-const many = () => sc.p.length > 1, scored = () => sc.p.some(x => x.s);
+const many = () => sc.p.length > 1, scored = () => !!game && sc.p.some(GAME[game].scored);
 const after = () => sc.p[(sc.p.indexOf(player(sc.turn)) + 1) % sc.p.length];
 const taken = (n, id) => sc.p.some(x => x.id !== id && x.n.toLowerCase() === n.toLowerCase());
 function change(fn, label) {
   undo = label ? {label, sc: JSON.stringify(sc), won: [...won]} : null;
   fn();
   if (!player(sc.turn)) sc.turn = sc.p[0]?.id ?? 0;
+  if (!(player(sc.b)?.v > 0)) sc.b = nextAlive(sc.b)?.id ?? 0;
   save(); drawPeople(); render();
 }
-const points = (x, d) => change(() => x.s = Math.max(0, x.s + d));
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 function note(t) { $('note').textContent = t; $('note').hidden = !t; }
 function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({preventScroll: true}); }
 // Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
 function drawPeople() {
-  const best = Math.max(1, ...sc.p.map(x => x.s));
+  if (!game) return;
+  const G = GAME[game], best = Math.max(1, ...sc.p.map(x => x.s)), bump = (x, d) => change(() => x[G.val] = Math.min(G.max, Math.max(0, x[G.val] + d)));
   keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
     if (view === 'home') {
       const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
       i.onchange = () => { const n = i.value.trim(); if (!n || taken(n, x.id)) { i.value = x.n; note(n ? 'Questo nome c\'è già.' : 'Il nome non può essere vuoto.'); } else { note(''); x.n = n; undo = null; save(); render(); } };
-      return el('div', {className: 'pl edit'}, i, ...(scored() ? [el('b', {textContent: x.s})] : []),
+      return el('div', {className: 'pl edit'}, i, ...(scored() ? [el('b', {textContent: x[G.val]})] : []),
         el('button', {id: 'del-' + x.id, textContent: 'Togli', ariaLabel: 'Togli ' + x.n, onclick: () => remove(x)}));
     }
-    return el('div', {className: 'pl' + (x.s === best ? ' top' : '')}, el('span', {className: 'name', textContent: x.n}),
-      el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli un punto a ' + x.n, disabled: !x.s, onclick: () => points(x, -1)}),
-      el('b', {textContent: x.s}),
-      el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Un punto a ' + x.n, onclick: () => points(x, 1)}));
+    const wins = G.val === 'v' && x.w ? [el('small', {textContent: x.w === 1 ? '1 vittoria' : x.w + ' vittorie'})] : [];
+    return el('div', {className: 'pl' + (G.val === 's' && x.s === best ? ' top' : '')}, el('span', {className: 'name'}, x.n, ...wins),
+      el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli ' + G.one + ' a ' + x.n, disabled: !x[G.val], onclick: () => bump(x, -1)}),
+      el('b', {textContent: x[G.val]}),
+      el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Dai ' + G.one + ' a ' + x.n, disabled: x[G.val] >= G.max, onclick: () => bump(x, 1)}));
   })));
 }
 function remove(x) {
@@ -330,11 +408,127 @@ function addName() {
   const n = $('name').value.trim(); if (!n) return true;
   if (taken(n)) { note('Questo nome c\'è già.'); return false; }
   $('name').value = ''; note('');
-  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0}));
+  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0, v: LIVES, w: 0}));
   return true;
 }
 
+/* ---------- La bomba ---------- */
+// Each of these is inside at least 300 Italian words
+const SYL = ('TRA STA PRE CON MEN PAR SCA GLI GNO CHE CHI TTO RRA BRA CRE FRA GRA PRO STO SCO SPA SPE TRO TRE MAR CAR COR PER VER TER TOR CAN PAN TAN '
+  + 'MON PON BAL PAL CAL MAL COL VOL LLA PPA CCA SSA STR SCI GIO GIA CIA ZZA FER FOR MAN SAL TEL CAM BRI CRO ROS SOL VEN BAR POR NAT').split(' ');
+let bomb = {phase: 'ready', syl: ''}, deck = [], wake = null;   // phase: ready | lit | boom | end
+const alive = () => sc.p.filter(x => x.v > 0);
+function nextAlive(id) {
+  const i = sc.p.findIndex(x => x.id === id), n = sc.p.length;
+  for (let k = 1; k <= n; k++) if (sc.p[(i + k) % n].v > 0) return sc.p[(i + k) % n];
+}
+// One sound file for the whole fuse, explosion included: an <audio> element is heard even with the iPhone on silent
+function fuse(secs) {
+  const sr = 22050, s = new Float32Array((secs + 1.8) * sr | 0);
+  // The ticking speeds up with the time gone by, so it never gives away when the end comes
+  for (let t = 0, k = 0; t < secs - .05; t += Math.max(.2, .9 - t / 60), k++)
+    for (let i = 0, a = t * sr | 0; i < sr * .04; i++) s[a + i] = .6 * Math.sin(i / sr * 6.283 * (k % 2 ? 1300 : 1800)) * Math.exp(-i / sr * 130);
+  let low = 0;
+  for (let i = 0, a = secs * sr | 0; a + i < s.length; i++) {
+    const t = i / sr; low += (Math.random() * 2 - 1 - low) * .22;
+    s[a + i] = Math.max(-1, Math.min(1, 2.6 * low * Math.exp(-t * 3) + .8 * Math.sin(6.283 * 58 * t) * Math.exp(-t * 4)));
+  }
+  return wav(s, sr);
+}
+function light() {
+  const secs = 15 + Math.random() * 40;
+  if (!deck.length) deck = SYL.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  msg = '';
+  bomb = {phase: 'lit', syl: deck.pop(), who: sc.b, url: URL.createObjectURL(fuse(secs)), timer: setTimeout(blow, secs * 1000)};
+  audio.src = bomb.url; speed(); audio.play().catch(() => {});
+  navigator.wakeLock?.request('screen').then(w => { bomb.phase === 'lit' ? wake = w : w.release(); }).catch(() => {});
+  render(); arrive();
+}
+function pass() {
+  if (performance.now() - since < 500) return;   // a double tap would skip a player
+  since = performance.now(); bomb.who = nextAlive(bomb.who).id; render();
+}
+function blow() {
+  bomb.phase = 'boom'; wake?.release(); wake = null;
+  try { navigator.vibrate?.(600); } catch {}
+  if (many()) { bomb.before = new Map(alive().map(x => [x.id, x.v])); blame(bomb.who); }
+  render(); arrive();
+}
+// The phone may already have changed hands: the life lost can be moved to someone else
+function blame(id) {
+  bomb.lost = id;
+  change(() => { for (const x of sc.p) if (bomb.before.has(x.id)) x.v = bomb.before.get(x.id) - (x.id === id); sc.b = id; });
+}
+function putOut() {
+  clearTimeout(bomb.timer); audio.pause(); if (bomb.url) URL.revokeObjectURL(bomb.url);
+  wake?.release(); wake = null; bomb = {phase: 'ready', syl: ''};
+}
+// From the explosion to the next round, or to the winner
+function onward() {
+  const last = many() && alive().length === 1 && alive()[0];
+  putOut();
+  if (last) { bomb = {phase: 'end', syl: '', winner: last.n, left: last.v}; change(() => last.w++); }
+  else if (many() && alive().length < 2) return newMatch();
+  render(); arrive();
+}
+function newMatch() { putOut(); change(() => sc.p.forEach(x => x.v = LIVES)); arrive(); }
+function sceneBomba() {
+  const m = many(), who = player(bomb.who);
+  if (bomb.phase === 'lit') return {
+    title: m ? who.n : 'Via!', say: m ? 'Di\' una parola con ' + bomb.syl : 'Dite una parola con ' + bomb.syl + ' e passate il telefono.',
+    go: m && ['Fatto! Passa a ' + nextAlive(bomb.who).n, 'pass', pass]};
+  if (bomb.phase === 'boom') return {
+    title: m ? 'Boom! Perde ' + player(bomb.lost).n : 'Boom!', say: m ? 'Se il telefono lo aveva un altro, tocca il suo nome.' : 'Perde chi ha il telefono in mano.',
+    next: [m && alive().length === 1 ? 'Chi ha vinto?' : 'Prossimo giro', onward, true]};
+  if (bomb.phase === 'end') return {
+    title: 'Vince ' + bomb.winner + '!', say: bomb.left === 1 ? 'Con una sola vita rimasta.' : 'Con ' + bomb.left + ' vite rimaste.', next: ['Nuova partita', newMatch, true]};
+  return {
+    title: m ? 'Accende ' + player(sc.b).n : 'La bomba', say: 'Di\' una parola che contiene la sillaba, poi passa il telefono. Le parole già dette non valgono.',
+    go: ['Accendi la miccia', 'fire', light]};
+}
+const HEART = c => `<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.500 5.500 0 0 1 10-3 5.500 5.500 0 0 1 10 3c0 4-3 7.500-10 13z"/></svg>`;
+function drawBomb(on) {
+  const boom = bomb.phase === 'boom';
+  $('xb').hidden = !on || bomb.phase === 'lit' || !many();
+  const t = bomb.syl || (bomb.phase === 'end' ? '1°' : '?'); $('syl').textContent = t; $('syl').setAttribute('font-size', t.length > 2 ? 86 : 150);
+  $('bomb').setAttribute('aria-label', boom ? 'Esplosione' : bomb.syl ? 'Bomba con la sillaba ' + bomb.syl : 'Bomba');
+  $('lives').className = sc.p.length > 4 ? 'two' : '';
+  if (on) keepFocus(() => $('lives').replaceChildren(...sc.p.map(x => {
+    const can = boom && bomb.before?.has(x.id), hearts = el('i', {innerHTML: [0, 1, 2].map(i => HEART(i < x.v ? '' : 'no')).join('')});
+    const e = el(can ? 'button' : 'div', {id: 'life-' + x.id, className: 'life' + (x.v || can ? '' : ' out')}, el('span', {textContent: x.n}), hearts);
+    if (can) { e.setAttribute('aria-pressed', bomb.lost === x.id); e.onclick = () => { if (performance.now() - since > 700) blame(x.id); }; }   // fingers are still tapping when it blows
+    e.setAttribute('aria-label', x.n + ', ' + (x.v === 1 ? '1 vita' : x.v + ' vite')); return e;
+  })));
+}
+
+/* ---------- the games ---------- */
+// To add a game: a scene function, an entry here, a card in #hub
+const GAME = {
+  contrario: {
+    name: 'Al contrario', colors: ['#ff7a2f', '#1f0a27'], val: 's', max: 1e6, one: 'un punto', side: 'Punti', alone: 'Gioca senza punti', cleared: 'Punti azzerati.', clear: 'Azzera i punti',
+    scored: x => x.s, zero: x => x.s = 0, running: () => !!phrase, scene: () => sceneContrario(), enter: () => goTo(phrase ? step : 1),
+    leave() { epoch++; finish(); halt(); }, aside() {}
+  },
+  bomba: {
+    name: 'La bomba', colors: ['#ffd83d', '#1f0a27'], val: 'v', max: LIVES, one: 'una vita', side: 'Vite', alone: 'Gioca senza nomi', cleared: 'Partita ricominciata.', clear: 'Ricomincia da capo',
+    scored: x => x.v < LIVES || x.w, zero: x => { x.v = LIVES; x.w = 0; }, running: () => false, scene: () => sceneBomba(),
+    enter() { view = 'play'; bomb.phase === 'ready' && many() && alive().length < 2 ? newMatch() : (msg = '', render(), arrive()); },
+    leave() { if (bomb.phase === 'boom') onward(); bomb.phase === 'end' ? newMatch() : putOut(); }, aside() { if (bomb.phase === 'boom') onward(); }
+  }
+};
+// The address says which game is open (#bomba), so a link can point at one and the back gesture works
+function route() {
+  const to = location.hash.slice(1);
+  if (game && game !== to) GAME[game].leave();
+  game = Object.hasOwn(GAME, to) ? to : null;
+  document.documentElement.dataset.game = game || 'hub';
+  document.querySelectorAll('[name=theme-color]').forEach((m, i) => m.content = game ? GAME[game].colors[i] : '#26102e');
+  show(game ? 'home' : 'hub');
+}
+
 /* ---------- drawing ---------- */
+for (const [id, a, b] of [['burst1', 185, 118], ['burst2', 140, 88], ['burst3', 88, 54]])
+  $(id).setAttribute('d', 'M' + Array.from({length: 28}, (_, i) => { const q = i * Math.PI / 14, l = (i % 2 ? b : a) * (1 - .1 * (i % 3)); return (200 + l * Math.sin(q)).toFixed(1) + ' ' + (190 - l * Math.cos(q)).toFixed(1); }).join('L') + 'z');
 const bars = Array.from({length: N}, (_, i) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', 58 + i * 9.4); r.setAttribute('width', 5.6); r.setAttribute('rx', 2.8); $('wave').append(r); return r; });
 for (const [id, x] of [['reelL', 236], ['reelR', 404]])
   $(id).innerHTML = `<circle cx="${x}" cy="212" r="29" fill="#fff"/><circle cx="${x}" cy="212" r="17" fill="#120617"/>` +
@@ -370,11 +564,16 @@ function frame(ts) {
 
 /* What each step says and offers. A slot is [label, icon, action, id of what it plays]. */
 function scene() {
-  const who = many() ? player(sc.turn).n : '', t = tries.at(-1), rev = () => play(phrase, 'rev', 'rev');
+  if (!game) return {title: 'A cosa giocate?', say: ''};
+  const G = GAME[game];
   if (view === 'home') return {
     title: 'Chi gioca?', say: many() ? '' : sc.p.length ? 'Aggiungi almeno un altro nome.' : 'Aggiungi i nomi nell\'ordine in cui vi passate il telefono.',
-    next: [phrase ? 'Torna al gioco' : scored() ? 'Continua la partita' : sc.p.length ? 'Inizia' : 'Gioca senza punti', () => addName() && goTo(phrase ? step : 1), true]};
-  if (view === 'score') return {title: 'Punti', say: '', next: ['Torna al gioco', () => goTo(step), true]};
+    next: [G.running() ? 'Torna al gioco' : scored() ? 'Continua la partita' : sc.p.length ? 'Inizia' : G.alone, () => addName() && G.enter(), true]};
+  if (view === 'score') return {title: G.side, say: '', next: ['Torna al gioco', G.enter, true]};
+  return G.scene();
+}
+function sceneContrario() {
+  const who = many() ? player(sc.turn).n : '', t = tries.at(-1), rev = () => play(phrase, 'rev', 'rev');
   if (step === 1) return {
     title: who ? who + ', tocca a te' : 'Registra una frase',
     say: phrase ? 'Frase registrata. Puoi rifarla o andare avanti.' : 'Allontanati e registra una frase senza farti sentire.',
@@ -410,19 +609,22 @@ function slot(id, s) {
   acts[id] = live ? finish : s[2];
 }
 function render() {
-  const s = scene(), playing = view === 'play', quiet = state === 'idle', at = n => playing && step === n && state !== 'rec';
-  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', playing && step === 4 && revealed && many() && 'won'].filter(Boolean).join(' ');
+  const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', lit = onBomb && bomb.phase === 'lit';
+  const quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
+  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase].filter(Boolean).join(' ');
+  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || lit; $('back').disabled = !quiet;
   $('title').textContent = s.title;
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
   $('say').hidden = !$('say').textContent;
-  $('side').hidden = !playing; $('side').disabled = !quiet; $('side').textContent = many() ? 'Punti' : 'Giocatori';
-  $('steps').hidden = !playing;
+  $('side').hidden = !playing; $('side').disabled = !quiet; $('side').textContent = lit ? 'Interrompi' : many() ? G?.side : 'Giocatori';
+  $('steps').hidden = !turn;
   [...$('steps').children].forEach((b, i) => {
     b.disabled = !quiet || i + 1 > far; b.className = i + 1 < step ? 'done' : '';
     i + 1 === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
-  $('tape').toggleAttribute('hidden', view === 'score');
-  $('slots').hidden = !playing; if (playing) for (const id of ['left', 'go', 'right']) slot(id, s[id]);
+  $('tape').toggleAttribute('hidden', !tape || view === 'score');
+  $('bomb').toggleAttribute('hidden', game !== 'bomba' || view === 'score'); drawBomb(onBomb);
+  $('slots').hidden = !playing || !s.go; if (playing) for (const id of ['left', 'go', 'right']) slot(id, s[id]);
 
   $('x1').hidden = !at(1);
   $('idea-text').hidden = idea < 0; $('idea-text').textContent = idea < 0 ? '' : IDEAS[idea];
@@ -434,18 +636,18 @@ function render() {
   $('tries').replaceChildren(...tries.map((t, i) => el('button', {id: 'attempt-' + (i + 1), textContent: now?.id === 'try' + i ? 'Ferma' : 'Tentativo ' + (i + 1), onclick: () => keepFocus(() => play(t, 'rev', 'try' + i))})));
   $('x4').hidden = !at(4) || !revealed || !many();
   keepFocus(() => $('who').replaceChildren(...sc.p.filter(x => x.id !== sc.turn).map(x => {   // whoever recorded the phrase cannot guess it
-    const on = won.has(x.id), b = el('button', {id: 'won-' + x.id, onclick: () => { won[on ? 'delete' : 'add'](x.id); points(x, on ? -1 : 1); }}, el('span', {textContent: x.n}), el('b', {textContent: x.s}));
+    const on = won.has(x.id), b = el('button', {id: 'won-' + x.id, onclick: () => { won[on ? 'delete' : 'add'](x.id); change(() => x.s = Math.max(0, x.s + (on ? -1 : 1))); }}, el('span', {textContent: x.n}), el('b', {textContent: x.s}));
     b.setAttribute('aria-pressed', on); return b;
   })));
 
-  $('people').hidden = playing; $('add').hidden = view !== 'home';
+  $('people').hidden = playing || !game; $('add').hidden = view !== 'home';
   $('undo').hidden = !undo; $('undo').textContent = undo ? undo.label + ' Annulla' : '';
-  $('names').hidden = view !== 'score'; $('zero').hidden = !scored();
+  $('names').hidden = view !== 'score'; $('zero').hidden = !scored(); $('zero').textContent = G?.clear;
   const n = s.next, f = n && state !== 'rec';
   $('next').hidden = !f; $('next').disabled = !quiet;
   if (f) { $('next').textContent = n[0]; $('next').className = n[2] ? 'main' : ''; acts.next = n[1]; }
   for (const [id, v] of [['iFwd', !now && !rec || now?.dir === 'fwd'], ['iRev', now?.dir === 'rev'], ['iRec', !!rec]]) $(id).toggleAttribute('hidden', !v);
-  draw();
+  if (tape) draw();
 }
 
 /* ---------- controls ---------- */
@@ -453,12 +655,17 @@ $('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), te
 for (const id of ['left', 'go', 'right']) $(id).onclick = () => acts[id]?.();
 // The button stays in the same place on every screen, so a double tap would skip a step
 $('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); };
-$('side').onclick = () => show(many() ? 'score' : 'home');
+$('side').onclick = () => {
+  if (bomb.phase === 'lit') { putOut(); render(); return arrive(); }
+  GAME[game].aside(); show(many() ? 'score' : 'home');
+};
+$('back').onclick = () => { location.hash = ''; };
+addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
 $('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
 $('skip').onclick = () => { idea = -1; msg = ''; change(() => sc.turn = after().id); };
 $('add').onsubmit = e => { e.preventDefault(); if (!$('name').value.trim()) $('name').focus(); addName(); };
-$('zero').onclick = () => change(() => { sc.p.forEach(x => x.s = 0); won.clear(); }, 'Punti azzerati.');
+$('zero').onclick = () => { const G = GAME[game]; change(() => { sc.p.forEach(G.zero); if (game === 'contrario') won.clear(); }, G.cleared); };
 $('undo').onclick = () => { const u = undo; if (u) change(() => { sc = JSON.parse(u.sc); won = new Set(u.won); }); };
 $('up').onclick = () => $('file').click();
 $('file').onchange = async e => {
@@ -474,6 +681,7 @@ async function send() {
   } catch (e) { if (e?.name !== 'AbortError') { msg = 'Audio non mandato.'; render(); } }
 }
 change(() => {});
+route();
 }
 </script>
 </body>
