@@ -117,10 +117,10 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 #word span{display:block}
 #word.slim{font-family:Figtree,system-ui,sans-serif;font-weight:700}
 .guess #title{font-size:34px;font-variant-numeric:tabular-nums}
-#calls,#verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#calls button,#verdict button{min-height:72px;font-size:21px}
+#calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#calls button{min-height:72px;font-size:21px}
 #no[hidden]+#yes{grid-column:1/-1}
-#yes,#caught{background:var(--btn);color:var(--btnink)}
+#yes{background:var(--btn);color:var(--btnink)}
 #kind{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #kind select{padding:0 32px 0 13px;font-size:16px;background-position:right 11px center}
 @media(max-width:350px){#kind select{padding:0 24px 0 8px;background-position:right 6px center}}
@@ -143,9 +143,10 @@ option{color:#26102e;background:#fff}
 #code{min-height:60px;font:400 32px "Dela Gothic One",Figtree,sans-serif;text-align:center;letter-spacing:.24em;text-indent:.24em}
 #code::placeholder{font:500 19px Figtree,system-ui,sans-serif;letter-spacing:0}
 #many{grid-template-columns:repeat(6,minmax(0,1fr))}
-#hues{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px}
-#hues button{display:grid;justify-items:center;gap:5px;min-height:62px;padding:8px 2px;font-size:15px}
-#hues [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#hues,#accuse{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px}
+#hues button,#accuse button{display:grid;justify-items:center;gap:5px;min-height:62px;padding:8px 2px;font-size:15px}
+#accuse #draw{grid-column:1/-1;min-height:48px;align-content:center}
+#hues [aria-pressed=true],#accuse [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dot{width:22px;height:22px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #26102e,0 0 0 4px #fff}
 #peek{flex:1 1 0;min-height:132px;max-height:400px;display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;border-radius:26px;background:var(--shell);color:var(--onshell);font-weight:500;font-size:16px;-webkit-user-select:none;user-select:none}
 #peek strong{font-family:"Dela Gothic One",Figtree,system-ui,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
@@ -154,7 +155,17 @@ option{color:#26102e;background:#fff}
 #lap p{margin:0;font-weight:700;font-size:19px}#lap small{grid-column:1/-1;font-size:15px}
 #tally{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px}
 #tally div{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border-radius:14px;background:var(--soft)}
-#tally .me{background:var(--hi);color:#26102e}
+#tally .top{background:var(--hi);color:#26102e}
+#tally small,#turns small{font-size:15px;font-weight:700}
+#turns{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#turns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#turns li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--soft);font-weight:700;font-size:18px}
+#turns.two li{gap:8px;padding-inline:10px;font-size:16px}
+#turns [aria-current]{background:var(--hi);color:#26102e}
+#turns svg{width:20px;height:20px;display:block}
+.spy-talk #peek{min-height:76px;max-height:190px;gap:4px}
+.spy-vote #spy{min-height:0}
+@media(max-width:350px){#turns.two li{gap:7px;padding-inline:8px;font-size:14px}#turns.two svg{width:16px}#hues button,#accuse button{font-size:13px}#tally div{gap:5px}}
 /* the bomb */
 #bomb{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:min(82vw,400px)}
 #syl{font-family:"Dela Gothic One",Figtree,sans-serif;fill:var(--onshell)}
@@ -180,7 +191,7 @@ option{color:#26102e;background:#fff}
 .name small{display:block;font-weight:500;font-size:14px}
 .home #tape,.home #bomb,.home #face{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
 .home #say{min-height:0}
-@media(max-height:620px){.spy-setup #spy{display:none}#peek{min-height:100px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
+@media(max-height:620px){.spy-setup #spy{display:none}#peek{min-height:100px}.spy-talk #peek{min-height:64px;padding:8px}#turns{gap:6px}#turns li{min-height:42px}#hues button,#accuse button{min-height:54px;padding:5px 2px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
 #tape{min-height:64px}#bomb{min-height:90px}#face{min-height:70px}#tips{line-height:1.15}#tips div{padding:5px 10px}#xw{gap:6px}select{min-height:44px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
 @media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
 </style>
@@ -290,10 +301,11 @@ option{color:#26102e;background:#fff}
   <span id="many-label">Quanti siete?</span><div class="seg" id="many" role="group" aria-labelledby="many-label"></div>
   <span id="hues-label">Un colore diverso a testa: il tuo?</span><div id="hues" role="group" aria-labelledby="hues-label"></div>
 </form>
+<ol id="turns" aria-label="Ordine dei turni"></ol>
 <button id="peek"><strong></strong><span></span></button>
 <div id="tally" role="group" aria-label="Punti"></div>
 <div id="lap"><button id="lap-prev" aria-label="Giro prima">‹</button><p id="lap-now"></p><button id="lap-next" aria-label="Giro dopo">›</button><small>Su tutti i telefoni: stesso giro e stesso simbolo.</small></div>
-<div id="verdict"><button id="fled">Scappato</button><button id="caught">Preso</button></div>
+<div id="accuse" role="group" aria-label="Chi ha preso più voti?"></div>
 
 <div class="extra" id="xb"><div id="lives"></div></div>
 
@@ -742,56 +754,109 @@ function drawRound(on) {
 const HUES = [['Rosso', '#e3203f'], ['Giallo', '#ffd83d'], ['Verde', '#2fbf62'], ['Blu', '#2f62ff'], ['Viola', '#8e44e8'], ['Arancione', '#ff7a2f'], ['Bianco', '#fff'], ['Nero', '#26102e']];
 const SIGNS = ['⭐ Stella', '🌙 Luna', '☀️ Sole', '⚡ Fulmine', '❄️ Neve', '🔥 Fuoco', '🌈 Arcobaleno', '🍀 Quadrifoglio', '💎 Diamante', '👑 Corona', '🚀 Razzo', '⚓ Ancora', '🔔 Campana', '🎈 Palloncino', '🌵 Cactus', '🍄 Fungo'];
 const SPYKEY = KEY + '-impostore';
-const theHue = i => (HUES[i][0] === 'Arancione' ? 'l\'' : 'il ') + HUES[i][0];
+const theHue = i => (HUES[i][0] === 'Arancione' ? 'l\'' : 'il ') + HUES[i][0], toHue = i => (HUES[i][0] === 'Arancione' ? 'all\'' : 'al ') + HUES[i][0];
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5 - .25);   // changes at 6 in the morning: nobody is playing
-let spy = {phase: 'setup', round: 1, res: {}}, form = {code: '', n: 3, me: -1};   // phase: setup | peek | talk | reveal; res: per round, was the impostor caught?
-try {
-  const o = JSON.parse(localStorage.getItem(SPYKEY));
-  if (/^\d{4}$/.test(o.code) && o.n >= 3 && o.n <= HUES.length && o.me >= 0 && o.me < o.n && o.round >= 1 && o.res && ['setup', 'peek', 'talk', 'reveal'].includes(o.phase)) {
-    form = {code: o.code, n: o.n, me: o.me}; if (o.day === today()) spy = {...o, up: false};
-  }
-} catch {}
-const keepSpy = () => { try { localStorage.setItem(SPYKEY, JSON.stringify(spy)); } catch {} };
+const PHASES = ['peek', 'talk', 'vote', 'reveal'], SPYSTEPS = ['Carta', 'Indizi', 'Voto', 'Svela'], CLUES = 2;
+// phase: setup or one of PHASES; turn: how many clues were given; res: per round, who was accused (-1: a draw); last: where to go back to after the setup
+let spy = {phase: 'setup', round: 1, turn: 0, res: {}}, form = {code: '', n: 3, me: -1};
 function dice(text) {   // the same numbers for the same text, on every phone
   let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   return n => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, h | 1); t = t + Math.imul(t ^ t >>> 7, t | 61) ^ t; return ((t ^ t >>> 14) >>> 0) % n; };
 }
+const spyKey = () => [spy.day, spy.code, spy.n].join('/');
 function deal(k = spy.round) {
-  const seed = [spy.day, spy.code, spy.n].join('/'), mix = dice(seed), cards = Object.entries(WORDS).flatMap(([c, l]) => l.map(w => [w, c]));
+  const seed = spyKey(), mix = dice(seed), cards = Object.entries(WORDS).flatMap(([c, l]) => l.map(w => [w, c]));
   for (let i = cards.length - 1; i > 0; i--) { const j = mix(i + 1); [cards[i], cards[j]] = [cards[j], cards[i]]; }
   const [word, kind] = cards[(k - 1) % cards.length], roll = dice(seed + '/' + k), bad = roll(spy.n), first = roll(spy.n);
   return {word, kind, bad, first, sign: SIGNS[dice([seed, k, word, bad].join('/'))(SIGNS.length)]};   // a different sign: the phones do not agree
 }
+try {
+  const o = JSON.parse(localStorage.getItem(SPYKEY));
+  if (/^\d{4}$/.test(o.code) && o.n >= 3 && o.n <= HUES.length && o.me >= 0 && o.me < o.n && o.round >= 1 && o.res && ['setup', ...PHASES].includes(o.phase)) {
+    form = {code: o.code, n: o.n, me: o.me};
+    if (o.day === today()) {
+      spy = {...o, up: false, turn: o.turn >= 0 && o.turn < o.n * CLUES ? o.turn : 0};
+      for (const k in o.res) if (typeof o.res[k] === 'boolean') spy.res[k] = o.res[k] ? deal(+k).bad : -1;   // the first version only kept caught or not
+      if (spy.phase === 'reveal' && !voted()) spy.phase = 'vote';
+    }
+  }
+} catch {}
+const keepSpy = () => { try { localStorage.setItem(SPYKEY, JSON.stringify(spy)); } catch {} };
+function voted(k = spy.round) { return spy.res[k] !== undefined; }
 function points() {   // caught: one each to the others; got away: two to the impostor
   const p = Array(spy.n).fill(0);
-  for (const k in spy.res) { const {bad} = deal(+k); p.forEach((_, i) => p[i] += spy.res[k] ? +(i !== bad) : i === bad ? 2 : 0); }
+  for (const k in spy.res) { const {bad} = deal(+k), caught = spy.res[k] === bad; p.forEach((_, i) => p[i] += caught ? +(i !== bad) : i === bad ? 2 : 0); }
   return p;
 }
-function spyTo(phase, round = spy.round) { Object.assign(spy, {phase, round, up: false, seen: false}); msg = ''; keepSpy(); render(); arrive(); }
+/* Every screen is a place in the browser history, so swiping back goes one screen back like the arrow */
+const here = () => ({phase: spy.phase, round: spy.round, turn: spy.turn});
+const alike = (a, b) => !!a && a.phase === b.phase && (a.phase === 'setup' || a.round === b.round && (a.phase !== 'talk' || a.turn === b.turn));
+function spyShow(to) {
+  if (to.phase === 'setup') { if (spy.phase !== 'setup') spy.last = spy.phase; spy.phase = 'setup'; }
+  else {
+    if (to.round !== spy.round) { spy.turn = 0; spy.seen = voted(to.round); }
+    Object.assign(spy, to);
+  }
+  spy.up = false; msg = ''; keepSpy(); render(); arrive();
+}
+function spyTo(phase, round = spy.round, turn) {
+  const from = here(); spyShow({phase, round, ...(turn === undefined ? {} : {turn})});
+  history.pushState({spy: here(), key: spyKey(), from}, '');
+}
+function spyOpen(st) {   // opened, reloaded, or reached with the browser's back and forward
+  if (st?.spy) spyShow(st.key === spyKey() ? st.spy : {phase: 'setup'});
+  else history.replaceState({spy: here(), key: spyKey()}, '');
+}
+function before() {
+  const {phase, round, turn} = spy;
+  if (phase === 'talk') return turn ? {phase, round, turn: turn - 1} : {phase: 'peek', round};
+  if (phase === 'vote') return {phase: 'talk', round, turn};
+  if (phase === 'reveal') return {phase: 'vote', round};
+  return round > 1 ? {phase: voted(round - 1) ? 'reveal' : 'peek', round: round - 1} : {phase: 'setup'};
+}
+function spyBack() {
+  if (performance.now() - since < 400) return;
+  const st = history.state;
+  if (spy.phase === 'setup') { if (st?.from && st.key === spyKey()) history.back(); else location.hash = ''; return; }
+  const to = before();
+  if (alike(st?.from, to)) return history.back();
+  spyShow(to); history.replaceState({spy: here(), key: spyKey()}, '');
+}
+const sameGame = () => spy.day === today() && spy.code === form.code && spy.n === form.n;
 function join() {
   msg = !/^\d{4}$/.test(form.code) ? 'Scrivi le 4 cifre che avete scelto insieme.' : form.me < 0 ? 'Scegli il tuo colore.' : '';
   if (msg) return render();
-  const same = spy.day === today() && spy.code === form.code && spy.n === form.n;   // back in the same game: rounds and points stay
-  spy = {...(same ? spy : {round: 1, res: {}}), ...form, day: today()}; spyTo('peek');
+  const same = sameGame();   // back in the same game: round, turn and points stay
+  spy = {...(same ? spy : {round: 1, turn: 0, res: {}}), ...form, day: today(), phase: 'setup'};
+  spyTo(same && spy.last || 'peek');
 }
-function flip() { if (spy.phase === 'reveal') return; spy.up = !spy.up; if (spy.up) spy.seen = true; since = performance.now(); render(); }
-function verdict(caught) { if (performance.now() - since < 400) return; spy.res[spy.round] = caught; spyTo('peek', spy.round + 1); }
+function flip() { if (spy.phase === 'reveal') return; spy.up = !spy.up; if (spy.up) spy.seen = true; since = performance.now(); keepSpy(); render(); }
+const speaker = (d = deal()) => (d.first + spy.turn) % spy.n;
 function sceneSpy() {
-  if (spy.phase === 'setup') return {title: 'Chi non sa la parola?', say: 'Ognuno apre il gioco sul suo telefono. Scrivete tutti lo stesso codice.', next: ['Entra', join, true]};
+  if (spy.phase === 'setup') return {title: 'Chi non sa la parola?', say: 'Ognuno apre il gioco sul suo telefono. Scrivete tutti lo stesso codice.', next: [sameGame() ? 'Torna al gioco' : 'Entra', join, true]};
   const d = deal();
   if (spy.phase === 'peek') return {
     title: HUES[spy.me][0] + ', guarda la tua carta', say: 'Avete tutti la stessa parola, tranne uno.',
     next: spy.seen ? ['Avanti', () => spyTo('talk'), true] : ['Gira la carta', flip, true]};
-  if (spy.phase === 'talk') return {
-    title: 'Comincia ' + theHue(d.first), say: 'Un indizio a testa, di una parola sola. Fate due giri, poi al 3 indicate tutti chi è l\'impostore.',
-    next: ['Abbiamo votato: scopri', () => spyTo('reveal'), true]};
-  return {title: 'Era ' + theHue(d.bad) + '!', say: 'Preso se l\'ha indicato la maggioranza: un punto agli altri. Scappato: due punti all\'impostore.'};
+  if (spy.phase === 'talk') {
+    const i = speaker(d);
+    return {
+      title: i === spy.me ? 'Tocca a te!' : 'Tocca ' + toHue(i), say: 'Indizio ' + (Math.floor(spy.turn / spy.n) + 1) + ' di ' + CLUES + ': una parola sola. Poi toccate tutti Avanti.',
+      next: spy.turn < spy.n * CLUES - 1 ? ['Avanti', () => spyTo('talk', spy.round, spy.turn + 1), true] : ['Avanti: si vota', () => spyTo('vote'), true]};
+  }
+  if (spy.phase === 'vote') return {
+    title: 'Chi è l\'impostore?', say: 'Al 3 indicatelo tutti insieme. Poi segnate chi ha più voti, uguale su tutti i telefoni.',
+    next: voted() && ['Scopri chi era', () => spyTo('reveal'), true]};
+  const who = spy.res[spy.round];
+  return {
+    title: 'Era ' + theHue(d.bad) + '!', say: who === d.bad ? 'Preso! Un punto a testa agli altri.' : (who < 0 ? 'Voti pari' : 'Avete accusato ' + theHue(who)) + ': scappato! Due punti ' + toHue(d.bad) + '.',
+    next: ['Prossimo giro', () => spyTo('peek', spy.round + 1), true]};
 }
 const dot = i => { const e = el('i', {className: 'dot'}); e.style.background = HUES[i][1]; return e; };
 function drawSpy(on) {
-  const ph = spy.phase, setup = on && ph === 'setup', peek = on && !setup;
-  $('spy').toggleAttribute('hidden', !setup); $('room').hidden = !setup; $('peek').hidden = !peek;
-  $('lap').hidden = !on || ph !== 'peek'; $('tally').hidden = !on || ph !== 'peek'; $('verdict').hidden = !on || ph !== 'reveal';
+  const ph = spy.phase, setup = on && ph === 'setup', has = (...a) => on && a.includes(ph);
+  $('spy').toggleAttribute('hidden', !has('setup', 'vote')); $('room').hidden = !setup; $('peek').hidden = !has('peek', 'talk', 'reveal');
+  $('lap').hidden = !has('peek'); $('turns').hidden = !has('talk'); $('accuse').hidden = !has('vote'); $('tally').hidden = !has('reveal');
   if (setup) {
     if ($('code').value !== form.code) $('code').value = form.code;
     $('many-' + form.n).checked = true; $('hues').style.setProperty('--cols', form.n > 4 ? 4 : form.n);
@@ -799,15 +864,32 @@ function drawSpy(on) {
       const b = el('button', {type: 'button', id: 'hue-' + i, onclick: () => { form.me = i; msg = ''; render(); }}, dot(i), n); b.setAttribute('aria-pressed', form.me === i); return b;
     })));
   }
-  if (!peek) return;
-  const d = deal(), end = ph === 'reveal', up = spy.up || end, text = !up ? '?' : !end && d.bad === spy.me ? 'Sei l\'impostore' : d.word;
+  if (!on || setup) return;
+  const d = deal(), end = ph === 'reveal', talk = ph === 'talk', up = spy.up || end, text = !up ? talk ? 'La tua carta' : '?' : !end && d.bad === spy.me ? 'Sei l\'impostore' : d.word;
   // the back, the word and the impostor card look alike from afar
-  const [big, small] = $('peek').children; big.textContent = text; small.textContent = end ? 'La parola era questa' : up ? 'Categoria: ' + d.kind + '. Tocca per nascondere.' : 'Tocca per girare la carta';
-  big.style.fontSize = up ? `min(${text.length > 14 ? 32 : 44}px, calc((min(100vw, 592px) - 76px) / ${(Math.max(...text.split(' ').map(w => w.length)) * .74).toFixed(2)}))` : '64px';
+  const [big, small] = $('peek').children; big.textContent = text; small.textContent = end ? 'La parola era questa' : up ? 'Categoria: ' + d.kind + '. Tocca per nascondere.' : talk ? 'Tocca per rivederla' : 'Tocca per girare la carta';
+  big.style.fontSize = !up ? talk ? '22px' : '64px' : `min(${text.length > 14 || talk ? 32 : 44}px, calc((min(100vw, 592px) - 76px) / ${(Math.max(...text.split(' ').map(w => w.length)) * .74).toFixed(2)}))`;
   $('peek').setAttribute('aria-pressed', up); $('peek').disabled = end;
   $('lap-now').textContent = 'Giro ' + spy.round + ': ' + d.sign; $('lap-prev').disabled = spy.round < 2;
-  $('tally').style.setProperty('--cols', spy.n > 4 ? 4 : spy.n);
-  $('tally').replaceChildren(...points().map((x, i) => { const e = el('div', {className: i === spy.me ? 'me' : ''}, dot(i), el('b', {textContent: x})); e.title = HUES[i][0]; return e; }));
+  if (talk) {
+    const now = spy.turn % spy.n; $('turns').className = spy.n > 4 ? 'two' : '';
+    $('turns').replaceChildren(...Array.from({length: spy.n}, (_, k) => {
+      const i = (d.first + k) % spy.n, e = el('li', {}, String(k + 1), dot(i), HUES[i][0] + (i === spy.me ? ' (tu)' : ''), el('span', {innerHTML: k < now ? TICK : ''}));
+      if (k === now) e.setAttribute('aria-current', 'step'); return e;
+    }));
+  }
+  if (ph === 'vote') {
+    const pick = (i, id, ...kids) => { const b = el('button', {id, onclick: () => { spy.res[spy.round] = i; keepSpy(); render(); }}, ...kids); b.setAttribute('aria-pressed', spy.res[spy.round] === i); return b; };
+    $('accuse').style.setProperty('--cols', spy.n > 4 ? 4 : spy.n);
+    keepFocus(() => $('accuse').replaceChildren(...HUES.slice(0, spy.n).map(([n], i) => pick(i, 'accuse-' + i, dot(i), n)), pick(-1, 'draw', 'Voti pari')));
+  }
+  if (end) {
+    const p = points(), best = Math.max(...p); $('tally').style.setProperty('--cols', spy.n > 4 ? 4 : spy.n);
+    $('tally').replaceChildren(...p.map((x, i) => { const e = el('div', {className: x === best ? 'top' : '', title: HUES[i][0]}, dot(i), el('b', {textContent: x})); if (i === spy.me) e.append(el('small', {textContent: 'tu'})); return e; }));
+  }
+}
+function spyTrack() {   // the four steps on top: the ones already reached can be opened again, the vote also before all the clues
+  return [SPYSTEPS, PHASES.indexOf(spy.phase) + 1, i => i === 1 || (i < 4 ? !!spy.seen : voted())];
 }
 
 /* ---------- the games ---------- */
@@ -843,6 +925,7 @@ function route() {
   document.documentElement.dataset.game = game || 'hub';
   document.querySelectorAll('[name=theme-color]').forEach((m, i) => m.content = game ? GAME[game].colors[i] : '#26102e');
   show(game ? GAME[game].opens || 'home' : 'hub');
+  if (game === 'impostore') spyOpen(history.state);
 }
 
 /* ---------- drawing ---------- */
@@ -931,15 +1014,16 @@ function render() {
   const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', onWho = playing && game === 'chisono', onSpy = playing && game === 'impostore', live = onBomb && bomb.phase === 'lit' || onWho && guessing();
   const quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
   $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase, onWho && round.phase, onSpy && 'spy-' + spy.phase].filter(Boolean).join(' ');
-  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet;
+  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet; $('back').setAttribute('aria-label', onSpy && spy.phase !== 'setup' ? 'Indietro' : 'Torna ai giochi');
   $('title').textContent = s.title;
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
   $('say').hidden = !$('say').textContent;
   $('side').hidden = !playing || onSpy && spy.phase === 'setup'; $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : onSpy || many() ? G?.side : 'Giocatori';
-  $('steps').hidden = !turn;
-  [...$('steps').children].forEach((b, i) => {
-    b.disabled = !quiet || i + 1 > far; b.className = i + 1 < step ? 'done' : '';
-    i + 1 === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+  const track = turn ? [STEPS, step, i => i <= far] : onSpy && spy.phase !== 'setup' ? spyTrack() : null;
+  $('steps').hidden = !track;
+  if (track) [...$('steps').children].forEach((b, i) => {
+    b.textContent = track[0][i]; b.disabled = !quiet || !track[2](i + 1); b.className = i + 1 < track[1] ? 'done' : '';
+    i + 1 === track[1] ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
   $('tape').toggleAttribute('hidden', !tape || view === 'score');
   $('bomb').toggleAttribute('hidden', game !== 'bomba' || view === 'score'); drawBomb(onBomb); drawRound(onWho); drawSpy(onSpy);
@@ -970,7 +1054,7 @@ function render() {
 }
 
 /* ---------- controls ---------- */
-$('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), textContent: t, onclick: () => goTo(i + 1)})));
+$('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), textContent: t, onclick: () => game === 'impostore' ? alike({...here(), phase: PHASES[i]}, here()) || spyTo(PHASES[i]) : goTo(i + 1)})));
 for (const id of ['left', 'go', 'right']) $(id).onclick = () => acts[id]?.();
 // The button stays in the same place on every screen, so a double tap would skip a step
 $('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); };
@@ -980,7 +1064,8 @@ $('side').onclick = () => {
   if (game === 'impostore') return spyTo('setup');
   GAME[game].aside(); show(many() ? 'score' : 'home');
 };
-$('back').onclick = () => { location.hash = ''; };
+$('back').onclick = () => { if (game === 'impostore') spyBack(); else location.hash = ''; };
+addEventListener('popstate', e => { if (game === 'impostore' && location.hash === '#impostore') spyOpen(e.state); });
 addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
 $('yes').onclick = () => mark(true); $('no').onclick = () => mark(false);
@@ -988,9 +1073,9 @@ $('cat').append(...[ALL, ...Object.keys(WORDS)].map(c => el('option', {textConte
 $('pace').append(...TIMES.map(x => el('option', {value: x, textContent: x ? x + ' secondi' : 'Senza tempo'}))); $('pace').value = secs;
 $('pace').onchange = e => { setPace(+e.target.value); try { localStorage.setItem(PACEKEY, secs); } catch {} msg = ''; render(); };
 $('many').append(...Array.from({length: HUES.length - 2}, (_, i) => el('label', {}, el('input', {type: 'radio', name: 'many', id: 'many-' + (i + 3), onchange: () => { form.n = i + 3; if (form.me >= form.n) form.me = -1; msg = ''; render(); }}), String(i + 3))));
-$('code').oninput = e => { form.code = e.target.value = e.target.value.replace(/\D/g, ''); msg = ''; if (form.code.length === 4) e.target.blur(); };
+$('code').oninput = e => { form.code = e.target.value = e.target.value.replace(/\D/g, ''); msg = ''; if (form.code.length === 4) e.target.blur(); render(); };
 $('room').onsubmit = e => { e.preventDefault(); $('code').blur(); };
-$('peek').onclick = flip; $('caught').onclick = () => verdict(true); $('fled').onclick = () => verdict(false);
+$('peek').onclick = flip;
 $('lap-prev').onclick = () => spyTo('peek', spy.round - 1); $('lap-next').onclick = () => spyTo('peek', spy.round + 1);
 $('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
 $('skip').onclick = () => { idea = -1; msg = ''; change(() => sc.turn = after().id); };
