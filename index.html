@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al contrario</title>
+<meta name="description" content="Registra una frase, ascoltala al contrario e fai indovinare gli altri. Senza annunci.">
+<meta name="theme-color" content="#ff7a2f" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1f0a27" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Al contrario">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ff7a2f;--ink:#26102e;--shell:#26102e;--shell2:#3b1d46;--btn:#26102e;--btnink:#fff;--soft:rgba(38,16,46,.14)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:592px;min-height:100%;margin:auto;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font:400 clamp(34px,10vw,50px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;text-align:center;transition:transform .35s}
+.back h1{transform:scaleX(-1)}
+svg{display:block;width:100%;height:auto}
+#wave rect{fill:#26102e}
+#wave .off{fill:#d8cbdc}
+.recording #wave rect{fill:#e3203f}
+#time{font:400 25px "Dela Gothic One",Figtree,sans-serif;fill:#26102e;font-variant-numeric:tabular-nums}
+#say{margin:0;min-height:2.9em;display:grid;place-items:center;text-align:center;text-wrap:balance}
+section{display:grid;gap:12px}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55}
+button.main{min-height:68px;font-size:21px;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;gap:12px}
+button.main svg{width:24px;height:24px;flex:none}
+button.warn{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row.one{grid-template-columns:minmax(0,1fr)}
+#idea-text{margin:0;font-weight:700;font-size:22px;line-height:1.25;text-align:center;text-wrap:balance}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:12px}
+legend{float:left;padding:0;font-weight:700}
+.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:700;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--bg)}
+.seg label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+#tries{display:grid;gap:8px}
+#tries button{display:flex;align-items:center;justify-content:space-between;text-align:left}
+#hint{margin:0;font-size:15px;text-align:center;text-wrap:balance}
+button.plain{background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+@media(prefers-reduced-motion:reduce){h1{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Al contrario</h1>
+
+<svg viewBox="0 0 640 404" role="img" aria-label="Musicassetta con la forma d'onda della registrazione">
+  <defs><clipPath id="win"><rect x="176" y="168" width="288" height="88" rx="44"/></clipPath></defs>
+  <rect width="640" height="404" rx="26" fill="var(--shell)"/>
+  <path d="M112 404l22-84h372l22 84z" fill="var(--shell2)"/>
+  <g fill="var(--bg)"><circle cx="196" cy="372" r="11"/><circle cx="444" cy="372" r="11"/><rect x="262" y="362" width="18" height="18" rx="3"/><rect x="360" y="362" width="18" height="18" rx="3"/></g>
+  <g fill="var(--shell2)"><circle cx="20" cy="20" r="8"/><circle cx="620" cy="20" r="8"/><circle cx="20" cy="384" r="8"/><circle cx="620" cy="384" r="8"/></g>
+  <rect x="36" y="34" width="568" height="256" rx="14" fill="#fff"/>
+  <path d="M36 148h568v128a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" fill="#ffd83d"/>
+  <path d="M36 268h568v8a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" fill="#ff7a2f"/>
+  <g id="wave"></g>
+  <rect x="176" y="168" width="288" height="88" rx="44" fill="#120617"/>
+  <g clip-path="url(#win)">
+    <circle id="tapeL" cx="236" cy="212" r="70" fill="#6b3a2a"/><circle id="tapeR" cx="404" cy="212" r="36" fill="#6b3a2a"/>
+  </g>
+  <g id="reelL"></g><g id="reelR"></g>
+  <text id="time" x="106" y="221" text-anchor="middle">0:00</text>
+  <g fill="#26102e" transform="translate(534 212)">
+    <path id="iFwd" d="M-14-18L18 0L-14 18z"/>
+    <path id="iRev" d="M0-17L-28 0L0 17zM28-17L0 0L28 17z" hidden/>
+    <circle id="iRec" r="16" fill="#e3203f" hidden/>
+  </g>
+</svg>
+
+<p id="say" role="status"></p>
+
+<section id="start">
+  <p id="idea-text" hidden></p>
+  <button class="main" id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3203f"/></svg>Registra una frase</button>
+  <div class="row"><button id="idea">Dammi un'idea</button><button id="up">Carica un audio</button></div>
+  <input type="file" id="file" accept="audio/*,video/*" hidden>
+</section>
+
+<section id="live" hidden>
+  <button class="main" id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/></svg>Ferma</button>
+</section>
+
+<section id="game" hidden>
+  <button class="main" id="rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16L1 12zM23 4v16L12 12z" fill="currentColor"/></svg><span>Ascolta al contrario</span></button>
+  <fieldset><legend>Velocità</legend><div class="seg">
+    <label><input type="radio" name="rate" id="r1" value="1" checked>1×</label>
+    <label><input type="radio" name="rate" id="r2" value="0.75">0,75×</label>
+    <label><input type="radio" name="rate" id="r3" value="0.5">0,5×</label>
+  </div></fieldset>
+  <div class="row"><button id="try">Prova a imitarla</button><button id="orig">Svela l'originale</button></div>
+  <p id="hint">Imita il suono al contrario: l'app lo raddrizza e si sente se ci siete andati vicino.</p>
+  <div id="tries"></div>
+  <div class="row" id="foot"><button class="plain" id="save" hidden>Salva l'audio</button><button class="plain" id="new">Nuovo turno</button></div>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const SR = 44100, MAX = 30, N = 56, NS = 'http://www.w3.org/2000/svg';
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const IDEAS = [
+  'La nonna ha nascosto il telecomando in frigo', 'Chi ha mangiato l\'ultima fetta di pizza?', 'Buongiorno, vorrei un cornetto alla crema',
+  'Il gatto mi guarda male da stamattina', 'Trentatré trentini entrarono a Trento', 'Ho perso le chiavi di casa un\'altra volta',
+  'Mamma, butta la pasta che arrivo', 'Domani inizio la dieta, promesso', 'Tanti auguri a te', 'Questo treno è in ritardo di quaranta minuti',
+  'Sopra la panca la capra campa', 'Non è come sembra, posso spiegare', 'Ma il parmigiano sul pesce no', 'Scusi, dov\'è il bagno?',
+  'Volevo solo cinque minuti di silenzio', 'Il mio vicino suona la tromba di notte', 'Nel blu dipinto di blu', 'Ho una fame che non ci vedo',
+  'Un caffè macchiato freddo, grazie', 'Che bella giornata per restare a letto', 'Mi si è scaricato il telefono', 'Tigre contro tigre',
+  'Specchio, specchio delle mie brame', 'Oggi cucino io, ordiniamo il sushi'
+];
+
+let state = 'idle';           // idle | asking | rec | busy | ready
+let phrase = null, tries = [], shown = null, revealed = false, armed = 0;
+let now = null, rec = null, rate = 1, msg = '', idea = -1, angle = 0, last = 0, looping = false, saver = null;
+const audio = new Audio();
+
+/* ---------- audio ---------- */
+function wav(s) {
+  const v = new DataView(new ArrayBuffer(44 + s.length * 2));
+  const str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + s.length * 2, true); str(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, 'data'); v.setUint32(40, s.length * 2, true);
+  for (let i = 0; i < s.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s[i])) * 32767, true);
+  return new Blob([v.buffer], {type: 'audio/wav'});
+}
+async function toTake(blob) {
+  const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const data = await blob.arrayBuffer();
+  const buf = await new Promise((ok, no) => { const p = new Off(1, SR, SR).decodeAudioData(data, ok, no); p?.catch?.(no); });
+  const n = buf.length, mono = new Float32Array(n);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / buf.numberOfChannels; }
+  let peak = 0; for (const x of mono) peak = Math.max(peak, Math.abs(x));
+  if (peak < .008) return null;
+  // Cut the silence at both ends, or the reversed clip would open with a pause
+  const gate = Math.max(.006, peak * .04), pad = SR * .08 | 0;
+  let a = 0, b = n - 1;
+  while (a < b && Math.abs(mono[a]) < gate) a++;
+  while (b > a && Math.abs(mono[b]) < gate) b--;
+  const s = mono.slice(Math.max(0, a - pad), Math.min(n, b + pad, a + 60 * SR));
+  if (s.length < SR * .15) return null;
+  for (let i = 0; i < s.length; i++) s[i] *= .95 / peak;
+  const step = s.length / N;
+  const bars = Array.from({length: N}, (_, k) => { let m = 0; for (let i = k * step | 0; i < (k + 1) * step; i++) m = Math.max(m, Math.abs(s[i] || 0)); return m; });
+  return {fwd: wav(s), rev: wav(s.slice().reverse()), dur: s.length / SR, bars, urls: {}};
+}
+const urlOf = (t, dir) => t.urls[dir] ??= URL.createObjectURL(t[dir]);
+const drop = t => t && Object.values(t.urls).forEach(u => URL.revokeObjectURL(u));
+
+function play(take, dir, id) {
+  if (now?.id === id) return halt();
+  halt(); msg = '';
+  shown = take; now = {take, dir, id};
+  audio.src = urlOf(take, dir);
+  audio.defaultPlaybackRate = audio.playbackRate = rate;
+  audio.play().catch(e => { if (e.name !== 'AbortError') { halt(); msg = 'Non riesco a far partire l\'audio. Tocca di nuovo.'; render(); } });
+  render(); loop();
+}
+function halt() { audio.pause(); now = null; render(); }
+audio.onended = halt;
+
+/* ---------- recording ---------- */
+const rest = () => phrase ? 'ready' : 'idle';
+function noMic(e) {
+  state = rest();
+  msg = e?.name === 'NotFoundError' ? 'Non trovo nessun microfono su questo dispositivo.'
+    : 'Il microfono non è attivo. Consenti l\'accesso nelle impostazioni del sito, ricarica la pagina e riprova.';
+  render();
+}
+async function record(kind) {
+  if (state === 'asking' || state === 'rec' || state === 'busy') return;
+  halt(); msg = '';
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return noMic();
+  state = 'asking'; render();
+  let ctx = null, stream;
+  try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}}); }
+  catch (e) { ctx?.close(); return noMic(e); }
+  const parts = [], mr = new MediaRecorder(stream);
+  const r = rec = {kind, mr, t0: performance.now(), levels: [], next: 0, meter: null};
+  if (ctx) { ctx.resume?.(); const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an); r.meter = {an, d: new Uint8Array(1024)}; }
+  mr.ondataavailable = e => e.data.size && parts.push(e.data);
+  mr.onstop = async () => {
+    clearTimeout(r.timer); stream.getTracks().forEach(t => t.stop()); ctx?.close(); rec = null;
+    state = 'busy'; render();
+    await accept(new Blob(parts, {type: mr.mimeType}), kind, 'Non ho sentito niente. Avvicinati al microfono e riprova.');
+  };
+  mr.start();
+  r.timer = setTimeout(finish, MAX * 1000);
+  state = 'rec'; render(); loop();
+}
+function finish() { if (rec && rec.mr.state !== 'inactive') rec.mr.stop(); }
+async function accept(blob, kind, silent) {
+  let t = null, bad = false;
+  try { t = await toTake(blob); } catch { bad = true; }
+  if (!t) msg = bad ? 'Non riesco a leggere questo audio. Prova con un altro file.' : silent;
+  else if (kind === 'try') { tries.push(t); shown = t; msg = 'Tentativo registrato. Sentilo raddrizzato qui sotto.'; }
+  else { reset(); phrase = shown = t; }
+  state = rest(); render();
+}
+function reset() {
+  halt(); [phrase, ...tries].forEach(drop);
+  phrase = shown = null; tries = []; revealed = false; disarm(); idea = -1; msg = ''; state = 'idle';
+}
+function disarm() { clearTimeout(armed); armed = 0; }
+document.addEventListener('visibilitychange', () => document.hidden && finish());
+
+/* ---------- drawing ---------- */
+const bars = Array.from({length: N}, (_, i) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', 58 + i * 9.4); r.setAttribute('width', 5.6); r.setAttribute('rx', 2.8); $('wave').append(r); return r; });
+for (const [id, x] of [['reelL', 236], ['reelR', 404]])
+  $(id).innerHTML = `<circle cx="${x}" cy="212" r="29" fill="#fff"/><circle cx="${x}" cy="212" r="17" fill="#120617"/>` +
+    [0, 60, 120, 180, 240, 300].map(a => `<rect x="${x - 3.5}" y="192" width="7" height="10" fill="#fff" transform="rotate(${a} ${x} 212)"/>`).join('');
+const idleBar = i => .12 + .5 * Math.abs(Math.sin(i * .37) * Math.sin(i * .13 + .4));
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+function draw() {
+  let p = shown ? 1 : 0, t = shown ? shown.dur : 0, h = shown ? shown.bars : null;
+  if (now) { const k = Math.min(1, audio.currentTime / now.take.dur); p = now.dir === 'rev' ? 1 - k : k; t = p * now.take.dur; }
+  if (rec) { t = (performance.now() - rec.t0) / 1000; p = Math.min(1, t / MAX); h = rec.levels; }
+  bars.forEach((r, i) => {
+    const v = rec ? h[h.length - N + i] || 0 : h ? h[i] : idleBar(i), H = Math.max(6, v * 88), at = (i + .5) / N;
+    r.setAttribute('y', 91 - H / 2); r.setAttribute('height', H);
+    r.setAttribute('class', !rec && (!h || now && (now.dir === 'rev' ? at < p : at > p)) ? 'off' : '');
+  });
+  $('tapeL').setAttribute('r', 72 - 36 * p); $('tapeR').setAttribute('r', 36 + 36 * p);
+  $('reelL').setAttribute('transform', `rotate(${angle} 236 212)`); $('reelR').setAttribute('transform', `rotate(${angle} 404 212)`);
+  $('time').textContent = clock(t);
+}
+function loop() { if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); } }
+function frame(ts) {
+  const dt = Math.min(60, Math.max(0, ts - last)); last = ts;
+  if (!calm.matches) angle = (angle + dt * .2 * (now ? rate * (now.dir === 'rev' ? 1 : -1) : -1)) % 360;
+  if (rec?.meter && ts > rec.next) {
+    rec.next = ts + 55; rec.meter.an.getByteTimeDomainData(rec.meter.d);
+    let m = 0; for (const x of rec.meter.d) m = Math.max(m, Math.abs(x - 128) / 128);
+    rec.levels.push(Math.min(1, m * 1.6));
+  }
+  draw();
+  if (now || rec) requestAnimationFrame(frame); else looping = false;
+}
+function render() {
+  const busy = state === 'busy' || state === 'asking', on = id => now?.id === id;
+  $('app').className = (state === 'rec' ? 'recording' : '') + (now?.dir === 'rev' ? ' back' : '');
+  $('live').hidden = state !== 'rec';
+  $('start').hidden = state === 'rec' || !!phrase;
+  $('game').hidden = state === 'rec' || !phrase;
+  document.querySelectorAll('#start button,#game button').forEach(b => b.disabled = busy);
+  $('idea-text').hidden = idea < 0; $('idea-text').textContent = idea < 0 ? '' : IDEAS[idea];
+  $('idea').textContent = idea < 0 ? 'Dammi un\'idea' : 'Un\'altra idea';
+  $('rev').lastElementChild.textContent = on('rev') ? 'Ferma' : 'Ascolta al contrario';
+  $('orig').textContent = on('orig') ? 'Ferma' : revealed ? 'Ascolta l\'originale' : armed ? 'Sicuri? Tocca ancora' : 'Svela l\'originale';
+  $('orig').className = armed ? 'warn' : '';
+  $('try').textContent = tries.length ? 'Altro tentativo' : 'Prova a imitarla';
+  $('hint').hidden = tries.length > 0;
+  $('tries').replaceChildren(...tries.map((t, i) => {
+    const b = document.createElement('button'), id = 'try' + i, a = document.createElement('span'), c = document.createElement('span');
+    b.id = 'attempt-' + (i + 1); a.textContent = 'Tentativo ' + (i + 1); c.textContent = on(id) ? 'Ferma' : 'Ascolta raddrizzato';
+    b.append(a, c); b.disabled = busy; b.onclick = () => { play(t, 'rev', id); $(b.id)?.focus({preventScroll: true}); }; return b;
+  }));
+  $('save').hidden = !saver; $('foot').className = saver ? 'row' : 'row one';
+  for (const [id, v] of [['iFwd', !now && !rec || now?.dir === 'fwd'], ['iRev', now?.dir === 'rev'], ['iRec', !!rec]]) $(id).toggleAttribute('hidden', !v);
+  $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.'
+    : state === 'rec' ? (rec?.kind === 'try' ? 'Rifai il suono al contrario, poi tocca Ferma.' : 'Sto registrando. Tocca Ferma quando hai finito.')
+    : !phrase ? 'Registra una frase senza farti sentire dagli altri.' : revealed ? 'Ecco la frase. Chi ha indovinato registra la prossima.' : 'Passa il telefono: chi capisce cosa hai detto?');
+  draw();
+}
+
+/* ---------- controls ---------- */
+$('rec').onclick = () => record('phrase');
+$('try').onclick = () => { disarm(); record('try'); };
+$('stop').onclick = finish;
+$('rev').onclick = () => { disarm(); play(phrase, 'rev', 'rev'); };
+$('orig').onclick = () => {
+  if (revealed) return play(phrase, 'fwd', 'orig');
+  if (!armed) { armed = setTimeout(() => { armed = 0; render(); }, 3500); return render(); }
+  disarm(); revealed = true; play(phrase, 'fwd', 'orig');
+};
+$('new').onclick = () => { reset(); render(); $('rec').focus({preventScroll: true}); };
+$('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
+$('up').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  msg = ''; state = 'busy'; render(); await accept(f, 'phrase', 'In questo file non si sente niente.');
+};
+document.querySelectorAll('[name=rate]').forEach(r => r.onchange = () => { rate = +r.value; audio.defaultPlaybackRate = audio.playbackRate = rate; });
+$('save').onclick = async () => {
+  try { await saver(phrase.rev); } catch (e) { if (e?.name !== 'AbortError') { msg = 'Audio non salvato.'; render(); } }
+};
+
+const NAME = 'al-contrario.wav';
+saver = async b => {
+  const f = new File([b], NAME, {type: 'audio/wav'});
+  if (navigator.canShare?.({files: [f]})) return navigator.share({files: [f]});
+  const a = document.createElement('a'); a.href = urlOf(phrase, 'rev'); a.download = NAME; a.click();
+};
+render();
+}
+</script>
+</body>
+</html>
