@@ -15,69 +15,92 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ff7a2f;--ink:#26102e;--shell:#26102e;--shell2:#3b1d46;--btn:#26102e;--btnink:#fff;--soft:rgba(38,16,46,.14)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:592px;min-height:100%;margin:auto;padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px}
-h1{margin:0;font:400 clamp(34px,10vw,50px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;text-align:center;transition:transform .35s}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{max-width:592px;min-height:100vh;min-height:100dvh;margin:auto;padding:10px 16px 0;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{margin:0;font:400 20px/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;transition:transform .35s}
 .back h1{transform:scaleX(-1)}
-svg{display:block;width:100%;height:auto}
+h2{margin:0;font:400 clamp(25px,7.4vw,36px)/1.1 "Dela Gothic One",Figtree,system-ui,sans-serif;text-wrap:balance;overflow-wrap:anywhere;outline:0}
+#head{text-align:center;display:grid;gap:6px}
+#say{margin:0;text-wrap:balance}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#steps button{min-height:44px;padding:0;border-radius:0;background:none;font-size:14px;font-weight:500;display:grid;gap:6px;align-content:center;opacity:1}
+#steps button::before{content:"";height:7px;border-radius:4px;background:var(--soft)}
+#steps .done::before,#steps [aria-current]::before{background:var(--ink)}
+#steps [aria-current]{font-weight:700}
+#tape{display:block;width:100%;flex:1 1 0;min-height:96px;max-height:min(60vw,340px)}
 #wave rect{fill:#26102e}
 #wave .off{fill:#d8cbdc}
 .recording #wave rect{fill:#e3203f}
 #time{font:400 25px "Dela Gothic One",Figtree,sans-serif;fill:#26102e;font-variant-numeric:tabular-nums}
-#say{margin:0;min-height:2.9em;display:grid;place-items:center;text-align:center;text-wrap:balance}
-section{display:grid;gap:12px}
-button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:52px;padding:10px 16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:10px 16px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(1px)}
-button:disabled{opacity:.55}
-button.main{min-height:68px;font-size:21px;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;gap:12px}
-button.main svg{width:24px;height:24px;flex:none}
-button.warn{background:var(--ink);color:var(--bg)}
+button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.row.one{grid-template-columns:minmax(0,1fr)}
-#idea-text{margin:0;font-weight:700;font-size:22px;line-height:1.25;text-align:center;text-wrap:balance}
-fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:12px}
-legend{float:left;padding:0;font-weight:700}
-.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px}
-.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:700;cursor:pointer}
+button.plain{background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+/* the deck: the big round button is what you do in this step */
+#slots{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;gap:8px}
+.slot{background:none;padding:0;min-height:0;border-radius:18px;display:grid;justify-items:center;gap:6px;font-size:15px}
+.slot *{pointer-events:none}
+.slot i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--soft)}
+.slot i svg{width:24px;height:24px;display:block}
+#go{font-size:18px;min-width:120px}
+#go i{width:92px;height:92px;background:var(--btn);color:var(--btnink)}
+#go i svg{width:38px;height:38px}
+.slot.hot i{background:#ffd83d;color:#26102e}
+.slot:disabled{opacity:.45}
+.recording #go i{animation:beat 1.1s infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.extra{display:grid;gap:4px;justify-items:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+#idea-text{margin:0;font-weight:700;font-size:21px;line-height:1.25;text-align:center;text-wrap:balance}
+.seg{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;cursor:pointer}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg label:has(:checked){background:var(--ink);color:var(--bg)}
 .seg label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-#tries{display:grid;gap:8px}
-#tries button{display:flex;align-items:center;justify-content:space-between;text-align:left}
-#hint{margin:0;font-size:15px;text-align:center;text-wrap:balance}
-button.plain{background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-#who{display:flex;flex-wrap:wrap;gap:8px}
-#who button{flex:1 1 40%;overflow-wrap:anywhere}
+#tries{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#who{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#who button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;text-align:left}
+#who span,.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #who [aria-pressed=true]{background:#ffd83d;color:#26102e}
-#score{border-top:2px solid var(--soft);padding-top:20px;margin-top:4px}
-h2{margin:0;font:400 25px/1.1 "Dela Gothic One",Figtree,system-ui,sans-serif}
-#score p{margin:0}
+b{font:400 22px "Dela Gothic One",Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+/* players and points */
+#people{display:grid;gap:10px}
 #players{display:grid;gap:8px}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(40px,auto) 48px;gap:6px;align-items:center;background:var(--soft);border-radius:16px;padding:6px}
-.pl.edit{grid-template-columns:minmax(0,1fr) auto}
+.pl.edit{grid-template-columns:minmax(0,1fr) auto auto}
 .pl.top{--ink:#26102e;--soft:rgba(38,16,46,.14);background:#ffd83d;color:#26102e}
-.pl b{font:400 24px "Dela Gothic One",Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
-.pl button{padding:8px}.pl.edit button{padding:8px 14px}.pl .pt{font-size:26px;line-height:1}
-.pl .name{background:none;text-align:left;padding-left:10px}
-.name span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.name small{display:block;font-size:14px;font-weight:500}
+.pl button{padding:8px 14px}.pl .pt{padding:0;font-size:26px;line-height:1}
+.pl .pt:disabled{opacity:.45}
+.name{font-weight:700;padding-left:10px}
 input[type=text]{width:100%;min-height:52px;border:0;border-radius:14px;padding:0 14px;font:500 17px Figtree,system-ui,sans-serif;background:#fff;color:#26102e}
+.pl input[type=text]{min-height:48px;background:none;color:inherit;font-weight:700;padding:0 10px}
 input::placeholder{color:#6b5a72;opacity:1}
 #add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-@media(prefers-reduced-motion:reduce){h1{transition:none}}
+#note{margin:0;text-align:center;font-weight:700}
+footer{margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:var(--bg);z-index:1}
+#next{width:100%;min-height:60px;font-size:19px;overflow-wrap:anywhere}
+#next.main{background:var(--btn);color:var(--btnink)}
+.home header{justify-content:center;padding-top:8px}
+.home h1{font-size:clamp(34px,10vw,50px)}
+.home #tape{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
+.home #say{min-height:0}
+@media(max-height:620px){main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
+#tape{min-height:64px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
+@media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i{animation:none}}
 </style>
 </head>
 <body>
 <main id="app">
-<h1>Al contrario</h1>
+<header><h1>Al contrario</h1><button id="side"></button></header>
+<nav id="steps" aria-label="Passaggi del turno"></nav>
+<div id="head"><h2 id="title" tabindex="-1"></h2><p id="say" role="status"></p></div>
 
-<svg viewBox="0 0 640 404" role="img" aria-label="Musicassetta con la forma d'onda della registrazione">
+<svg id="tape" viewBox="0 0 640 404" role="img" aria-label="Musicassetta con la forma d'onda della registrazione">
   <defs><clipPath id="win"><rect x="176" y="168" width="288" height="88" rx="44"/></clipPath></defs>
   <rect width="640" height="404" rx="26" fill="var(--shell)"/>
   <path d="M112 404l22-84h372l22 84z" fill="var(--shell2)"/>
@@ -88,9 +111,7 @@ input::placeholder{color:#6b5a72;opacity:1}
   <path d="M36 268h568v8a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" fill="#ff7a2f"/>
   <g id="wave"></g>
   <rect x="176" y="168" width="288" height="88" rx="44" fill="#120617"/>
-  <g clip-path="url(#win)">
-    <circle id="tapeL" cx="236" cy="212" r="70" fill="#6b3a2a"/><circle id="tapeR" cx="404" cy="212" r="36" fill="#6b3a2a"/>
-  </g>
+  <g clip-path="url(#win)"><circle id="tapeL" cx="236" cy="212" r="70" fill="#6b3a2a"/><circle id="tapeR" cx="404" cy="212" r="36" fill="#6b3a2a"/></g>
   <g id="reelL"></g><g id="reelR"></g>
   <text id="time" x="106" y="221" text-anchor="middle">0:00</text>
   <g fill="#26102e" transform="translate(534 212)">
@@ -100,42 +121,35 @@ input::placeholder{color:#6b5a72;opacity:1}
   </g>
 </svg>
 
-<p id="say" role="status"></p>
+<div id="slots">
+  <button class="slot" id="left"><i></i><span></span></button>
+  <button class="slot" id="go"><i></i><span></span></button>
+  <button class="slot" id="right"><i></i><span></span></button>
+</div>
 
-<section id="start">
+<div class="extra" id="x1">
   <p id="idea-text" hidden></p>
-  <button class="main" id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3203f"/></svg>Registra una frase</button>
-  <div class="row"><button id="idea">Dammi un'idea</button><button id="up">Carica un audio</button></div>
+  <div class="links"><button id="idea"></button><button class="plain" id="skip"></button><button class="plain" id="up">Carica un audio</button></div>
   <input type="file" id="file" accept="audio/*,video/*" hidden>
-</section>
+</div>
+<div class="extra" id="x2">
+  <div class="seg" role="group" aria-label="Velocità">
+    <label><input type="radio" name="rate" id="r1" value="1" checked>Normale</label>
+    <label><input type="radio" name="rate" id="r2" value="0.75">Lento</label>
+    <label><input type="radio" name="rate" id="r3" value="0.5">Lentissimo</label>
+  </div>
+</div>
+<div class="extra" id="x3"><div id="tries" role="group" aria-label="Tentativi"></div></div>
+<div class="extra" id="x4"><div id="who" role="group" aria-label="Chi ha indovinato?"></div></div>
 
-<section id="live" hidden>
-  <button class="main" id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/></svg>Ferma</button>
-</section>
-
-<section id="game" hidden>
-  <button class="main" id="rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16L1 12zM23 4v16L12 12z" fill="currentColor"/></svg><span>Ascolta al contrario</span></button>
-  <fieldset><legend>Velocità</legend><div class="seg">
-    <label><input type="radio" name="rate" id="r1" value="1" checked>1×</label>
-    <label><input type="radio" name="rate" id="r2" value="0.75">0,75×</label>
-    <label><input type="radio" name="rate" id="r3" value="0.5">0,5×</label>
-  </div></fieldset>
-  <div class="row"><button id="try">Prova a imitarla</button><button id="orig">Svela l'originale</button></div>
-  <div id="who" role="group" aria-label="Chi ha indovinato?" hidden></div>
-  <p id="hint">Imita il suono al contrario: l'app lo raddrizza e si sente se ci siete andati vicino.</p>
-  <div id="tries"></div>
-  <div class="row" id="foot"><button class="plain" id="save" hidden>Salva l'audio</button><button class="plain" id="new">Nuovo turno</button></div>
-</section>
-
-<section id="score">
-  <h2>Punti</h2>
-  <p id="score-tip">Aggiungi i giocatori nell'ordine in cui passate il telefono.</p>
+<section id="people">
   <div id="players"></div>
   <form id="add"><input type="text" id="name" maxlength="20" placeholder="Nome del giocatore" aria-label="Nome del giocatore" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button>Aggiungi</button></form>
-  <p id="score-msg" role="status" hidden></p>
-  <button class="plain" id="undo" hidden></button>
-  <div class="row" id="score-foot" hidden><button class="plain" id="edit">Modifica</button><button class="plain" id="zero">Azzera i punti</button></div>
+  <p id="note" role="status" hidden></p>
+  <div class="links"><button class="plain" id="undo"></button><button class="plain" id="names">Cambia giocatori</button><button class="plain" id="zero">Azzera i punti</button></div>
 </section>
+
+<footer><button id="next"></button></footer>
 </main>
 
 <script>
@@ -143,6 +157,7 @@ input::placeholder{color:#6b5a72;opacity:1}
 const $ = id => document.getElementById(id);
 const SR = 44100, MAX = 30, N = 56, NS = 'http://www.w3.org/2000/svg';
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const STEPS = ['Registra', 'Ascolta', 'Imita', 'Svela'];
 const IDEAS = [
   'La nonna ha nascosto il telecomando in frigo', 'Chi ha mangiato l\'ultima fetta di pizza?', 'Buongiorno, vorrei un cornetto alla crema',
   'Il gatto mi guarda male da stamattina', 'Trentatré trentini entrarono a Trento', 'Ho perso le chiavi di casa un\'altra volta',
@@ -152,10 +167,17 @@ const IDEAS = [
   'Un caffè macchiato freddo, grazie', 'Che bella giornata per restare a letto', 'Mi si è scaricato il telefono', 'Tigre contro tigre',
   'Specchio, specchio delle mie brame', 'Oggi cucino io, ordiniamo il sushi'
 ];
+const ICON = {
+  rec: '<circle cx="12" cy="12" r="9" fill="#e3203f"/>', stop: '<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/>',
+  rev: '<path d="M12 4v16L1 12zM23 4v16L12 12z" fill="currentColor"/>', fwd: '<path d="M6 3l15 9-15 9z" fill="currentColor"/>',
+  send: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+};
 
-let state = 'idle';           // idle | asking | rec | busy | ready
-let phrase = null, tries = [], shown = null, revealed = false, armed = 0;
-let now = null, rec = null, rate = 1, msg = '', idea = -1, angle = 0, last = 0, looping = false, saver = null;
+let view = 'home';            // home (who plays) | play (the four steps) | score
+let step = 1, far = 1;        // current step, and the furthest one reached this turn
+let state = 'idle';           // idle | asking | rec | busy
+let phrase = null, tries = [], shown = null, heard = false, revealed = false, noMicYet = false;
+let now = null, rec = null, rate = 1, msg = '', idea = -1, angle = 0, last = 0, looping = false;
 const audio = new Audio();
 
 /* ---------- audio ---------- */
@@ -185,8 +207,8 @@ async function toTake(blob) {
   const s = mono.slice(Math.max(0, a - pad), Math.min(n, b + pad, a + 60 * SR));
   if (s.length < SR * .15) return null;
   for (let i = 0; i < s.length; i++) s[i] *= .95 / peak;
-  const step = s.length / N;
-  const bars = Array.from({length: N}, (_, k) => { let m = 0; for (let i = k * step | 0; i < (k + 1) * step; i++) m = Math.max(m, Math.abs(s[i] || 0)); return m; });
+  const w = s.length / N;
+  const bars = Array.from({length: N}, (_, k) => { let m = 0; for (let i = k * w | 0; i < (k + 1) * w; i++) m = Math.max(m, Math.abs(s[i] || 0)); return m; });
   return {fwd: wav(s), rev: wav(s.slice().reverse()), dur: s.length / SR, bars, urls: {}};
 }
 const urlOf = (t, dir) => t.urls[dir] ??= URL.createObjectURL(t[dir]);
@@ -197,23 +219,24 @@ function play(take, dir, id) {
   halt(); msg = '';
   shown = take; now = {take, dir, id};
   audio.src = urlOf(take, dir);
-  audio.defaultPlaybackRate = audio.playbackRate = rate;
+  speed();
   audio.play().catch(e => { if (e.name !== 'AbortError') { halt(); msg = 'Non riesco a far partire l\'audio. Tocca di nuovo.'; render(); } });
   render(); loop();
 }
+// The chosen speed is for the backwards phrase: the answer and the attempts always play as they are
+function speed() { audio.defaultPlaybackRate = audio.playbackRate = now?.id === 'rev' ? rate : 1; }
 function halt() { audio.pause(); now = null; render(); }
 audio.onended = halt;
 
 /* ---------- recording ---------- */
-const rest = () => phrase ? 'ready' : 'idle';
 function noMic(e) {
-  state = rest();
+  state = 'idle'; noMicYet = true;
   msg = e?.name === 'NotFoundError' ? 'Non trovo nessun microfono su questo dispositivo.'
     : 'Il microfono non è attivo. Consenti l\'accesso nelle impostazioni del sito, ricarica la pagina e riprova.';
   render();
 }
 async function record(kind) {
-  if (state === 'asking' || state === 'rec' || state === 'busy') return;
+  if (state !== 'idle') return;
   halt(); msg = '';
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return noMic();
   state = 'asking'; render();
@@ -238,17 +261,78 @@ function finish() { if (rec && rec.mr.state !== 'inactive') rec.mr.stop(); }
 async function accept(blob, kind, silent) {
   let t = null, bad = false;
   try { t = await toTake(blob); } catch { bad = true; }
-  if (!t) msg = bad ? 'Non riesco a leggere questo audio. Prova con un altro file.' : silent;
-  else if (kind === 'try') { tries.push(t); shown = t; msg = 'Tentativo registrato. Sentilo raddrizzato qui sotto.'; }
-  else { reset(); phrase = shown = t; }
-  state = rest(); render();
+  state = 'idle';
+  if (!t) { msg = bad ? 'Non riesco a leggere questo audio. Prova con un altro file.' : silent; return render(); }
+  if (kind === 'try') { tries.push(t); shown = t; return render(); }
+  clearTurn(); phrase = shown = t; goTo(2);
 }
-function reset() {
-  halt(); [phrase, ...tries].forEach(drop);
-  phrase = shown = null; tries = []; revealed = false; won.clear(); disarm(); idea = -1; msg = ''; state = 'idle';
-}
-function disarm() { clearTimeout(armed); armed = 0; }
 document.addEventListener('visibilitychange', () => document.hidden && finish());
+
+/* ---------- the turn ---------- */
+function clearTurn() {
+  halt(); [phrase, ...tries].forEach(drop);
+  phrase = shown = null; tries = []; heard = revealed = false; won.clear(); idea = -1; msg = ''; step = far = 1;
+}
+function goTo(n) {
+  halt(); view = 'play'; step = n; far = Math.max(far, n); msg = '';
+  shown = n === 3 && tries.length ? tries.at(-1) : phrase;
+  render(); arrive();
+}
+function show(v) { halt(); view = v; msg = ''; note(''); undo = null; drawPeople(); render(); arrive(); }
+let since = -1e3;              // when this screen appeared
+function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus({preventScroll: true}); }
+
+/* ---------- players and points ---------- */
+const KEY = 'al-contrario';
+let sc = {p: [], turn: 0};    // p: players in turn order {id, n: name, s: points}; turn: id of who records
+let won = new Set(), undo = null;
+try {
+  const o = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id)), turn: o.turn};
+} catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
+const player = id => sc.p.find(x => x.id === id);
+const many = () => sc.p.length > 1, scored = () => sc.p.some(x => x.s);
+const after = () => sc.p[(sc.p.indexOf(player(sc.turn)) + 1) % sc.p.length];
+const taken = (n, id) => sc.p.some(x => x.id !== id && x.n.toLowerCase() === n.toLowerCase());
+function change(fn, label) {
+  undo = label ? {label, sc: JSON.stringify(sc), won: [...won]} : null;
+  fn();
+  if (!player(sc.turn)) sc.turn = sc.p[0]?.id ?? 0;
+  save(); drawPeople(); render();
+}
+const points = (x, d) => change(() => x.s = Math.max(0, x.s + d));
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function note(t) { $('note').textContent = t; $('note').hidden = !t; }
+function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({preventScroll: true}); }
+// Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
+function drawPeople() {
+  const best = Math.max(1, ...sc.p.map(x => x.s));
+  keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
+    if (view === 'home') {
+      const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
+      i.onchange = () => { const n = i.value.trim(); if (!n || taken(n, x.id)) { i.value = x.n; note(n ? 'Questo nome c\'è già.' : 'Il nome non può essere vuoto.'); } else { note(''); x.n = n; undo = null; save(); render(); } };
+      return el('div', {className: 'pl edit'}, i, ...(scored() ? [el('b', {textContent: x.s})] : []),
+        el('button', {id: 'del-' + x.id, textContent: 'Togli', ariaLabel: 'Togli ' + x.n, onclick: () => remove(x)}));
+    }
+    return el('div', {className: 'pl' + (x.s === best ? ' top' : '')}, el('span', {className: 'name', textContent: x.n}),
+      el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli un punto a ' + x.n, disabled: !x.s, onclick: () => points(x, -1)}),
+      el('b', {textContent: x.s}),
+      el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Un punto a ' + x.n, onclick: () => points(x, 1)}));
+  })));
+}
+function remove(x) {
+  const i = sc.p.indexOf(x);
+  change(() => { sc.p.splice(i, 1); won.delete(x.id); if (sc.turn === x.id) sc.turn = (sc.p[i] || sc.p[0])?.id; }, x.n + ' non gioca più.');
+}
+// True when the field is empty or its name was added
+function addName() {
+  const n = $('name').value.trim(); if (!n) return true;
+  if (taken(n)) { note('Questo nome c\'è già.'); return false; }
+  $('name').value = ''; note('');
+  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0}));
+  return true;
+}
 
 /* ---------- drawing ---------- */
 const bars = Array.from({length: N}, (_, i) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', 58 + i * 9.4); r.setAttribute('width', 5.6); r.setAttribute('rx', 2.8); $('wave').append(r); return r; });
@@ -283,135 +367,112 @@ function frame(ts) {
   draw();
   if (now || rec) requestAnimationFrame(frame); else looping = false;
 }
+
+/* What each step says and offers. A slot is [label, icon, action, id of what it plays]. */
+function scene() {
+  const who = many() ? player(sc.turn).n : '', t = tries.at(-1), rev = () => play(phrase, 'rev', 'rev');
+  if (view === 'home') return {
+    title: 'Chi gioca?', say: many() ? '' : sc.p.length ? 'Aggiungi almeno un altro nome.' : 'Aggiungi i nomi nell\'ordine in cui vi passate il telefono.',
+    next: [phrase ? 'Torna al gioco' : scored() ? 'Continua la partita' : sc.p.length ? 'Inizia' : 'Gioca senza punti', () => addName() && goTo(phrase ? step : 1), true]};
+  if (view === 'score') return {title: 'Punti', say: '', next: ['Torna al gioco', () => goTo(step), true]};
+  if (step === 1) return {
+    title: who ? who + ', tocca a te' : 'Registra una frase',
+    say: phrase ? 'Frase registrata. Puoi rifarla o andare avanti.' : 'Allontanati e registra una frase senza farti sentire.',
+    go: [phrase ? 'Rifai' : 'Registra', 'rec', () => record('phrase')], next: phrase && ['Avanti', () => goTo(2), true]};
+  if (step === 2) return {
+    title: who ? 'Cosa ha detto ' + who + '?' : 'Che frase è?', say: 'Passa il telefono agli altri.',
+    go: ['Ascolta al contrario', 'rev', () => { heard = true; rev(); }, 'rev'], right: ['Manda', 'send', send],
+    next: ['Avanti: imitate il suono', () => goTo(3), heard]};
+  if (step === 3) return {
+    title: 'Imitate il suono', say: t ? 'Ora ascoltate il tentativo: l\'app lo ha raddrizzato.' : 'Riascoltate, poi registrate la vostra imitazione. L\'app la raddrizza.',
+    left: ['Riascolta', 'rev', rev, 'rev'], go: [t ? 'Riprova' : 'Registra', 'rec', () => record('try')],
+    right: ['Tentativo', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1), !!t],
+    next: [t ? 'Avanti: la risposta' : 'Salta: vai alla risposta', () => goTo(4), !!t]};
+  if (!revealed) return {
+    title: 'Avete indovinato?', say: 'Dite ad alta voce la vostra risposta, poi svelate la frase.',
+    go: ['Svela la frase', 'fwd', () => { revealed = true; play(phrase, 'fwd', 'orig'); }]};
+  return {
+    title: who ? 'Chi ha indovinato?' : 'Ecco la frase', say: who ? 'Tocca chi ha indovinato: vale un punto.' : 'Chi ha indovinato registra la prossima.',
+    left: ['Al contrario', 'rev', rev, 'rev'], go: ['Riascolta', 'fwd', () => play(phrase, 'fwd', 'orig'), 'orig'],
+    right: t && ['Tentativo', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1)],
+    next: [who ? 'Prossimo turno: ' + after().n : 'Nuovo turno', () => { clearTurn(); change(() => { if (sc.p.length) sc.turn = after().id; }); goTo(1); }, true]};
+}
+let acts = {};
+function slot(id, s) {
+  const b = $(id), on = s && now?.id === s[3] && !!s[3], live = id === 'go' && state === 'rec';
+  b.style.visibility = s && (state !== 'rec' || id === 'go') ? '' : 'hidden';
+  if (!s) return;
+  const icon = live || on ? 'stop' : s[1];
+  if (b.dataset.icon !== icon) { b.dataset.icon = icon; b.firstElementChild.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>`; }
+  b.lastElementChild.textContent = live || on ? 'Ferma' : s[0];
+  b.disabled = state === 'asking' || state === 'busy' || s[4] === false;
+  b.classList.toggle('hot', id === 'right' && step === 3 && s[4] !== false);
+  acts[id] = live ? finish : s[2];
+}
 function render() {
-  const busy = state === 'busy' || state === 'asking', on = id => now?.id === id, many = sc.p.length > 1;
-  $('app').className = (state === 'rec' ? 'recording' : '') + (now?.dir === 'rev' ? ' back' : '');
-  $('live').hidden = state !== 'rec';
-  $('start').hidden = state === 'rec' || !!phrase;
-  $('game').hidden = state === 'rec' || !phrase;
-  document.querySelectorAll('#start button,#game button').forEach(b => b.disabled = busy);
+  const s = scene(), playing = view === 'play', quiet = state === 'idle', at = n => playing && step === n && state !== 'rec';
+  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', playing && step === 4 && revealed && many() && 'won'].filter(Boolean).join(' ');
+  $('title').textContent = s.title;
+  $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
+  $('say').hidden = !$('say').textContent;
+  $('side').hidden = !playing; $('side').disabled = !quiet; $('side').textContent = many() ? 'Punti' : 'Giocatori';
+  $('steps').hidden = !playing;
+  [...$('steps').children].forEach((b, i) => {
+    b.disabled = !quiet || i + 1 > far; b.className = i + 1 < step ? 'done' : '';
+    i + 1 === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+  });
+  $('tape').toggleAttribute('hidden', view === 'score');
+  $('slots').hidden = !playing; if (playing) for (const id of ['left', 'go', 'right']) slot(id, s[id]);
+
+  $('x1').hidden = !at(1);
   $('idea-text').hidden = idea < 0; $('idea-text').textContent = idea < 0 ? '' : IDEAS[idea];
-  $('idea').textContent = idea < 0 ? 'Dammi un\'idea' : 'Un\'altra idea';
-  $('rev').lastElementChild.textContent = on('rev') ? 'Ferma' : 'Ascolta al contrario';
-  $('orig').textContent = on('orig') ? 'Ferma' : revealed ? 'Ascolta l\'originale' : armed ? 'Sicuri? Tocca ancora' : 'Svela l\'originale';
-  $('orig').className = armed ? 'warn' : '';
-  $('try').textContent = tries.length ? 'Altro tentativo' : 'Prova a imitarla';
-  $('hint').hidden = tries.length > 0 || revealed;
-  $('score').hidden = state === 'rec';
-  drawWho();
-  $('tries').replaceChildren(...tries.map((t, i) => {
-    const b = document.createElement('button'), id = 'try' + i, a = document.createElement('span'), c = document.createElement('span');
-    b.id = 'attempt-' + (i + 1); a.textContent = 'Tentativo ' + (i + 1); c.textContent = on(id) ? 'Ferma' : 'Ascolta raddrizzato';
-    b.append(a, c); b.disabled = busy; b.onclick = () => { play(t, 'rev', id); $(b.id)?.focus({preventScroll: true}); }; return b;
-  }));
-  $('save').hidden = !saver; $('foot').className = saver ? 'row' : 'row one';
+  $('idea').textContent = idea < 0 ? 'Dammi un\'idea' : 'Un\'altra idea'; $('idea').hidden = !!phrase;
+  $('skip').hidden = !!phrase || !many(); $('skip').textContent = many() ? 'Salta ' + player(sc.turn).n : '';
+  $('up').hidden = !noMicYet;
+  $('x2').hidden = !at(2);
+  $('x3').hidden = !at(3) || tries.length < 2;
+  $('tries').replaceChildren(...tries.map((t, i) => el('button', {id: 'attempt-' + (i + 1), textContent: now?.id === 'try' + i ? 'Ferma' : 'Tentativo ' + (i + 1), onclick: () => keepFocus(() => play(t, 'rev', 'try' + i))})));
+  $('x4').hidden = !at(4) || !revealed || !many();
+  keepFocus(() => $('who').replaceChildren(...sc.p.filter(x => x.id !== sc.turn).map(x => {   // whoever recorded the phrase cannot guess it
+    const on = won.has(x.id), b = el('button', {id: 'won-' + x.id, onclick: () => { won[on ? 'delete' : 'add'](x.id); points(x, on ? -1 : 1); }}, el('span', {textContent: x.n}), el('b', {textContent: x.s}));
+    b.setAttribute('aria-pressed', on); return b;
+  })));
+
+  $('people').hidden = playing; $('add').hidden = view !== 'home';
+  $('undo').hidden = !undo; $('undo').textContent = undo ? undo.label + ' Annulla' : '';
+  $('names').hidden = view !== 'score'; $('zero').hidden = !scored();
+  const n = s.next, f = n && state !== 'rec';
+  $('next').hidden = !f; $('next').disabled = !quiet;
+  if (f) { $('next').textContent = n[0]; $('next').className = n[2] ? 'main' : ''; acts.next = n[1]; }
   for (const [id, v] of [['iFwd', !now && !rec || now?.dir === 'fwd'], ['iRev', now?.dir === 'rev'], ['iRec', !!rec]]) $(id).toggleAttribute('hidden', !v);
-  $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.'
-    : state === 'rec' ? (rec?.kind === 'try' ? 'Rifai il suono al contrario, poi tocca Ferma.' : 'Sto registrando. Tocca Ferma quando hai finito.')
-    : !phrase ? (many ? 'Tocca a ' + player(sc.turn).n + ': registra una frase senza farti sentire.' : 'Registra una frase senza farti sentire dagli altri.')
-    : revealed ? many ? 'Ecco la frase. Chi ha indovinato? Tocca il nome.' : 'Ecco la frase. Chi ha indovinato registra la prossima.' : 'Passa il telefono: chi capisce cosa hai detto?');
   draw();
 }
 
-/* ---------- score ---------- */
-const KEY = 'al-contrario';
-let sc = {p: [], turn: 0};    // p: players in turn order {id, n: name, s: points}; turn: id of who records
-let won = new Set(), edit = false, undo = null;
-try {
-  const o = JSON.parse(localStorage.getItem(KEY));
-  if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id)), turn: o.turn};
-} catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
-const player = id => sc.p.find(x => x.id === id);
-function change(fn, label) {
-  undo = label ? {label, sc: JSON.stringify(sc), won: [...won]} : null;
-  fn();
-  if (!player(sc.turn)) sc.turn = sc.p[0]?.id ?? 0;
-  if (!sc.p.length) edit = false;
-  save(); drawScore(); render();
-}
-const points = (x, d) => change(() => x.s = Math.max(0, x.s + d));
-function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
-function scoreMsg(t) { $('score-msg').textContent = t; $('score-msg').hidden = !t; }
-function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({preventScroll: true}); }
-// Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
-function drawScore() {
-  const best = Math.max(1, ...sc.p.map(x => x.s)), many = sc.p.length > 1;
-  keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
-    if (edit) {
-      const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
-      i.onchange = () => { const n = i.value.trim(); if (!n || taken(n, x.id)) { i.value = x.n; scoreMsg(n ? 'Questo nome c\'è già.' : 'Il nome non può essere vuoto.'); } else { scoreMsg(''); x.n = n; undo = null; $('undo').hidden = true; save(); render(); } };
-      return el('div', {className: 'pl edit'}, i, el('button', {id: 'del-' + x.id, textContent: 'Togli', ariaLabel: 'Togli ' + x.n, onclick: () => remove(x)}));
-    }
-    const turn = many && x.id === sc.turn;
-    return el('div', {className: 'pl' + (x.s === best ? ' top' : '')},
-      el('button', {id: 'turn-' + x.id, className: 'name', ariaLabel: turn ? x.n + ', registra adesso' : 'Fai registrare ' + x.n, onclick: () => change(() => sc.turn = x.id)},
-        el('span', {textContent: x.n}), ...(turn ? [el('small', {textContent: 'Registra adesso'})] : [])),
-      el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli un punto a ' + x.n, disabled: !x.s, onclick: () => points(x, -1)}),
-      el('b', {textContent: x.s}),
-      el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Un punto a ' + x.n, onclick: () => points(x, 1)}));
-  })));
-  $('score-tip').hidden = many;
-  $('score-foot').hidden = !sc.p.length;
-  $('edit').textContent = edit ? 'Fine' : 'Modifica';
-  $('undo').hidden = !undo; $('undo').textContent = undo ? undo.label + ' Annulla' : '';
-}
-const taken = (n, id) => sc.p.some(x => x.id !== id && x.n.toLowerCase() === n.toLowerCase());
-function remove(x) {
-  const i = sc.p.indexOf(x);
-  change(() => { sc.p.splice(i, 1); won.delete(x.id); if (sc.turn === x.id) sc.turn = (sc.p[i] || sc.p[0])?.id; }, x.n + ' non gioca più.');
-}
-function drawWho() {
-  const list = sc.p.filter(x => x.id !== sc.turn);   // whoever recorded the phrase cannot guess it
-  $('who').hidden = !revealed || !list.length;
-  keepFocus(() => $('who').replaceChildren(...list.map(x => {
-    const on = won.has(x.id), b = el('button', {id: 'won-' + x.id, textContent: on ? x.n + ' +1' : x.n, onclick: () => { won[on ? 'delete' : 'add'](x.id); points(x, on ? -1 : 1); }});
-    b.setAttribute('aria-pressed', on); return b;
-  })));
-}
-$('add').onsubmit = e => {
-  e.preventDefault();
-  const n = $('name').value.trim(); if (!n) return $('name').focus();
-  if (taken(n)) return scoreMsg('Questo nome c\'è già.');
-  $('name').value = ''; scoreMsg('');
-  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0}));
-};
-$('edit').onclick = () => { edit = !edit; undo = null; scoreMsg(''); drawScore(); };
+/* ---------- controls ---------- */
+$('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), textContent: t, onclick: () => goTo(i + 1)})));
+for (const id of ['left', 'go', 'right']) $(id).onclick = () => acts[id]?.();
+// The button stays in the same place on every screen, so a double tap would skip a step
+$('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); };
+$('side').onclick = () => show(many() ? 'score' : 'home');
+$('names').onclick = () => show('home');
+$('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
+$('skip').onclick = () => { idea = -1; msg = ''; change(() => sc.turn = after().id); };
+$('add').onsubmit = e => { e.preventDefault(); if (!$('name').value.trim()) $('name').focus(); addName(); };
 $('zero').onclick = () => change(() => { sc.p.forEach(x => x.s = 0); won.clear(); }, 'Punti azzerati.');
 $('undo').onclick = () => { const u = undo; if (u) change(() => { sc = JSON.parse(u.sc); won = new Set(u.won); }); };
-
-/* ---------- controls ---------- */
-$('rec').onclick = () => record('phrase');
-$('try').onclick = () => { disarm(); record('try'); };
-$('stop').onclick = finish;
-$('rev').onclick = () => { disarm(); play(phrase, 'rev', 'rev'); };
-$('orig').onclick = () => {
-  if (revealed) return play(phrase, 'fwd', 'orig');
-  if (!armed) { armed = setTimeout(() => { armed = 0; render(); }, 3500); return render(); }
-  disarm(); revealed = true; play(phrase, 'fwd', 'orig');
-};
-$('new').onclick = () => {
-  reset();
-  change(() => { if (sc.p.length) sc.turn = sc.p[(sc.p.indexOf(player(sc.turn)) + 1) % sc.p.length].id; });
-  $('rec').focus({preventScroll: true});
-};
-$('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
 $('up').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   msg = ''; state = 'busy'; render(); await accept(f, 'phrase', 'In questo file non si sente niente.');
 };
-document.querySelectorAll('[name=rate]').forEach(r => r.onchange = () => { rate = +r.value; audio.defaultPlaybackRate = audio.playbackRate = rate; });
-$('save').onclick = async () => {
-  try { await saver(phrase.rev); } catch (e) { if (e?.name !== 'AbortError') { msg = 'Audio non salvato.'; render(); } }
-};
-
-const NAME = 'al-contrario.wav';
-saver = async b => {
-  const f = new File([b], NAME, {type: 'audio/wav'});
-  if (navigator.canShare?.({files: [f]})) return navigator.share({files: [f]});
-  const a = document.createElement('a'); a.href = urlOf(phrase, 'rev'); a.download = NAME; a.click();
-};
+document.querySelectorAll('[name=rate]').forEach(r => r.onchange = () => { rate = +r.value; speed(); });
+async function send() {
+  const f = new File([phrase.rev], 'al-contrario.wav', {type: 'audio/wav'});
+  try {
+    if (navigator.canShare?.({files: [f]})) await navigator.share({files: [f]});
+    else el('a', {href: urlOf(phrase, 'rev'), download: f.name}).click();
+  } catch (e) { if (e?.name !== 'AbortError') { msg = 'Audio non mandato.'; render(); } }
+}
 change(() => {});
 }
 </script>
