@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giochini</title>
-<meta name="description" content="Giochi di gruppo da fare con un solo telefono, senza annunci: Al contrario e La bomba.">
+<meta name="description" content="Giochi di gruppo da fare con un solo telefono, senza annunci: Al contrario, La bomba e Chi sono?">
 <meta name="theme-color" content="#ff7a2f" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#1f0a27" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,6 +18,10 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f0a27;--ink:#ffeadd;--shell:#ff7a2f;--shell2:#d95a14;--btn:#ffd83d;--btnink:#26102e;--soft:rgba(255,234,221,.14);--onshell:#26102e}}
 :root[data-game=bomba]{--bg:#ffd83d;--hi:#ff7a2f}
 @media(prefers-color-scheme:dark){:root[data-game=bomba]{--bg:#1f0a27;--hi:#ffd83d}}
+:root[data-game=chisono]{--bg:#5cc8ff}
+@media(prefers-color-scheme:dark){:root[data-game=chisono]{--bg:#1f0a27}}
+:root[data-game=chisono][data-flash=yes]{--bg:#3fd072;--ink:#26102e}
+:root[data-game=chisono][data-flash=no]{--bg:#ff7a2f;--ink:#26102e}
 :root[data-game=hub]{color-scheme:dark;--bg:#26102e;--ink:#fff;--soft:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -98,12 +102,37 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 /* the list of games */
 .hub header{padding-top:14px}.hub h1{font-size:clamp(40px,12vw,60px)}
 .hub #head{text-align:left}.hub h2{font:500 19px/1.4 Figtree,system-ui,sans-serif}
-#hub{display:grid;gap:14px;flex:1 0 auto;grid-auto-rows:minmax(170px,1fr);max-height:560px;padding:4px 0 20px}
+#hub{display:grid;gap:14px;flex:1 0 auto;grid-auto-rows:minmax(158px,1fr);max-height:700px;padding:4px 0 20px}
 .hub footer{display:none}
-.card{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:6px;border-radius:26px;padding:20px 14px 20px 22px;color:#26102e;text-decoration:none;overflow:hidden}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:6px;border-radius:26px;padding:12px 14px 12px 20px;font-size:16px;line-height:1.35;color:#26102e;text-decoration:none;overflow:hidden}
 .card strong{display:block;font:400 clamp(25px,7.6vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:8px}
-.card svg{width:100%;height:auto;display:block}
+.card svg{width:100%;height:auto;max-height:126px;display:block}
 .card:active{transform:scale(.985)}.card:focus-visible{outline-color:#fff}
+/* Chi sono? */
+#face{display:block;width:100%;flex:1 1 0;min-height:100px;max-height:min(80vw,380px)}
+.count,.guess{max-width:none}
+#word{flex:1 1 0;min-height:0;overflow:hidden;display:grid;align-items:center;text-align:center;font-family:"Dela Gothic One",Figtree,system-ui,sans-serif;line-height:1.05}
+#word span{display:block}
+#word.slim{font-family:Figtree,system-ui,sans-serif;font-weight:700}
+.guess #title{font-size:34px;font-variant-numeric:tabular-nums}
+#calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#calls button{min-height:72px;font-size:21px}
+#yes{background:var(--btn);color:var(--btnink)}
+#kind{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;font-weight:700}
+select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;border:0;border-radius:14px;padding:0 44px 0 16px;font:700 17px Figtree,system-ui,sans-serif;color:var(--ink);
+  background:var(--soft) no-repeat right 16px center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7l9 10 9-10' fill='none' stroke='%23888' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+option{color:#26102e;background:#fff}
+#tips{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:15px;line-height:1.25}
+#tips div{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--soft)}
+#tips svg{width:22px;height:22px;flex:none}#tips strong{display:block;font-size:17px}
+#tap-tip{margin:0;font-size:15px;text-align:center;text-wrap:balance}
+#xw{gap:10px}
+#found{width:100%;display:grid;justify-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#found button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 12px;text-align:left;overflow-wrap:anywhere}
+#found [aria-pressed=true]{background:var(--hi);color:#26102e}
+#found [aria-pressed=false] span{opacity:.72}
+#found svg{width:20px;height:20px;flex:none}
+@media(orientation:landscape) and (max-height:500px){.count,.guess{gap:4px;padding-top:4px}.guess header,.count header{min-height:40px}.guess #head{margin-top:-44px}.count #head{margin-top:-40px;pointer-events:none}#calls button{min-height:52px}.guess footer,.count footer{padding:2px 0 6px}}
 /* the bomb */
 #bomb{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:min(82vw,400px)}
 #syl{font-family:"Dela Gothic One",Figtree,sans-serif;fill:var(--onshell)}
@@ -127,10 +156,10 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 .life i{display:flex;gap:3px;flex:none}.life i svg{width:20px;height:20px;fill:currentColor}.life i .no{opacity:.22}
 .two .life{padding-inline:10px}.two .life i{gap:1px}.two .life i svg{width:16px;height:16px}
 .name small{display:block;font-weight:500;font-size:14px}
-.home #tape,.home #bomb{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
+.home #tape,.home #bomb,.home #face{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
 .home #say{min-height:0}
 @media(max-height:620px){main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
-#tape{min-height:64px}#bomb{min-height:90px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
+#tape{min-height:64px}#bomb{min-height:90px}#face{min-height:70px}#tips{line-height:1.15}#tips div{padding:5px 10px}#xw{gap:6px}select{min-height:44px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
 @media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
 </style>
 </head>
@@ -173,11 +202,23 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
   <g id="burst"><path id="burst1" fill="#e3203f"/><path id="burst2" fill="#ff7a2f"/><path id="burst3" fill="#fff"/></g>
 </svg>
 
+<svg id="face" viewBox="0 0 400 370" role="img" aria-label="Una persona con il telefono sulla fronte" hidden>
+    <path d="M62 370c0-70 54-96 138-96s138 26 138 96z" fill="var(--shell)"/><rect x="170" y="236" width="60" height="62" rx="26" fill="#f0b81a"/><circle cx="106" cy="188" r="21" fill="#f0b81a"/><circle cx="294" cy="188" r="21" fill="#f0b81a"/>
+    <rect x="108" y="70" width="184" height="206" rx="90" fill="#ffd83d"/><path d="M103 168C88 74 146 40 202 40c62 0 112 38 95 128-10-34-30-52-97-52s-86 18-97 52z" fill="#e3203f"/>
+    <circle cx="160" cy="192" r="18" fill="#fff"/><circle cx="240" cy="192" r="18" fill="#fff"/><circle cx="163" cy="184" r="9" fill="#26102e"/><circle cx="237" cy="184" r="9" fill="#26102e"/><path d="M164 230q36 34 72 0z" fill="#26102e"/>
+    <g transform="rotate(-6 200 90)"><rect x="152" y="6" width="96" height="158" rx="15" fill="#26102e"/><rect x="160" y="15" width="80" height="140" rx="8" fill="#fff"/><text x="200" y="86" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="82" fill="#26102e">?</text></g>
+</svg>
+
 <div id="hub">
-  <a class="card" id="open-contrario" href="#contrario" style="background:#ff7a2f"><span><strong>Al contrario</strong>Uno registra una frase, gli altri la indovinano sentendola al contrario.</span>
+  <a class="card" id="open-contrario" href="#contrario" style="background:#ff7a2f"><span><strong>Al contrario</strong>Registra una frase: gli altri la indovinano ascoltandola al contrario.</span>
     <svg viewBox="0 0 160 110" aria-hidden="true"><g transform="rotate(-7 80 55)"><rect x="8" y="8" width="144" height="94" rx="10" fill="#26102e"/><rect x="19" y="18" width="122" height="58" rx="5" fill="#fff"/><path d="M19 42h122v29a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5z" fill="#ffd83d"/><g fill="#26102e"><rect x="28" y="28" width="4" height="6" rx="2"/><rect x="37" y="24" width="4" height="14" rx="2"/><rect x="46" y="22" width="4" height="18" rx="2"/><rect x="55" y="26" width="4" height="10" rx="2"/><rect x="64" y="23" width="4" height="16" rx="2"/><rect x="73" y="28" width="4" height="6" rx="2"/><rect x="82" y="24" width="4" height="14" rx="2"/><rect x="91" y="22" width="4" height="18" rx="2"/><rect x="100" y="26" width="4" height="10" rx="2"/><rect x="109" y="24" width="4" height="14" rx="2"/><rect x="118" y="28" width="4" height="6" rx="2"/><rect x="127" y="26" width="4" height="10" rx="2"/><rect x="44" y="47" width="72" height="23" rx="11.5"/></g><circle cx="58" cy="58.500" r="7.500" fill="#fff"/><circle cx="102" cy="58.500" r="7.500" fill="#fff"/><path d="M79 52v13l-8-6.500zM88 52v13l-8-6.500z" fill="#ffd83d"/><path d="M38 102l6-17h72l6 17z" fill="#ff7a2f"/></g></svg></a>
   <a class="card" id="open-bomba" href="#bomba" style="background:#ffd83d"><span><strong>La bomba</strong>Di' una parola con la sillaba e passa il telefono prima che esploda.</span>
     <svg viewBox="40 0 330 370" aria-hidden="true"><path d="M268 92C282 52 300 62 318 44" fill="none" stroke="#26102e" stroke-width="11" stroke-linecap="round"/><path d="M318 4l9 25 25-9-13 23 23 13-26 5 4 26-20-17-17 20-1-26-26 3 20-17-17-20 26 4z" fill="#e3203f"/><circle cx="318" cy="45" r="11" fill="#fff"/><rect x="222" y="66" width="70" height="44" rx="9" fill="#3b1d46" transform="rotate(27 257 88)"/><circle cx="190" cy="222" r="142" fill="#26102e"/><path d="M84 196a112 112 0 0 1 62-76" fill="none" stroke="#5a3568" stroke-width="17" stroke-linecap="round"/><text x="190" y="222" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="86" fill="#ffd83d">TRA</text></svg></a>
+  <a class="card" id="open-chisono" href="#chisono" style="background:#5cc8ff"><span><strong>Chi sono?</strong>Telefono sulla fronte: indovina più parole che puoi in 60 secondi.</span>
+    <svg viewBox="40 0 320 370" aria-hidden="true"><path d="M62 370c0-70 54-96 138-96s138 26 138 96z" fill="#26102e"/><rect x="170" y="236" width="60" height="62" rx="26" fill="#f0b81a"/><circle cx="106" cy="188" r="21" fill="#f0b81a"/><circle cx="294" cy="188" r="21" fill="#f0b81a"/>
+    <rect x="108" y="70" width="184" height="206" rx="90" fill="#ffd83d"/><path d="M103 168C88 74 146 40 202 40c62 0 112 38 95 128-10-34-30-52-97-52s-86 18-97 52z" fill="#e3203f"/>
+    <circle cx="160" cy="192" r="18" fill="#fff"/><circle cx="240" cy="192" r="18" fill="#fff"/><circle cx="163" cy="184" r="9" fill="#26102e"/><circle cx="237" cy="184" r="9" fill="#26102e"/><path d="M164 230q36 34 72 0z" fill="#26102e"/>
+    <g transform="rotate(-6 200 90)"><rect x="152" y="6" width="96" height="158" rx="15" fill="#26102e"/><rect x="160" y="15" width="80" height="140" rx="8" fill="#fff"/><text x="200" y="86" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="82" fill="#26102e">?</text></g></svg></a>
 </div>
 
 <div id="slots">
@@ -200,6 +241,15 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 </div>
 <div class="extra" id="x3"><div id="tries" role="group" aria-label="Tentativi"></div></div>
 <div class="extra" id="x4"><div id="who" role="group" aria-label="Chi ha indovinato?"></div></div>
+
+<div id="word" aria-live="off"><span></span></div>
+<div id="calls"><button id="no">Passo</button><button id="yes">Giusta</button></div>
+<div class="extra" id="xw">
+  <label id="kind">Parole<select id="cat"></select></label>
+  <div id="tips"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Giusta</strong>inclina in giù</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M4 11l8-8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Passo</strong>inclina in su</span></div></div>
+  <p id="tap-tip">Chi ti dà gli indizi tocca "Giusta" o "Passo" sullo schermo.</p>
+</div>
+<div class="extra" id="found" role="group" aria-label="Parole del giro"></div>
 
 <div class="extra" id="xb"><div id="lives"></div></div>
 
@@ -236,7 +286,7 @@ const ICON = {
   send: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 
-let game = null;              // null (the list of games) | contrario | bomba
+let game = null;              // null (the list of games) | contrario | bomba | chisono
 let view = 'hub';             // hub | home (who plays) | play | score
 let epoch = 0;                // grows when Al contrario is left: a recording from before is thrown away
 let step = 1, far = 1;        // current step, and the furthest one reached this turn
@@ -338,6 +388,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
   finish();
   if (bomb.phase === 'lit') { putOut(); msg = 'Giro interrotto: nessuno perde una vita.'; render(); }
+  if (guessing()) { stopRound(); msg = 'Giro interrotto: niente punti.'; render(); }
 });
 
 /* ---------- the turn ---------- */
@@ -357,24 +408,25 @@ function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus(
 /* ---------- players and points ---------- */
 const KEY = 'al-contrario';
 const LIVES = 3;
-// p: players in turn order {id, n: name, s: points in Al contrario, v: lives and w: wins in La bomba};
-// turn: id of who records; b: id of who lights the bomb
-let sc = {p: [], turn: 0, b: 0};
+// p: players in turn order {id, n: name, s: points in Al contrario, v: lives and w: wins in La bomba, c: points in Chi sono?};
+// turn: id of who records; b: id of who lights the bomb; c: id of who guesses
+let sc = {p: [], turn: 0, b: 0, c: 0};
 let won = new Set(), undo = null;
 try {
   const o = JSON.parse(localStorage.getItem(KEY));
   if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id))
-    .map(x => ({...x, v: [0, 1, 2, 3].includes(x.v) ? x.v : LIVES, w: Number.isFinite(x.w) ? x.w : 0})), turn: o.turn, b: o.b};
+    .map(x => ({...x, v: [0, 1, 2, 3].includes(x.v) ? x.v : LIVES, w: Number.isFinite(x.w) ? x.w : 0, c: Number.isFinite(x.c) ? x.c : 0})), turn: o.turn, b: o.b, c: o.c};
 } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
 const player = id => sc.p.find(x => x.id === id);
 const many = () => sc.p.length > 1, scored = () => !!game && sc.p.some(GAME[game].scored);
-const after = () => sc.p[(sc.p.indexOf(player(sc.turn)) + 1) % sc.p.length];
+const following = id => sc.p[(sc.p.indexOf(player(id)) + 1) % sc.p.length], after = () => following(sc.turn);
 const taken = (n, id) => sc.p.some(x => x.id !== id && x.n.toLowerCase() === n.toLowerCase());
 function change(fn, label) {
   undo = label ? {label, sc: JSON.stringify(sc), won: [...won]} : null;
   fn();
   if (!player(sc.turn)) sc.turn = sc.p[0]?.id ?? 0;
+  if (!player(sc.c)) sc.c = sc.p[0]?.id ?? 0;
   if (!(player(sc.b)?.v > 0)) sc.b = nextAlive(sc.b)?.id ?? 0;
   save(); drawPeople(); render();
 }
@@ -384,7 +436,7 @@ function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && 
 // Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
 function drawPeople() {
   if (!game) return;
-  const G = GAME[game], best = Math.max(1, ...sc.p.map(x => x.s)), bump = (x, d) => change(() => x[G.val] = Math.min(G.max, Math.max(0, x[G.val] + d)));
+  const G = GAME[game], best = Math.max(1, ...sc.p.map(x => x[G.val])), bump = (x, d) => change(() => x[G.val] = Math.min(G.max, Math.max(0, x[G.val] + d)));
   keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
     if (view === 'home') {
       const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
@@ -393,7 +445,7 @@ function drawPeople() {
         el('button', {id: 'del-' + x.id, textContent: 'Togli', ariaLabel: 'Togli ' + x.n, onclick: () => remove(x)}));
     }
     const wins = G.val === 'v' && x.w ? [el('small', {textContent: x.w === 1 ? '1 vittoria' : x.w + ' vittorie'})] : [];
-    return el('div', {className: 'pl' + (G.val === 's' && x.s === best ? ' top' : '')}, el('span', {className: 'name'}, x.n, ...wins),
+    return el('div', {className: 'pl' + (G.val !== 'v' && x[G.val] === best ? ' top' : '')}, el('span', {className: 'name'}, x.n, ...wins),
       el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli ' + G.one + ' a ' + x.n, disabled: !x[G.val], onclick: () => bump(x, -1)}),
       el('b', {textContent: x[G.val]}),
       el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Dai ' + G.one + ' a ' + x.n, disabled: x[G.val] >= G.max, onclick: () => bump(x, 1)}));
@@ -401,22 +453,27 @@ function drawPeople() {
 }
 function remove(x) {
   const i = sc.p.indexOf(x);
-  change(() => { sc.p.splice(i, 1); won.delete(x.id); if (sc.turn === x.id) sc.turn = (sc.p[i] || sc.p[0])?.id; }, x.n + ' non gioca più.');
+  change(() => { sc.p.splice(i, 1); won.delete(x.id); for (const k of ['turn', 'c']) if (sc[k] === x.id) sc[k] = (sc.p[i] || sc.p[0])?.id; }, x.n + ' non gioca più.');
 }
 // True when the field is empty or its name was added
 function addName() {
   const n = $('name').value.trim(); if (!n) return true;
   if (taken(n)) { note('Questo nome c\'è già.'); return false; }
   $('name').value = ''; note('');
-  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0, v: LIVES, w: 0}));
+  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0, v: LIVES, w: 0, c: 0}));
   return true;
 }
+
+/* ---------- keeping the screen on during a round ---------- */
+let wake = null;
+function stayOn() { navigator.wakeLock?.request('screen').then(w => { bomb.phase === 'lit' || guessing() ? wake = w : w.release(); }).catch(() => {}); }
+function letSleep() { wake?.release(); wake = null; }
 
 /* ---------- La bomba ---------- */
 // Each of these is inside at least 300 Italian words
 const SYL = ('TRA STA PRE CON MEN PAR SCA GLI GNO CHE CHI TTO RRA BRA CRE FRA GRA PRO STO SCO SPA SPE TRO TRE MAR CAR COR PER VER TER TOR CAN PAN TAN '
   + 'MON PON BAL PAL CAL MAL COL VOL LLA PPA CCA SSA STR SCI GIO GIA CIA ZZA FER FOR MAN SAL TEL CAM BRI CRO ROS SOL VEN BAR POR NAT').split(' ');
-let bomb = {phase: 'ready', syl: ''}, deck = [], wake = null;   // phase: ready | lit | boom | end
+let bomb = {phase: 'ready', syl: ''}, deck = [];   // phase: ready | lit | boom | end
 const alive = () => sc.p.filter(x => x.v > 0);
 function nextAlive(id) {
   const i = sc.p.findIndex(x => x.id === id), n = sc.p.length;
@@ -441,7 +498,7 @@ function light() {
   msg = '';
   bomb = {phase: 'lit', syl: deck.pop(), who: sc.b, url: URL.createObjectURL(fuse(secs)), timer: setTimeout(blow, secs * 1000)};
   audio.src = bomb.url; speed(); audio.play().catch(() => {});
-  navigator.wakeLock?.request('screen').then(w => { bomb.phase === 'lit' ? wake = w : w.release(); }).catch(() => {});
+  stayOn();
   render(); arrive();
 }
 function pass() {
@@ -449,7 +506,7 @@ function pass() {
   since = performance.now(); bomb.who = nextAlive(bomb.who).id; render();
 }
 function blow() {
-  bomb.phase = 'boom'; wake?.release(); wake = null;
+  bomb.phase = 'boom'; letSleep();
   try { navigator.vibrate?.(600); } catch {}
   if (many()) { bomb.before = new Map(alive().map(x => [x.id, x.v])); blame(bomb.who); }
   render(); arrive();
@@ -461,7 +518,7 @@ function blame(id) {
 }
 function putOut() {
   clearTimeout(bomb.timer); audio.pause(); if (bomb.url) URL.revokeObjectURL(bomb.url);
-  wake?.release(); wake = null; bomb = {phase: 'ready', syl: ''};
+  letSleep(); bomb = {phase: 'ready', syl: ''};
 }
 // From the explosion to the next round, or to the winner
 function onward() {
@@ -501,6 +558,126 @@ function drawBomb(on) {
   })));
 }
 
+/* ---------- Chi sono? ---------- */
+const WORDS = {
+  Personaggi: `Cleopatra|Dante Alighieri|Leonardo da Vinci|Giulio Cesare|Napoleone|Cristoforo Colombo|Albert Einstein|Mozart|Michelangelo|Garibaldi|Galileo Galilei|Van Gogh|Picasso|Frida Kahlo|Marilyn Monroe|Charlie Chaplin|Michael Jackson|Freddie Mercury|Elvis Presley|Madonna|Lady Gaga|Shakira|Maradona|Cristiano Ronaldo|Messi|Totti|Valentino Rossi|Federica Pellegrini|Jannik Sinner|Alberto Tomba|Totò|Sophia Loren|Roberto Benigni|Raffaella Carrà|Vasco Rossi|Laura Pausini|Tiziano Ferro|Pavarotti|Leonardo DiCaprio|Johnny Depp|Brad Pitt|Harry Styles|Taylor Swift|Beyoncé|Barack Obama|La regina Elisabetta|Il Papa|Babbo Natale|La Befana|Sherlock Holmes|Giulietta|Dracula|Zorro|Robin Hood|James Bond`,
+  Cartoni: `Topolino|Paperino|Minnie|Pippo|Winnie the Pooh|Peppa Pig|Masha e Orso|Shrek|Nemo|Simba|Elsa|Olaf|Cenerentola|Biancaneve|Ariel|Aladdin|Pinocchio|Peter Pan|Capitan Uncino|Dumbo|Bambi|Buzz Lightyear|Homer Simpson|Bart Simpson|SpongeBob|Pikachu|Super Mario|Sonic|Doraemon|Goku|Sailor Moon|Lupin|Scooby-Doo|Tom e Jerry|Titti|Gatto Silvestro|Bugs Bunny|Batman|Superman|Spider-Man|Hulk|Wonder Woman|Harry Potter|Voldemort|Gandalf|I Puffi|I Minions|Il Grinch|Barbie|Hello Kitty|Heidi|Holly e Benji|Trilli|Crudelia De Mon|Malefica`,
+  Animali: `Cane|Gatto|Elefante|Giraffa|Leone|Tigre|Zebra|Canguro|Koala|Panda|Pinguino|Delfino|Squalo|Balena|Polpo|Medusa|Granchio|Tartaruga|Coccodrillo|Serpente|Camaleonte|Rana|Gallina|Pavone|Gufo|Pappagallo|Aquila|Piccione|Fenicottero|Struzzo|Mucca|Maiale|Pecora|Capra|Cavallo|Asino|Coniglio|Criceto|Scoiattolo|Riccio|Volpe|Lupo|Orso|Scimmia|Gorilla|Bradipo|Cammello|Ippopotamo|Rinoceronte|Pipistrello|Ape|Zanzara|Farfalla|Lumaca|Formica|Ragno`,
+  'Film e serie': `Titanic|Avatar|Il re leone|Jurassic Park|Star Wars|Il padrino|La vita è bella|Il gladiatore|Matrix|Rocky|Forrest Gump|Mamma, ho perso l'aereo|Ritorno al futuro|Ghostbusters|E.T.|Lo squalo|King Kong|Il signore degli anelli|Pirati dei Caraibi|Fast and Furious|Mission: Impossible|Oppenheimer|Joker|Grease|Dirty Dancing|Mary Poppins|Pretty Woman|Il diavolo veste Prada|Inside Out|Ratatouille|Toy Story|Frozen|La casa di carta|Stranger Things|Squid Game|Il trono di spade|Friends|Breaking Bad|Grey's Anatomy|Gomorra|Mare fuori|Don Matteo|Il commissario Montalbano|Mercoledì|Bridgerton|Fantozzi|Notte prima degli esami|Tre uomini e una gamba|Perfetti sconosciuti|Quo vado?`,
+  Cibi: `Pizza|Lasagne|Carbonara|Tiramisù|Gelato|Cannolo|Arancino|Parmigiana|Risotto|Gnocchi|Ravioli|Polenta|Minestrone|Cotoletta|Hamburger|Patatine fritte|Hot dog|Sushi|Kebab|Tacos|Popcorn|Nutella|Cornetto|Cappuccino|Panettone|Pandoro|Colomba|Torrone|Mozzarella|Parmigiano|Gorgonzola|Prosciutto|Salame|Mortadella|Uovo sodo|Frittata|Insalata|Pomodoro|Carota|Cipolla|Aglio|Peperoncino|Melanzana|Zucchina|Carciofo|Anguria|Ananas|Banana|Fragola|Limone|Castagna|Miele|Cioccolato|Zucchero filato`,
+  Mestieri: `Dentista|Pompiere|Poliziotto|Infermiera|Chirurgo|Maestra|Preside|Avvocato|Giudice|Idraulico|Elettricista|Muratore|Falegname|Meccanico|Parrucchiere|Estetista|Barista|Cameriere|Pizzaiolo|Cuoco|Pasticcere|Panettiere|Macellaio|Pescatore|Contadino|Giardiniere|Veterinario|Farmacista|Postino|Tassista|Camionista|Pilota|Hostess|Astronauta|Scienziato|Fotografo|Pittore|Attore|Regista|Cantante|Ballerina|Mago|Pagliaccio|Arbitro|Bagnino|Calciatore|Giornalista|Influencer|Youtuber|Babysitter|Detective|Sarta|Portiere di notte`,
+  Oggetti: `Ombrello|Telecomando|Frigorifero|Lavatrice|Aspirapolvere|Asciugacapelli|Spazzolino|Carta igienica|Specchio|Forbici|Martello|Cacciavite|Scala|Candela|Lampadina|Sveglia|Orologio|Occhiali da sole|Zaino|Valigia|Portafoglio|Chiavi|Cuffie|Caricabatterie|Tastiera|Stampante|Macchina fotografica|Chitarra|Pianoforte|Tamburo|Pallone|Racchetta|Bicicletta|Monopattino|Casco|Skateboard|Aquilone|Dado|Puzzle|Libro|Matita|Gomma da cancellare|Colla|Cuscino|Coperta|Materasso|Divano|Forchetta|Moka|Pentola|Cavatappi|Grattugia|Stuzzicadenti|Rossetto|Ciabatte|Costume da bagno`
+};
+for (const k in WORDS) WORDS[k] = WORDS[k].split('|');
+const ALL = 'Un po\' di tutto', ROUND = 60, COUNT = 3, seen = new Set();
+let round = {phase: 'ready'}, cat = ALL, tilt = false, level = false, askedTilt = false;   // phase: ready | count | guess | result
+const guessing = () => round.phase === 'count' || round.phase === 'guess';
+const right = () => round.list.filter(x => x.ok).length;
+function newWord() {
+  const all = cat === ALL ? Object.values(WORDS).flat() : WORDS[cat];
+  let left = all.filter(w => !seen.has(w));
+  if (!left.length) { all.forEach(w => seen.delete(w)); left = all; }
+  const w = left[Math.random() * left.length | 0]; seen.add(w); return w;
+}
+// Countdown, last seconds and final buzzer in one file, started by the tap: iPhones let no sound start by itself later
+function roundSound() {
+  const sr = 22050, s = new Float32Array((COUNT + ROUND + 1.4) * sr | 0);
+  const tone = (at, hz, len, vol) => { for (let i = 0, a = at * sr | 0, n = len * sr; i < n; i++) s[a + i] = vol * Math.sin(6.283 * hz * i / sr) * Math.min(1, i / 90, (n - i) / 400); };
+  for (let i = 0; i < COUNT; i++) tone(i, 620, .14, .6);
+  tone(COUNT, 930, .35, .6);
+  for (let i = 5; i > 0; i--) tone(COUNT + ROUND - i, 1250, .08, .6);
+  tone(COUNT + ROUND, 185, 1.1, .5); for (let i = (COUNT + ROUND) * sr; i < s.length; i++) s[i] = Math.max(-.6, Math.min(.6, s[i] * 4));
+  return wav(s, sr);
+}
+function startRound() {
+  msg = ''; level = false;
+  round = {phase: 'count', n: COUNT, left: ROUND, list: [], word: '', flash: '', url: URL.createObjectURL(roundSound()), t0: performance.now(), timer: setInterval(beat, 100)};
+  audio.src = round.url; speed(); audio.play().catch(() => {});
+  try { round.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+  stayOn(); render(); arrive();
+}
+function beat() {
+  const t = (performance.now() - round.t0) / 1000;
+  if (round.phase === 'count') {
+    if (t >= COUNT) { round.phase = 'guess'; level = false; round.word = newWord(); return render(); }
+    const n = COUNT - Math.floor(t); if (n !== round.n) { round.n = n; render(); }
+    return;
+  }
+  if (t >= COUNT + ROUND) return endRound();
+  const left = Math.ceil(COUNT + ROUND - t);
+  let news = left !== round.left; round.left = left;
+  if (round.flash && performance.now() > round.until) { round.flash = ''; round.word = newWord(); news = true; }
+  if (news) render();
+}
+function mark(ok) {
+  if (round.phase !== 'guess' || round.flash) return;
+  round.list.push({w: round.word, ok}); round.flash = ok ? 'yes' : 'no'; round.until = performance.now() + 650;
+  const c = round.ctx;
+  if (c) { c.resume?.(); (ok ? [660, 990] : [260]).forEach((hz, i) => { const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + i * .1; o.frequency.value = hz; g.gain.setValueAtTime(.35, at); g.gain.exponentialRampToValueAtTime(.001, at + .22); o.connect(g).connect(c.destination); o.start(at); o.stop(at + .24); }); }
+  render();
+}
+function endRound() {
+  clearInterval(round.timer); letSleep();
+  if (!round.flash) round.list.push({w: round.word, ok: false});   // the word left on screen: guessed on the buzzer, it can be ticked
+  round.flash = ''; round.phase = 'result';
+  if (many()) { round.who = sc.c; round.base = player(sc.c).c; count(); }
+  render(); arrive();
+}
+const count = () => change(() => { const x = player(round.who); if (x) x.c = round.base + right(); });
+function stopRound() {
+  clearInterval(round.timer); audio.pause(); if (round.url) URL.revokeObjectURL(round.url);
+  round.ctx?.close(); letSleep(); round = {phase: 'ready'};
+}
+function nextGuesser() { stopRound(); change(() => { if (sc.p.length) sc.c = following(sc.c).id; }); arrive(); }
+// How much the screen faces up: 1 towards the ceiling, 0 upright, -1 towards the floor. The same held tall or sideways
+function onTilt(e) {
+  if (e.beta == null || e.gamma == null) return;
+  if (!tilt) { tilt = true; if (game === 'chisono') render(); }
+  const up = Math.cos(e.beta * Math.PI / 180) * Math.cos(e.gamma * Math.PI / 180);
+  if (Math.abs(up) < .35) level = true;
+  else if (level && Math.abs(up) > .62 && round.phase === 'guess' && !round.flash) { level = false; mark(up < 0); }
+}
+// iPhones ask the person, and only during a tap; without it the two buttons on screen do the job
+function askTilt() {
+  const D = window.DeviceOrientationEvent; if (askedTilt || !D) return;
+  const on = () => { if (!askedTilt) { askedTilt = true; addEventListener('deviceorientation', onTilt); } };
+  if (typeof D.requestPermission === 'function') D.requestPermission().then(a => a === 'granted' && on()).catch(() => {});
+  else on();
+}
+function sceneChiSono() {
+  const m = many(), n = round.phase === 'result' && right();
+  if (round.phase === 'count') return {title: 'Telefono sulla fronte!', say: ''};
+  if (round.phase === 'guess') return {title: String(round.left), say: ''};
+  if (round.phase === 'result') return {
+    title: (m ? player(round.who).n + ': ' : '') + n + (n === 1 ? ' giusta' : ' giuste'), say: 'C\'è un errore? Tocca la parola per cambiarla.',
+    next: [m ? 'Prossimo turno: ' + following(sc.c).n : 'Nuovo giro', nextGuesser, true]};
+  return {
+    title: m ? 'Tocca a ' + player(sc.c).n : 'Chi sono?', say: 'Telefono in verticale sulla fronte. Gli altri ti danno indizi, senza dire la parola.',
+    go: ['Inizia', 'fwd', startRound]};
+}
+function fit() {   // the biggest letters that fit, without breaking a word
+  const box = $('word'), t = box.firstElementChild; if (box.hidden) return;
+  box.classList.toggle('slim', /[^\s]{10}/.test(t.textContent));   // the display face is very wide: long words read better from afar in the narrow one
+  let lo = 20, hi = 260;
+  while (hi - lo > 2) { const mid = (lo + hi) / 2; box.style.fontSize = mid + 'px'; t.scrollWidth <= box.clientWidth && t.offsetHeight <= box.clientHeight ? lo = mid : hi = mid; }
+  box.style.fontSize = lo + 'px';
+}
+addEventListener('resize', fit);
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 6L20 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function drawRound(on) {
+  const ph = round.phase, live = on && guessing(), text = ph === 'count' ? String(round.n) : round.flash ? (round.flash === 'yes' ? 'Giusta!' : 'Passo') : round.word;
+  document.documentElement.dataset.flash = on && round.flash || '';
+  $('face').toggleAttribute('hidden', game !== 'chisono' || view === 'score' || on && ph !== 'ready');
+  $('word').hidden = !live; $('calls').hidden = !on || ph !== 'guess';
+  if (live && ($('word').textContent !== text || !$('word').style.fontSize)) { $('word').firstElementChild.textContent = text; fit(); }
+  $('xw').hidden = !on || ph !== 'ready'; $('tips').hidden = !tilt; $('tap-tip').hidden = tilt;
+  $('found').hidden = !on || ph !== 'result';
+  if (on && ph === 'result') keepFocus(() => $('found').replaceChildren(...round.list.map((x, i) => {
+    const b = el('button', {id: 'found-' + i, innerHTML: '<span></span>' + (x.ok ? TICK : ''), onclick: () => { x.ok = !x.ok; many() ? count() : render(); }});
+    b.firstElementChild.textContent = x.w; b.setAttribute('aria-pressed', x.ok); return b;
+  })));
+}
+
 /* ---------- the games ---------- */
 // To add a game: a scene function, an entry here, a card in #hub
 const GAME = {
@@ -514,6 +691,12 @@ const GAME = {
     scored: x => x.v < LIVES || x.w, zero: x => { x.v = LIVES; x.w = 0; }, running: () => false, scene: () => sceneBomba(),
     enter() { view = 'play'; bomb.phase === 'ready' && many() && alive().length < 2 ? newMatch() : (msg = '', render(), arrive()); },
     leave() { if (bomb.phase === 'boom') onward(); bomb.phase === 'end' ? newMatch() : putOut(); }, aside() { if (bomb.phase === 'boom') onward(); }
+  },
+  chisono: {
+    name: 'Chi sono?', colors: ['#5cc8ff', '#1f0a27'], val: 'c', max: 1e6, one: 'un punto', side: 'Punti', alone: 'Gioca senza punti', cleared: 'Punti azzerati.', clear: 'Azzera i punti',
+    scored: x => x.c, zero: x => x.c = 0, running: () => false, scene: () => sceneChiSono(),
+    enter() { askTilt(); view = 'play'; msg = ''; render(); arrive(); },
+    leave() { round.phase === 'result' ? nextGuesser() : stopRound(); }, aside() { if (round.phase === 'result') nextGuesser(); }
   }
 };
 // The address says which game is open (#bomba), so a link can point at one and the back gesture works
@@ -609,21 +792,21 @@ function slot(id, s) {
   acts[id] = live ? finish : s[2];
 }
 function render() {
-  const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', lit = onBomb && bomb.phase === 'lit';
+  const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', onWho = playing && game === 'chisono', live = onBomb && bomb.phase === 'lit' || onWho && guessing();
   const quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
-  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase].filter(Boolean).join(' ');
-  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || lit; $('back').disabled = !quiet;
+  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase, onWho && round.phase].filter(Boolean).join(' ');
+  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet;
   $('title').textContent = s.title;
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
   $('say').hidden = !$('say').textContent;
-  $('side').hidden = !playing; $('side').disabled = !quiet; $('side').textContent = lit ? 'Interrompi' : many() ? G?.side : 'Giocatori';
+  $('side').hidden = !playing; $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : many() ? G?.side : 'Giocatori';
   $('steps').hidden = !turn;
   [...$('steps').children].forEach((b, i) => {
     b.disabled = !quiet || i + 1 > far; b.className = i + 1 < step ? 'done' : '';
     i + 1 === step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
   $('tape').toggleAttribute('hidden', !tape || view === 'score');
-  $('bomb').toggleAttribute('hidden', game !== 'bomba' || view === 'score'); drawBomb(onBomb);
+  $('bomb').toggleAttribute('hidden', game !== 'bomba' || view === 'score'); drawBomb(onBomb); drawRound(onWho);
   $('slots').hidden = !playing || !s.go; if (playing) for (const id of ['left', 'go', 'right']) slot(id, s[id]);
 
   $('x1').hidden = !at(1);
@@ -657,11 +840,14 @@ for (const id of ['left', 'go', 'right']) $(id).onclick = () => acts[id]?.();
 $('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); };
 $('side').onclick = () => {
   if (bomb.phase === 'lit') { putOut(); render(); return arrive(); }
+  if (guessing()) { stopRound(); render(); return arrive(); }
   GAME[game].aside(); show(many() ? 'score' : 'home');
 };
 $('back').onclick = () => { location.hash = ''; };
 addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
+$('yes').onclick = () => mark(true); $('no').onclick = () => mark(false);
+$('cat').append(...[ALL, ...Object.keys(WORDS)].map(c => el('option', {textContent: c, value: c}))); $('cat').onchange = e => { cat = e.target.value; };
 $('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
 $('skip').onclick = () => { idea = -1; msg = ''; change(() => sc.turn = after().id); };
 $('add').onsubmit = e => { e.preventDefault(); if (!$('name').value.trim()) $('name').focus(); addName(); };
