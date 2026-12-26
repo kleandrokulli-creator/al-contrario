@@ -52,6 +52,24 @@ legend{float:left;padding:0;font-weight:700}
 #tries button{display:flex;align-items:center;justify-content:space-between;text-align:left}
 #hint{margin:0;font-size:15px;text-align:center;text-wrap:balance}
 button.plain{background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#who{display:flex;flex-wrap:wrap;gap:8px}
+#who button{flex:1 1 40%;overflow-wrap:anywhere}
+#who [aria-pressed=true]{background:#ffd83d;color:#26102e}
+#score{border-top:2px solid var(--soft);padding-top:20px;margin-top:4px}
+h2{margin:0;font:400 25px/1.1 "Dela Gothic One",Figtree,system-ui,sans-serif}
+#score p{margin:0}
+#players{display:grid;gap:8px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(40px,auto) 48px;gap:6px;align-items:center;background:var(--soft);border-radius:16px;padding:6px}
+.pl.edit{grid-template-columns:minmax(0,1fr) auto}
+.pl.top{--ink:#26102e;--soft:rgba(38,16,46,.14);background:#ffd83d;color:#26102e}
+.pl b{font:400 24px "Dela Gothic One",Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.pl button{padding:8px}.pl.edit button{padding:8px 14px}.pl .pt{font-size:26px;line-height:1}
+.pl .name{background:none;text-align:left;padding-left:10px}
+.name span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name small{display:block;font-size:14px;font-weight:500}
+input[type=text]{width:100%;min-height:52px;border:0;border-radius:14px;padding:0 14px;font:500 17px Figtree,system-ui,sans-serif;background:#fff;color:#26102e}
+input::placeholder{color:#6b5a72;opacity:1}
+#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 @media(prefers-reduced-motion:reduce){h1{transition:none}}
 </style>
 </head>
@@ -103,9 +121,20 @@ button.plain{background:none;text-decoration:underline;text-underline-offset:4px
     <label><input type="radio" name="rate" id="r3" value="0.5">0,5×</label>
   </div></fieldset>
   <div class="row"><button id="try">Prova a imitarla</button><button id="orig">Svela l'originale</button></div>
+  <div id="who" role="group" aria-label="Chi ha indovinato?" hidden></div>
   <p id="hint">Imita il suono al contrario: l'app lo raddrizza e si sente se ci siete andati vicino.</p>
   <div id="tries"></div>
   <div class="row" id="foot"><button class="plain" id="save" hidden>Salva l'audio</button><button class="plain" id="new">Nuovo turno</button></div>
+</section>
+
+<section id="score">
+  <h2>Punti</h2>
+  <p id="score-tip">Aggiungi i giocatori nell'ordine in cui passate il telefono.</p>
+  <div id="players"></div>
+  <form id="add"><input type="text" id="name" maxlength="20" placeholder="Nome del giocatore" aria-label="Nome del giocatore" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button>Aggiungi</button></form>
+  <p id="score-msg" role="status" hidden></p>
+  <button class="plain" id="undo" hidden></button>
+  <div class="row" id="score-foot" hidden><button class="plain" id="edit">Modifica</button><button class="plain" id="zero">Azzera i punti</button></div>
 </section>
 </main>
 
@@ -216,7 +245,7 @@ async function accept(blob, kind, silent) {
 }
 function reset() {
   halt(); [phrase, ...tries].forEach(drop);
-  phrase = shown = null; tries = []; revealed = false; disarm(); idea = -1; msg = ''; state = 'idle';
+  phrase = shown = null; tries = []; revealed = false; won.clear(); disarm(); idea = -1; msg = ''; state = 'idle';
 }
 function disarm() { clearTimeout(armed); armed = 0; }
 document.addEventListener('visibilitychange', () => document.hidden && finish());
@@ -255,7 +284,7 @@ function frame(ts) {
   if (now || rec) requestAnimationFrame(frame); else looping = false;
 }
 function render() {
-  const busy = state === 'busy' || state === 'asking', on = id => now?.id === id;
+  const busy = state === 'busy' || state === 'asking', on = id => now?.id === id, many = sc.p.length > 1;
   $('app').className = (state === 'rec' ? 'recording' : '') + (now?.dir === 'rev' ? ' back' : '');
   $('live').hidden = state !== 'rec';
   $('start').hidden = state === 'rec' || !!phrase;
@@ -267,7 +296,9 @@ function render() {
   $('orig').textContent = on('orig') ? 'Ferma' : revealed ? 'Ascolta l\'originale' : armed ? 'Sicuri? Tocca ancora' : 'Svela l\'originale';
   $('orig').className = armed ? 'warn' : '';
   $('try').textContent = tries.length ? 'Altro tentativo' : 'Prova a imitarla';
-  $('hint').hidden = tries.length > 0;
+  $('hint').hidden = tries.length > 0 || revealed;
+  $('score').hidden = state === 'rec';
+  drawWho();
   $('tries').replaceChildren(...tries.map((t, i) => {
     const b = document.createElement('button'), id = 'try' + i, a = document.createElement('span'), c = document.createElement('span');
     b.id = 'attempt-' + (i + 1); a.textContent = 'Tentativo ' + (i + 1); c.textContent = on(id) ? 'Ferma' : 'Ascolta raddrizzato';
@@ -277,9 +308,77 @@ function render() {
   for (const [id, v] of [['iFwd', !now && !rec || now?.dir === 'fwd'], ['iRev', now?.dir === 'rev'], ['iRec', !!rec]]) $(id).toggleAttribute('hidden', !v);
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.'
     : state === 'rec' ? (rec?.kind === 'try' ? 'Rifai il suono al contrario, poi tocca Ferma.' : 'Sto registrando. Tocca Ferma quando hai finito.')
-    : !phrase ? 'Registra una frase senza farti sentire dagli altri.' : revealed ? 'Ecco la frase. Chi ha indovinato registra la prossima.' : 'Passa il telefono: chi capisce cosa hai detto?');
+    : !phrase ? (many ? 'Tocca a ' + player(sc.turn).n + ': registra una frase senza farti sentire.' : 'Registra una frase senza farti sentire dagli altri.')
+    : revealed ? many ? 'Ecco la frase. Chi ha indovinato? Tocca il nome.' : 'Ecco la frase. Chi ha indovinato registra la prossima.' : 'Passa il telefono: chi capisce cosa hai detto?');
   draw();
 }
+
+/* ---------- score ---------- */
+const KEY = 'al-contrario';
+let sc = {p: [], turn: 0};    // p: players in turn order {id, n: name, s: points}; turn: id of who records
+let won = new Set(), edit = false, undo = null;
+try {
+  const o = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id)), turn: o.turn};
+} catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
+const player = id => sc.p.find(x => x.id === id);
+function change(fn, label) {
+  undo = label ? {label, sc: JSON.stringify(sc), won: [...won]} : null;
+  fn();
+  if (!player(sc.turn)) sc.turn = sc.p[0]?.id ?? 0;
+  if (!sc.p.length) edit = false;
+  save(); drawScore(); render();
+}
+const points = (x, d) => change(() => x.s = Math.max(0, x.s + d));
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function scoreMsg(t) { $('score-msg').textContent = t; $('score-msg').hidden = !t; }
+function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && document.activeElement?.id !== id) $(id)?.focus({preventScroll: true}); }
+// Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
+function drawScore() {
+  const best = Math.max(1, ...sc.p.map(x => x.s)), many = sc.p.length > 1;
+  keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
+    if (edit) {
+      const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
+      i.onchange = () => { const n = i.value.trim(); if (!n || taken(n, x.id)) { i.value = x.n; scoreMsg(n ? 'Questo nome c\'è già.' : 'Il nome non può essere vuoto.'); } else { scoreMsg(''); x.n = n; undo = null; $('undo').hidden = true; save(); render(); } };
+      return el('div', {className: 'pl edit'}, i, el('button', {id: 'del-' + x.id, textContent: 'Togli', ariaLabel: 'Togli ' + x.n, onclick: () => remove(x)}));
+    }
+    const turn = many && x.id === sc.turn;
+    return el('div', {className: 'pl' + (x.s === best ? ' top' : '')},
+      el('button', {id: 'turn-' + x.id, className: 'name', ariaLabel: turn ? x.n + ', registra adesso' : 'Fai registrare ' + x.n, onclick: () => change(() => sc.turn = x.id)},
+        el('span', {textContent: x.n}), ...(turn ? [el('small', {textContent: 'Registra adesso'})] : [])),
+      el('button', {id: 'minus-' + x.id, className: 'pt', textContent: '−', ariaLabel: 'Togli un punto a ' + x.n, disabled: !x.s, onclick: () => points(x, -1)}),
+      el('b', {textContent: x.s}),
+      el('button', {id: 'plus-' + x.id, className: 'pt', textContent: '+', ariaLabel: 'Un punto a ' + x.n, onclick: () => points(x, 1)}));
+  })));
+  $('score-tip').hidden = many;
+  $('score-foot').hidden = !sc.p.length;
+  $('edit').textContent = edit ? 'Fine' : 'Modifica';
+  $('undo').hidden = !undo; $('undo').textContent = undo ? undo.label + ' Annulla' : '';
+}
+const taken = (n, id) => sc.p.some(x => x.id !== id && x.n.toLowerCase() === n.toLowerCase());
+function remove(x) {
+  const i = sc.p.indexOf(x);
+  change(() => { sc.p.splice(i, 1); won.delete(x.id); if (sc.turn === x.id) sc.turn = (sc.p[i] || sc.p[0])?.id; }, x.n + ' non gioca più.');
+}
+function drawWho() {
+  const list = sc.p.filter(x => x.id !== sc.turn);   // whoever recorded the phrase cannot guess it
+  $('who').hidden = !revealed || !list.length;
+  keepFocus(() => $('who').replaceChildren(...list.map(x => {
+    const on = won.has(x.id), b = el('button', {id: 'won-' + x.id, textContent: on ? x.n + ' +1' : x.n, onclick: () => { won[on ? 'delete' : 'add'](x.id); points(x, on ? -1 : 1); }});
+    b.setAttribute('aria-pressed', on); return b;
+  })));
+}
+$('add').onsubmit = e => {
+  e.preventDefault();
+  const n = $('name').value.trim(); if (!n) return $('name').focus();
+  if (taken(n)) return scoreMsg('Questo nome c\'è già.');
+  $('name').value = ''; scoreMsg('');
+  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0}));
+};
+$('edit').onclick = () => { edit = !edit; undo = null; scoreMsg(''); drawScore(); };
+$('zero').onclick = () => change(() => { sc.p.forEach(x => x.s = 0); won.clear(); }, 'Punti azzerati.');
+$('undo').onclick = () => { const u = undo; if (u) change(() => { sc = JSON.parse(u.sc); won = new Set(u.won); }); };
 
 /* ---------- controls ---------- */
 $('rec').onclick = () => record('phrase');
@@ -291,7 +390,11 @@ $('orig').onclick = () => {
   if (!armed) { armed = setTimeout(() => { armed = 0; render(); }, 3500); return render(); }
   disarm(); revealed = true; play(phrase, 'fwd', 'orig');
 };
-$('new').onclick = () => { reset(); render(); $('rec').focus({preventScroll: true}); };
+$('new').onclick = () => {
+  reset();
+  change(() => { if (sc.p.length) sc.turn = sc.p[(sc.p.indexOf(player(sc.turn)) + 1) % sc.p.length].id; });
+  $('rec').focus({preventScroll: true});
+};
 $('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
 $('up').onclick = () => $('file').click();
 $('file').onchange = async e => {
@@ -309,7 +412,7 @@ saver = async b => {
   if (navigator.canShare?.({files: [f]})) return navigator.share({files: [f]});
   const a = document.createElement('a'); a.href = urlOf(phrase, 'rev'); a.download = NAME; a.click();
 };
-render();
+change(() => {});
 }
 </script>
 </body>
