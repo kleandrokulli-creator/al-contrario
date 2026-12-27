@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giochini</title>
-<meta name="description" content="Giochi di gruppo da fare con il telefono, senza annunci: Al contrario, La bomba, Chi sono? e L'impostore">
+<meta name="description" content="Giochi di gruppo da fare con il telefono, senza annunci: Al contrario, La bomba, Parola al volo, Chi sono? e L'impostore">
 <meta name="theme-color" content="#ff7a2f" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#1f0a27" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,6 +24,8 @@
 :root[data-game=chisono][data-flash=no]{--bg:#ff7a2f;--ink:#26102e}
 :root[data-game=impostore]{--bg:#ff8fc0}
 @media(prefers-color-scheme:dark){:root[data-game=impostore]{--bg:#1f0a27}}
+:root[data-game=volo]{--bg:#46d6a0}
+@media(prefers-color-scheme:dark){:root[data-game=volo]{--bg:#1f0a27}}
 :root[data-game=hub]{color-scheme:dark;--bg:#26102e;--ink:#fff;--soft:rgba(255,255,255,.14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -116,12 +118,12 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 /* the list of games */
 .hub header{padding-top:14px}.hub h1{font-size:clamp(40px,12vw,60px)}
 .hub #head{text-align:left}.hub h2{font:500 19px/1.4 Figtree,system-ui,sans-serif}
-#hub{display:grid;gap:10px;flex:1 0 auto;grid-auto-rows:minmax(112px,1fr);max-height:700px;padding:4px 0 20px}
+#hub{display:grid;gap:8px;flex:1 0 auto;grid-auto-rows:minmax(96px,1fr);max-height:760px;padding:2px 0 14px}
 .hub footer{display:none}
-.card{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:8px;border-radius:26px;padding:8px 12px 8px 20px;font-size:15px;line-height:1.3;color:#26102e;text-decoration:none;overflow:hidden}
-.card strong{display:block;font:400 clamp(20px,6.4vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:4px}
-.card em{display:block;margin-top:5px;font-style:normal;font-weight:700;font-size:14px}
-.card svg{width:100%;height:auto;max-height:98px;display:block}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:8px;border-radius:24px;padding:5px 12px 5px 18px;font-size:15px;line-height:1.3;color:#26102e;text-decoration:none;overflow:hidden}
+.card strong{display:block;font:400 clamp(20px,6.4vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:2px}
+.card em{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:14px}
+.card svg{width:100%;height:auto;max-height:86px;display:block}
 .card:active{transform:scale(.985)}.card:focus-visible{outline-color:#fff}
 /* Chi sono? */
 #face,#spy{display:block;width:100%;flex:1 1 0;min-height:100px;max-height:min(80vw,380px)}
@@ -185,6 +187,23 @@ option{color:#26102e;background:#fff}
 .spy-talk #peek{min-height:76px;max-height:190px;gap:4px}
 .spy-vote #spy,.spy-hue #spy{min-height:0}
 @media(max-width:350px){#turns.two li{gap:7px;padding-inline:8px;font-size:14px}#turns.two svg{width:16px}#hues button,#accuse button{font-size:13px}#tally div{gap:5px}}
+/* Parola al volo */
+#table{display:block;width:100%;flex:1 1 0;min-height:96px;max-height:min(110vw,440px)}
+.home #table,.pick #table{max-height:min(44vw,220px)}
+.turn{transform-box:fill-box;transform-origin:center}
+.fly-table .turn{animation:turn .28s ease-out}
+@keyframes turn{from{transform:scaleX(0)}}
+#twist{margin:0;padding:10px 14px;border-radius:18px;background:#ffd83d;color:#26102e;text-align:center;display:grid;gap:2px}
+#twist strong{font:400 23px/1.1 "Dela Gothic One",Figtree,system-ui,sans-serif}
+#ask{margin:0;text-align:center;font-weight:700;font-size:19px}
+#losers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.loser{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:6px 14px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:700;text-align:left}
+.loser span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#losers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three .loser{flex-direction:column;justify-content:center;gap:2px;padding:7px 6px;text-align:center}.three .loser span{max-width:100%}
+#side{flex:none}
+:root[data-game=volo] .home h1{font-size:clamp(18px,6.4vw,40px)}
+.loser[aria-pressed=true]{background:var(--hi);color:#26102e}
 /* the bomb */
 #bomb{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:min(82vw,400px)}
 #syl{font-family:"Dela Gothic One",Figtree,sans-serif;fill:var(--onshell)}
@@ -208,11 +227,11 @@ option{color:#26102e;background:#fff}
 .life i{display:flex;gap:3px;flex:none}.life i svg{width:20px;height:20px;fill:currentColor}.life i .no{opacity:.22}
 .two .life{padding-inline:10px}.two .life i{gap:1px}.two .life i svg{width:16px;height:16px}
 .name small{display:block;font-weight:500;font-size:14px}
-.home #tape,.home #bomb,.home #face{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
+.home #tape,.home #bomb,.home #face,.home #table{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
 .home #say{min-height:0}
-@media(max-height:620px){#rules li{padding:9px 14px}#rules{gap:7px}#options button{padding:12px 16px}#qr{padding:10px}#qr b{font-size:26px}.spy-hue #hues button{min-height:62px}#peek{min-height:100px}.spy-talk #peek{min-height:64px;padding:8px}#turns{gap:6px}#turns li{min-height:42px}#hues button,#accuse button{min-height:54px;padding:5px 2px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
+@media(max-height:620px){#table{min-height:80px}.loser{min-height:46px}#twist{padding:6px 12px}#twist strong{font-size:20px}#calls button{min-height:58px}#rules li{padding:9px 14px}#rules{gap:7px}#options button{padding:12px 16px}#qr{padding:10px}#qr b{font-size:26px}.spy-hue #hues button{min-height:62px}#peek{min-height:100px}.spy-talk #peek{min-height:64px;padding:8px}#turns{gap:6px}#turns li{min-height:42px}#hues button,#accuse button{min-height:54px;padding:5px 2px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
 #tape{min-height:64px}#bomb{min-height:90px}#face{min-height:70px}#tips{line-height:1.15}#tips div{padding:5px 10px}#xw{gap:6px}select{min-height:44px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
-@media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
+@media(prefers-reduced-motion:reduce){h1{transition:none}.fly-table .turn{animation:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
 </style>
 </head>
 <body>
@@ -273,6 +292,8 @@ option{color:#26102e;background:#fff}
     <svg viewBox="0 0 160 110" aria-hidden="true"><g transform="rotate(-7 80 55)"><rect x="8" y="8" width="144" height="94" rx="10" fill="#26102e"/><rect x="19" y="18" width="122" height="58" rx="5" fill="#fff"/><path d="M19 42h122v29a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5z" fill="#ffd83d"/><g fill="#26102e"><rect x="28" y="28" width="4" height="6" rx="2"/><rect x="37" y="24" width="4" height="14" rx="2"/><rect x="46" y="22" width="4" height="18" rx="2"/><rect x="55" y="26" width="4" height="10" rx="2"/><rect x="64" y="23" width="4" height="16" rx="2"/><rect x="73" y="28" width="4" height="6" rx="2"/><rect x="82" y="24" width="4" height="14" rx="2"/><rect x="91" y="22" width="4" height="18" rx="2"/><rect x="100" y="26" width="4" height="10" rx="2"/><rect x="109" y="24" width="4" height="14" rx="2"/><rect x="118" y="28" width="4" height="6" rx="2"/><rect x="127" y="26" width="4" height="10" rx="2"/><rect x="44" y="47" width="72" height="23" rx="11.5"/></g><circle cx="58" cy="58.500" r="7.500" fill="#fff"/><circle cx="102" cy="58.500" r="7.500" fill="#fff"/><path d="M79 52v13l-8-6.500zM88 52v13l-8-6.500z" fill="#ffd83d"/><path d="M38 102l6-17h72l6 17z" fill="#ff7a2f"/></g></svg></a>
   <a class="card" id="open-bomba" href="#bomba" style="background:#ffd83d"><span><strong>La bomba</strong>Di' una parola e passa il telefono prima che esploda.<em>Un telefono, da 2 persone</em></span>
     <svg viewBox="40 0 330 370" aria-hidden="true"><path d="M268 92C282 52 300 62 318 44" fill="none" stroke="#26102e" stroke-width="11" stroke-linecap="round"/><path d="M318 4l9 25 25-9-13 23 23 13-26 5 4 26-20-17-17 20-1-26-26 3 20-17-17-20 26 4z" fill="#e3203f"/><circle cx="318" cy="45" r="11" fill="#fff"/><rect x="222" y="66" width="70" height="44" rx="9" fill="#3b1d46" transform="rotate(27 257 88)"/><circle cx="190" cy="222" r="142" fill="#26102e"/><path d="M84 196a112 112 0 0 1 62-76" fill="none" stroke="#5a3568" stroke-width="17" stroke-linecap="round"/><text x="190" y="222" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="86" fill="#ffd83d">TRA</text></svg></a>
+  <a class="card" id="open-volo" href="#volo" style="background:#46d6a0"><span><strong>Parola al volo</strong>Lettere blu sì, rosse no: gridate una parola.<em>Un telefono, o uno a testa</em></span>
+    <svg viewBox="0 0 190 150" aria-hidden="true" font-family="Dela Gothic One,Figtree,sans-serif" font-size="58" text-anchor="middle" fill="#fff"><g transform="rotate(-9 50 80)"><rect x="6" y="14" width="92" height="124" rx="13"/><rect x="11" y="19" width="82" height="114" rx="9" fill="#2f62ff"/><text x="52" y="76" dominant-baseline="central">R</text></g><g transform="rotate(8 135 80)"><rect x="90" y="12" width="92" height="124" rx="13"/><rect x="95" y="17" width="82" height="114" rx="9" fill="#e3203f"/><text x="136" y="74" dominant-baseline="central">E</text></g></svg></a>
   <a class="card" id="open-chisono" href="#chisono" style="background:#5cc8ff"><span><strong>Chi sono?</strong>Telefono sulla fronte: gli altri ti danno indizi.<em>Un telefono, o uno a testa</em></span>
     <svg viewBox="40 0 320 370" aria-hidden="true"><path d="M62 370c0-70 54-96 138-96s138 26 138 96z" fill="#26102e"/><rect x="170" y="236" width="60" height="62" rx="26" fill="#f0b81a"/><circle cx="106" cy="188" r="21" fill="#f0b81a"/><circle cx="294" cy="188" r="21" fill="#f0b81a"/>
     <rect x="108" y="70" width="184" height="206" rx="90" fill="#ffd83d"/><path d="M103 168C88 74 146 40 202 40c62 0 112 38 95 128-10-34-30-52-97-52s-86 18-97 52z" fill="#e3203f"/>
@@ -284,6 +305,9 @@ option{color:#26102e;background:#fff}
     <circle cx="158" cy="193" r="15" fill="#fff"/><circle cx="242" cy="193" r="15" fill="#fff"/><circle cx="165" cy="193" r="8" fill="#26102e"/><circle cx="249" cy="193" r="8" fill="#26102e"/><path d="M168 240q38 18 66-10" fill="none" stroke="#26102e" stroke-width="9" stroke-linecap="round"/>
     <g transform="rotate(-5 200 110)"><path d="M112 116c0-92 34-110 88-94 54-16 88 2 88 94z" fill="#26102e"/><path d="M111 116q0-18 2-32h174q2 14 2 32z" fill="#e3203f"/><rect x="48" y="112" width="304" height="30" rx="15" fill="#26102e"/></g></svg></a>
 </div>
+
+<svg id="table" role="img" hidden></svg>
+<p id="twist" role="status"><strong></strong><span></span></p>
 
 <ol id="rules"></ol>
 <div id="options"></div>
@@ -310,6 +334,8 @@ option{color:#26102e;background:#fff}
 <div class="extra" id="x4"><div id="who" role="group" aria-label="Chi ha indovinato?"></div></div>
 
 <div id="word" aria-live="off"><span></span></div>
+<p id="ask">Chi ha perso?</p>
+<div id="losers" role="group" aria-label="Chi ha perso?"></div>
 <div id="calls"><button id="no">Passo</button><button id="yes">Giusta</button></div>
 <div class="extra" id="xw">
   <div id="kind"><select id="cat" aria-label="Parole"></select><select id="pace" aria-label="Tempo"></select></div>
@@ -361,10 +387,11 @@ const ICON = {
   rev: '<path d="M12 4v16L1 12zM23 4v16L12 12z" fill="currentColor"/>', fwd: '<path d="M6 3l15 9-15 9z" fill="currentColor"/>',
   fire: '<path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 3-9 2 1 3 3 3 5 2-2 4-5 3-10z" fill="currentColor"/>',
   pass: '<path d="M4 12h15M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  flip: '<rect x="2.500" y="6" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M9 3h10a2 2 0 0 1 2 2v12" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/>',
   send: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 
-let game = null;              // null (the list of games) | contrario | bomba | chisono | impostore
+let game = null;              // null (the list of games) | contrario | bomba | volo | chisono | impostore
 let view = 'hub';             // hub | rules (how to play) | pick (which way) | home (who plays) | play | score
 let epoch = 0;                // grows when Al contrario is left: a recording from before is thrown away
 let step = 1, far = 1;        // current step, and the furthest one reached this turn
@@ -468,6 +495,7 @@ document.addEventListener('visibilitychange', () => {
   if (bomb.phase === 'lit') { putOut(); msg = 'Giro interrotto: nessuno perde una vita.'; render(); }
   if (guessing()) { stopRound(); msg = free ? 'Giro interrotto.' : 'Giro interrotto: niente punti.'; render(); }
   if (spy.up) { spy.up = false; render(); }
+  if (fly.phase === 'count') { gather(); render(); }
 });
 
 /* ---------- the turn ---------- */
@@ -488,7 +516,7 @@ function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus(
    so the arrow and the swipe both go one screen back ---------- */
 let fresh = null;              // while a screen takes the place of the current one: {from}
 let turnKey = Math.random();   // new at every turn of Al contrario, whose old screens cannot be opened again
-const playPlace = () => game === 'contrario' ? {v: 'play', step, key: turnKey} : game === 'chisono' ? {v: 'play', free} : game === 'impostore' ? spyPlace() : {v: 'play'};
+const playPlace = () => game === 'contrario' ? {v: 'play', step, key: turnKey} : GAME[game].opens ? {v: 'play', free} : game === 'impostore' ? spyPlace() : {v: 'play'};
 const place = () => !game ? {v: 'hub'} : view === 'play' ? playPlace() : {v: view};
 const same = (a, b) => !!a && !!b && ['v', 'step', 'phase', 'round', 'turn', 'key', 'free'].every(k => a[k] === b[k]);
 const gone = at => at.key !== undefined && at.key !== (game === 'impostore' ? spyKey() : turnKey) || game === 'contrario' && at.step > far;
@@ -501,11 +529,11 @@ function remember() {
 function replacing(fn, from) { fresh = {from}; try { fn(); } finally { fresh = null; } }
 function openAt(at) {
   const G = GAME[game];
-  if (view === 'play') { if (state !== 'idle') G.leave(); else if (bomb.phase === 'lit') putOut(); else if (guessing()) stopRound(); else if (at.v !== 'play') G.aside(); }
+  if (view === 'play') { if (state !== 'idle') G.leave(); else if (bomb.phase === 'lit') putOut(); else if (guessing()) stopRound(); else if (fly.phase === 'count') gather(); else if (at.v !== 'play') G.aside(); }
   if (at.v !== 'play') return show(at.v);
   if (game === 'contrario') return goTo(at.step);
   if (game === 'impostore') { view = 'play'; return spyShow(at); }
-  if (game === 'chisono' && free !== at.free) { stopRound(); free = at.free; }
+  if (GAME[game].opens && free !== at.free) { game === 'volo' ? gather() : stopRound(); free = at.free; }
   G.enter();
 }
 function before(from) {
@@ -516,7 +544,7 @@ function before(from) {
   if (view === 'pick') return {v: 'hub'};
   if (game === 'impostore') return spyBefore(ok && from);
   if (game === 'contrario' && step > 1) return {v: 'play', step: step - 1, key: turnKey};
-  return {v: game === 'chisono' && free ? 'pick' : 'home'};
+  return {v: GAME[game].opens && free ? 'pick' : 'home'};
 }
 function goBack() {
   if (performance.now() - since < 400) return;   // a double tap goes back once
@@ -541,6 +569,7 @@ function resume() {
 const RULES = {
   contrario: [['Registra', 'Uno registra una frase senza farsi sentire.'], ['Imita', 'Gli altri la ascoltano al contrario e provano a rifare quel suono.'], ['Indovina', 'L\'app raddrizza l\'imitazione. Chi capisce la frase prende un punto.']],
   bomba: [['Di\' una parola', 'Deve contenere la sillaba sulla bomba. Con TRA va bene "strada".'], ['Passa il telefono', 'Tocca il tasto e passalo subito. Le parole già dette non valgono.'], ['Boom!', 'Chi ha il telefono in mano perde una vita. Ne avete tre: vince chi resta.']],
+  volo: [['Girate le carte', 'Blu: la lettera ci deve essere. Rossa: è vietata.'], ['Gridate una parola', 'Con R e T blu ed E rossa va bene "strada". Niente nomi propri.'], ['Chi perde', 'L\'ultimo a trovarla, o chi sbaglia, prende una carta. Dopo 12 giri vince chi ne ha meno.']],
   chisono: [['Telefono sulla fronte', 'La tua parola la vedono solo gli altri.'], ['Fatti aiutare', 'Con i loro indizi, oppure facendo domande da sì o no.'], ['Indovina', 'Più parole indovini, più punti fai.']],
   impostore: [['Una parola segreta', 'La vedete tutti, tranne uno: l\'impostore.'], ['Un indizio a testa', 'Una parola sola: fai capire che la sai, senza svelarla. L\'impostore finge.'], ['Si vota', 'Se lo prendete, un punto a testa agli altri. Se scappa, due punti all\'impostore.']]
 };
@@ -557,14 +586,14 @@ function openGame() { if (game === 'impostore') { view = 'play'; spyShow(spy); }
 /* ---------- players and points ---------- */
 const KEY = 'al-contrario';
 const LIVES = 3;
-// p: players in turn order {id, n: name, s: points in Al contrario, v: lives and w: wins in La bomba, c: points in Chi sono?};
+// p: players in turn order {id, n: name, s: points in Al contrario, v: lives and w: wins in La bomba, c: points in Chi sono?, k: cards taken in Parola al volo};
 // turn: id of who records; b: id of who lights the bomb; c: id of who guesses
 let sc = {p: [], turn: 0, b: 0, c: 0};
 let won = new Set(), undo = null;
 try {
   const o = JSON.parse(localStorage.getItem(KEY));
   if (Array.isArray(o?.p)) sc = {p: o.p.filter(x => x && typeof x.n === 'string' && Number.isFinite(x.s) && Number.isFinite(x.id))
-    .map(x => ({...x, v: [0, 1, 2, 3].includes(x.v) ? x.v : LIVES, w: Number.isFinite(x.w) ? x.w : 0, c: Number.isFinite(x.c) ? x.c : 0})), turn: o.turn, b: o.b, c: o.c};
+    .map(x => ({...x, v: [0, 1, 2, 3].includes(x.v) ? x.v : LIVES, w: Number.isFinite(x.w) ? x.w : 0, c: Number.isFinite(x.c) ? x.c : 0, k: Number.isFinite(x.k) ? x.k : 0})), turn: o.turn, b: o.b, c: o.c};
 } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sc)); } catch {} };
 const player = id => sc.p.find(x => x.id === id);
@@ -585,7 +614,7 @@ function keepFocus(fn) { const id = document.activeElement?.id; fn(); if (id && 
 // Rows are rebuilt on every change except a rename, so the tap that leaves a name field still lands
 function drawPeople() {
   if (!game) return;
-  const G = GAME[game], best = Math.max(1, ...sc.p.map(x => x[G.val])), bump = (x, d) => change(() => x[G.val] = Math.min(G.max, Math.max(0, x[G.val] + d)));
+  const G = GAME[game], best = !G.low ? Math.max(1, ...sc.p.map(x => x[G.val])) : scored() ? Math.min(...sc.p.map(x => x[G.val])) : -1, bump = (x, d) => change(() => x[G.val] = Math.min(G.max, Math.max(0, x[G.val] + d)));
   keepFocus(() => $('players').replaceChildren(...sc.p.map(x => {
     if (view === 'home') {
       const i = el('input', {type: 'text', id: 'name-' + x.id, value: x.n, maxLength: 20, autocomplete: 'off', ariaLabel: 'Nome di ' + x.n});
@@ -609,13 +638,13 @@ function addName() {
   const n = $('name').value.trim(); if (!n) return true;
   if (taken(n)) { note('Questo nome c\'è già.'); return false; }
   $('name').value = ''; note('');
-  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0, v: LIVES, w: 0, c: 0}));
+  change(() => sc.p.push({id: Math.max(0, ...sc.p.map(x => x.id)) + 1, n, s: 0, v: LIVES, w: 0, c: 0, k: 0}));
   return true;
 }
 
 /* ---------- keeping the screen on during a round ---------- */
 let wake = null;
-function stayOn() { navigator.wakeLock?.request('screen').then(w => { bomb.phase === 'lit' || guessing() ? wake = w : w.release(); }).catch(() => {}); }
+function stayOn() { navigator.wakeLock?.request('screen').then(w => { bomb.phase === 'lit' || guessing() || fly.phase !== 'ready' ? wake = w : w.release(); }).catch(() => {}); }
 function letSleep() { wake?.release(); wake = null; }
 
 /* ---------- La bomba ---------- */
@@ -734,12 +763,12 @@ function newWord() {
   const w = left[Math.random() * left.length | 0]; seen.add(w); return w;
 }
 // Countdown, last seconds and final buzzer in one file, started by the tap: iPhones let no sound start by itself later
-function roundSound() {
-  const sr = 22050, s = new Float32Array((COUNT + (free ? .5 : secs + 1.4)) * sr | 0);
+function roundSound(short = free) {   // short: only the countdown
+  const sr = 22050, s = new Float32Array((COUNT + (short ? .5 : secs + 1.4)) * sr | 0);
   const tone = (at, hz, len, vol) => { for (let i = 0, a = at * sr | 0, n = len * sr; i < n; i++) s[a + i] = vol * Math.sin(6.283 * hz * i / sr) * Math.min(1, i / 90, (n - i) / 400); };
   for (let i = 0; i < COUNT; i++) tone(i, 620, .14, .6);
   tone(COUNT, 930, .35, .6);
-  if (free) return wav(s, sr);
+  if (short) return wav(s, sr);
   for (let i = 5; i > 0; i--) tone(COUNT + secs - i, 1250, .08, .6);
   tone(COUNT + secs, 185, 1.1, .5); for (let i = (COUNT + secs) * sr; i < s.length; i++) s[i] = Math.max(-.6, Math.min(.6, s[i] * 4));
   return wav(s, sr);
@@ -1048,6 +1077,120 @@ function spyTrack() {   // the four steps on top: the ones already reached can b
   return [SPYSTEPS, PHASES.indexOf(spy.phase) + 1, i => i === 1 || (i < 4 ? !!spy.seen : voted())];
 }
 
+/* ---------- Parola al volo ---------- */
+// Common words, to be sure that every table has an answer and to show a few of them
+const COMMON = `abbracciare abete abito acqua adesso aereo affare affitto agenda agenzia aiuola aiuto albergo albero album alfabeto allarme alloggio altalena altare alto amaca amaro ambulanza amico amore ancora anello anfora angelo angolo anima anno antenna antico applauso aprile aprire aratro arco argento aria armadio arrivare arrosto arte ascensore ascoltare asilo aspirina atleta attimo autobus autostrada autunno avventura avviso azzurro bacca bacio baffi bagaglio bagno balcone ballare ballo bambino bambola banca bandiera bar barattolo barba barca barella basso bastone battaglia batteria baule bellezza bello benda benzina bere berretto bestia bevanda bianco biblioteca bicchiere biglia biglietto bilancia binario birra biscotto bistecca bocca bolla borsa bosco botte bottega bottiglia bottone braccio branco bravo brillare brina brivido brodo bronzo bruco brutto buffo bugia buio buono burattino burro bussare bussola busta cabina cadere caffè calamita calcio caldo calendario calice calma calore calza camera camicia camino camion camminare campagna campana campo canale cancello canestro cannuccia canoa cantare cantiere cantina canzone capanna capello capire capitano capitolo cappello cappotto capriccio caramella carattere carbone carcere carezza carne carnevale caro carriera carta cartella cartolina casa cascata cassa cassetto castello catena cattedra causa cavolo cena centro cera cercare cerchio cerotto cervello cesto chiaro chiedere chiesa chilo chiodo chiudere cieco ciliegia cima cinema cintura circo citofono città classe clima cocco coda collana collina colore colpire coltello come comico comodo compagno compito compleanno comprare computer concerto conchiglia contare conto coperchio coppa coraggio corda coro corona corpo correre corridoio corsa cortile corto cosa costa cotone cotto cravatta credere crema crescere cristallo critica croce crosta crudo cubo cucchiaio cucina cucinare cugino culla cuocere cuore cupola cura curioso curva danno danza dare data debole decidere denso dente dentifricio dentro deserto destino dialogo diamante diario dieta difesa difetto dimenticare dipingere diploma dire direttore disco discorso disegno dispetto distanza disturbare dito divertire dizionario doccia dolce dolore domanda domani domenica dono dopo dormire dottore dove dovere drago dritto dubbio dubbioso duello duro eco edera edicola effetto elica elmo energia enigma enorme entrare epoca erba eroe errore esame esempio esercito esperto estate etichetta età evento fabbrica faccenda faccia fagiolo falce falco falso fama fame famiglia famoso fango fantasma farina faro fascia fata fatica fattoria favola favore febbre fede felice felpa ferie ferita fermare fermata fermo ferro festa fetta fiaba fiamma fianco fiato fico fieno fiera fiero figlio figura fila filo filtro fine finestra finocchio fiocco fionda fiore fiume flauto foca focaccia foglia folla fondo fontana foresta forma formaggio forno forse forte fortuna forza foto fragile freccia freddo freno fresco fronte frutta fucile fuga fuggire fulmine fumare fumetto fumo fune fungo fuoco fuori furbo furgone furioso futuro gabbia gabbiano galera galleria gamba gara garage gas geloso gemello generale genio gente gentile gesso gesto ghiaccio ghianda giacca giallo giardino gigante ginocchio giocare giocattolo gioco gioiello giornale giorno giostra giovane girare gita giubbotto giuramento giustizia giusto globo gloria goccia gola goloso gomito gomitolo gonna gradino grande grano grappolo grasso grembo gridare grido grigio grosso grotta gruppo guaio guancia guanto guardare guardia guerra guida guidare guscio gusto hotel idea identità idolo ieri igiene imbuto imparare impegno impero impresa incendio inchiostro incontrare incontro incrocio incubo indice indirizzo infanzia inferno ingresso inizio insetto insieme inverno invito iride isola istinto istituto labbro labirinto laccio lacrima ladro lago lama lamento lampada lampo lana lancia lanciare largo lasciare latte lattina lavagna lavandino lavare lavoro legge leggenda leggere leggero legno lenticchia lentiggini lento lenzuolo lettera letto leva lezione libero libertà libreria limite lingua liquido lira liscio lista litigare litro livello locanda lontano lotta lotteria luce lucido luglio luna lungo lusso macchia macchina madre maggio maglia maglione magro mai malattia mancia mandorla mangiare manica maniglia mano mantello manubrio mappa maratona marca mare maremoto margherita marito marmellata marmo marrone martedì marzo maschera matrimonio mattina mattone maturo medaglia medicina medico mela memoria mensa menta mento mercato merenda mese messaggio meta metallo metro mettere mezzanotte miccia miele miniera minuto miracolo mirtillo miseria misura mito mobile moda modello modo moglie molla molto momento mondo moneta montagna monte morbido mordere morire morso morte mosca mossa mostro motivo moto motore movimento mulino multa muro muscolo museo musica muso muta muto nascere nascita nascondere naso nastro natura nave nebbia negozio nemico nero nervo neve nido ninfa ninna nipote nobile nocciola nodo noia nome nonno nord nota notizia notte nube nudo nulla numero nuotare nuoto nuovo nuvola oasi occasione occhio oceano odiare odore offerta offesa officina offrire oggi olio oliva oltre ombelico ombra onda onore opera orario orchestra orco ordine orecchino orecchio orma oro orto ospedale ospite osso ostrica ottobre ovale ovest ozio pacco pace padella padre padrone paese pagare pagina paglia palazzo palco palestra palla pallido palma palo palude panchina pancia pane panico panino panna panno pantalone pantofola papa papavero papera parco parete parlare parola parte partire partita passeggiata passero passo pasta patata patente patto paura pavimento pazienza pazzo pece pedale pelle pelo pena penna pensare pensiero pepe pera perché perdere perdono perfetto pericolo perla persona pesante pesca pesce pesto petalo petto pezzo piacere pianeta piangere pianta pianto piatto piazza piccolo picnic piede piega pieno pietra pigiama pigna pigrizia pigro pinna pino pioggia piombo piovere pipa pirata piscina pistola piuma pizzico plastica poco podio poesia poeta polizia pollice pollo polmone polso poltrona polvere pomata pompa ponte popolo porta portare porto posate posta posto potere povero pozzo pranzo prato premio prendere presa pressa prestito presto prete prezioso prezzo prigione prima primavera primo principe problema processo profondo profumo programma promessa pronto proposta prova provare prugna pubblico pugno pulce pulcino pulire pulito pulsante punta punto pupazzo puro purè quaderno quadro quando quartiere quasi quercia questione quieto quindici quota rabbia racconto radice radio raffreddore ragazzo raggio ragione rame ramo rapa rapina raro rasoio razzo reame reato recinto regalare regalo regina regno regola remo rete riccioli ricco ricetta ricordo ridere ridurre riga rima rinforzo riparo risata riso rispetto rispondere risposta ritardo ritmo riva rivista roba roccia romanzo rompere ronzio rosa rosso rotaia rotolo rotondo rovescio rozzo rubare rubinetto ruga ruggine rullo rumore ruota ruscello ruvido sabato sabbia sacco saggio sala saldo sale salire salita salsa saltare salto salutare salute salvagente sandalo sangue sano santo sapone sapore sasso sbadiglio sbagliare sbaglio scacchi scaffale scappare scarpa scatola scegliere scelta scena scendere scheletro scherzo schiaffo schiena schiuma sciarpa sciopero scivolo scoglio scontro scopa scoperta scoprire scritta scrivere scudo scuola scuro scusa secchio secco secolo sedano sedia segno segreto selva semaforo seme semplice sempre senso sentiero sentire sera serata serio serratura servizio sesto seta sete settimana sfera sfida sfondo sforzo sgabello sicuro siepe sigillo silenzio simbolo simile simpatico singhiozzo sipario sirena sisma smalto smeraldo soccorso socio soffio soffitto sognare sogno solaio soldato soldi sole solido solletico sonno sopra sordo sorella sorpresa sorriso sorso sosta sottile sotto spada spago spalla sparire spavento spazio specie spegnere spesa spettacolo spia spiaggia spiga spilla spina spinaci spingere spirito splendore sponda sporco sport sposa spruzzo spugna spuma squadra squillo stagione stagno stalla stanco stanza stato statua stazione stella stile stirare stivale stoffa stomaco storia storto straccio strada strano strega stretto strillo struttura studente studiare studio stufa stupido stupore subito succo sud sughero sugo suocera suonare suono superbo superficie sussurro sveglio tabella tacchino tacco taglia tagliare taglio tana tappeto tappo tardi targa tartufo tasca tassa tasto tatuaggio tavola tazza teatro tecnica tegola tela telefono televisione temperatura tempesta tempio tempo tenaglia tenda tenero tennis tenore terra terrazzo terremoto tesoro tessera testa testo tetto tiepido timbro timido timone tintura tipo tirare tiro titolo toccare tondo topo torcia tornado tornare torre torta tosse tovaglia traccia traffico traguardo tram tramonto trampolino trappola treccia tregua treno triangolo tribù trifoglio triste trofeo tromba tronco troppo trota trottola trovare trucco tubo tuffo tuono turno tuta tutto tè ubriaco ufficio uguale ultimo ululato umido umile umore unghia unico università uomo urgenza urlare urlo usanza uscire uscita usignolo utile uva vacanza valle valore vapore vasca vaso vassoio vecchio vedere vela veleno velo veloce vena vendere vendetta vento ventre verde vergogna verità verme vernice vero verso vescovo vespa veste vestito vetro vetta viaggio viale vicino vicolo video villa vincere vino viola violino viso vista vita vite vitello vittoria vivace vivere vivo viziato voce voglia volante volare volo voragine voto vulcano vuoto zaffiro zampa zanna zattera zenzero zero zia zinco zitto zoccolo zolfo zolla zona zoo zucca zucchero zuffa zuppa`.split(' ');
+const mask = w => [...w.toLowerCase().normalize('NFD')].reduce((m, c) => c >= 'a' && c <= 'z' ? m | 1 << c.charCodeAt(0) - 97 : m, 0);   // the letters of a word, one bit each
+const book = l => l.filter(w => !w.includes(' ')).map(w => [w.toLowerCase(), mask(w)]);
+const THEMES = {Animali: 'Solo animali', Cibi: 'Solo cose da mangiare', Mestieri: 'Solo mestieri', Oggetti: 'Solo oggetti'};
+const BOOK = book([...new Set([...COMMON, ...Object.keys(THEMES).flatMap(k => WORDS[k]).map(w => w.toLowerCase())])]);
+const SWAP = {id: 'swap', t: 'Colori scambiati!', s: 'Blu vietate, rosse obbligatorie.'};
+const VOICES = ['Con accento inglese', 'Con accento francese', 'Con accento tedesco', 'Con accento spagnolo', 'Cantando', 'Sottovoce', 'Con voce da robot'].map(t => ({id: t, t, s: 'Detta in un altro modo non vale.'}));
+const ROUNDS = 12, FLYKEY = KEY + '-volo';
+// phase: ready | count | table; cards: {c: letter, no: forbidden}; twist: a special card; lost: id of who takes the card, held: the cards of each before that
+let fly = {phase: 'ready', cards: []}, lastTwist = '';
+let mine = {k: 0, done: 0};   // with a phone each, every phone counts for its owner
+try { const o = JSON.parse(localStorage.getItem(FLYKEY)); if (o.day === today() && o.done >= 0 && o.done <= ROUNDS && o.k >= 0 && o.k <= o.done) mine = {k: o.k, done: o.done}; } catch {}
+const keepMine = () => { try { localStorage.setItem(FLYKEY, JSON.stringify({...mine, day: today()})); } catch {} };
+// One card is taken at every round, so the cards taken are the rounds played
+const played = () => free ? mine.done : sc.p.reduce((a, x) => a + x.k, 0);
+const flyOver = () => fly.phase === 'ready' && (free || many()) && played() >= ROUNDS;
+const any = l => l[Math.random() * l.length | 0], cardsOf = n => n === 1 ? '1 carta' : n + ' carte';
+function answers(cards, twist) {
+  let must = 0, not = 0; for (const x of cards) if (x.no !== (twist?.id === 'swap')) not |= mask(x.c); else must |= mask(x.c);
+  return (twist?.words || BOOK).filter(([, m]) => (m & must) === must && !(m & not)).map(x => x[0]);
+}
+// No Z and no H: from the side of the table they look like N and I.
+// One phone: letters that leave some words but not too many, drawn again until they do
+function lay() {
+  const n = many() && played() >= 8 ? 4 : 3;
+  let twist = null;
+  if (played() > 1 && Math.random() < .4) do { const r = Math.random(), k = any(Object.keys(THEMES)); twist = r < .35 ? SWAP : r < .65 ? {id: k, t: THEMES[k] + '!', s: 'Le lettere valgono lo stesso.', words: book(WORDS[k])} : any(VOICES); } while (twist.id === lastTwist);
+  for (let i = 0; ; i++) {
+    if (i > 300 && twist?.words) twist = null;
+    const no = any(n === 3 ? [1, 1, 2] : [1, 2, 2]), used = new Set(), cards = [];
+    while (cards.length < n) { const bad = cards.length < no, c = any(bad ? 'AEIORSTNLC' : 'AEIOURSTNLCPMDGVBF'); if (!used.has(c)) { used.add(c); cards.push({c, no: bad}); } }
+    const a = answers(cards, twist); if (twist?.words ? a.length < 2 : a.length < 8 || a.length > BOOK.length * .2) continue;
+    cards.sort(() => Math.random() - .5); lastTwist = twist?.id || ''; return {cards, twist, words: a};
+  }
+}
+// A phone each: every phone draws its own card. In any given minute a letter has the same colour on all of them, so two cards never contradict each other
+function colours(minute) {
+  const roll = dice('volo/' + minute), mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = roll(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const v = mix('AEIO'), k = mix('RSTNLC'); return {must: [...v.slice(0, 2), ...k.slice(0, 3)], not: [...v.slice(2), ...k.slice(3)]};
+}
+function own() {
+  const {must, not} = colours(Math.floor(Date.now() / 6e4)), no = Math.random() < .45, l = no ? not : Math.random() < .3 ? [...'PMDGVBU'] : must;
+  let c; do c = any(l); while (c === fly.old);
+  return {cards: [{c, no}], twist: mine.done > 1 && Math.random() < .12 ? any([SWAP, ...VOICES, SWAP]) : null};
+}
+function turnCards() {
+  msg = '';
+  if (free) { fly = {phase: 'table', ...own()}; stayOn(); render(); return arrive(); }
+  fly = {phase: 'count', n: COUNT, cards: [], url: URL.createObjectURL(roundSound(true)), t0: performance.now(), timer: setInterval(() => {
+    const n = COUNT - Math.floor((performance.now() - fly.t0) / 1000);
+    if (n < 1) { clearInterval(fly.timer); fly = {...fly, phase: 'table', ...lay()}; render(); arrive(); } else if (n !== fly.n) { fly.n = n; render(); }
+  }, 100)};
+  audio.src = fly.url; speed(); audio.play().catch(() => {});
+  stayOn(); render(); arrive();
+}
+function gather() {
+  clearInterval(fly.timer); if (fly.url) { audio.pause(); URL.revokeObjectURL(fly.url); }
+  letSleep(); fly = {phase: 'ready', cards: [], old: free ? fly.cards[0]?.c : ''};
+}
+const example = () => { const l = [...fly.words].sort((a, b) => a.length - b.length).slice(0, 15).sort(() => Math.random() - .5).slice(0, 3).map(w => '"' + w + '"'); return 'Per esempio: ' + l.join(', ') + '.'; };
+function onTable(id) {   // who takes the card: another name moves it, the same name takes it back
+  if (id === fly.lost && performance.now() - fly.hit < 600) return; fly.hit = performance.now();   // a double tap gives the card once
+  fly.held ||= new Map(sc.p.map(x => [x.id, x.k])); fly.said ||= example(); fly.lost = fly.lost === id ? 0 : id;
+  change(() => sc.p.forEach(x => { if (fly.held.has(x.id)) x.k = fly.held.get(x.id) + (x.id === fly.lost); }));
+}
+function nextFly(text = '') { gather(); msg = text; render(); arrive(); }
+function endMine(lost) { mine.done++; mine.k += lost; keepMine(); nextFly(); }
+function newFly() { if (free) { mine = {k: 0, done: 0}; keepMine(); } else change(() => sc.p.forEach(x => x.k = 0)); nextFly(); }
+const LEGEND = 'Blu: ci deve essere. Rossa: vietata.';
+function sceneVolo() {
+  const m = !free && many();
+  if (flyOver()) {
+    if (free) return {title: 'Hai ' + cardsOf(mine.k), say: 'Ditelo tutti ad alta voce: vince chi ne ha meno.', next: ['Nuova partita', newFly, true]};
+    const low = Math.min(...sc.p.map(x => x.k)), who = sc.p.filter(x => x.k === low).map(x => x.n);
+    return {title: (who.length > 1 ? 'Vincono ' + who.slice(0, -1).join(', ') + ' e ' : 'Vince ') + who.at(-1) + '!', say: low ? 'Con ' + cardsOf(low) + '.' : 'Senza nemmeno una carta.', next: ['Nuova partita', newFly, true]};
+  }
+  if (fly.phase === 'count') return {title: 'Pronti?', say: LEGEND};
+  if (fly.phase === 'table') {
+    if (free) return {title: 'Gridate una parola!', say: 'Guardate le carte su tutti i telefoni.', next: ['Nessuno la trova: cambiate carta', () => nextFly()]};
+    if (fly.lost) return {title: 'Una carta a ' + player(fly.lost).n, say: fly.said, next: [played() < ROUNDS ? 'Prossimo giro' : 'Chi ha vinto?', () => nextFly(), true]};
+    return {title: 'Gridate una parola!', say: fly.twist?.id === 'swap' ? '' : LEGEND, next: [m ? 'Nessuno la trova: cambia carte' : 'Prossimo giro', () => nextFly(example()), !m]};
+  }
+  return {
+    title: m || free ? 'Giro ' + (played() + 1) + ' di ' + ROUNDS : 'Parola al volo',
+    say: free ? 'Mettete i telefoni vicini. Contate fino a 3 e girate tutti insieme.' : 'Telefono in mezzo al tavolo, dove lo vedete tutti.',
+    go: [free ? 'Gira la carta' : 'Gira le carte', 'flip', turnCards]};
+}
+// A letter is printed three times, as on playing cards: around a table somebody reads it upside down
+function cardArt({c, no, back}, i, marks) {
+  const fill = back ? 'var(--shell)' : no ? '#e3203f' : '#2f62ff', ink = back ? 'var(--onshell)' : '#fff', F = 'font-family="Dela Gothic One,Figtree,sans-serif" text-anchor="middle" dominant-baseline="central"';
+  const corner = `<text x="17" y="19" font-size="19" ${F}>${c}</text>`, mark = marks && !back ? `<path d="${no ? 'M75 12l13 13M88 12L75 25' : 'M73 19l6 6 10-12'}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : '';
+  return `<g transform="translate(${i * 108} 0)"><g class="turn"><rect width="100" height="136" rx="13" fill="#fff"/><rect x="4" y="4" width="92" height="128" rx="10" fill="${fill}"/><g fill="${ink}"><text x="50" y="68" font-size="58" ${F}>${c}</text>${mark}${back ? '' : corner + `<g transform="rotate(180 50 68)">${corner}</g>`}</g></g></g>`;
+}
+const SAMPLE = [{c: 'R'}, {c: 'T'}, {c: 'E', no: true}];
+function drawFly(on) {
+  const over = on && flyOver(), ph = fly.phase, table = on && ph === 'table', count = on && ph === 'count', n = free ? 1 : many() && played() >= 8 ? 4 : 3, turned = over ? free ? String(mine.k) : '★' : count ? String(fly.n) : '?';
+  $('table').toggleAttribute('hidden', game !== 'volo' || view === 'score' || view === 'rules');
+  $('twist').hidden = !table || !fly.twist; $('ask').hidden = !table || !free && (!many() || !!fly.lost); $('losers').hidden = !on || free || !many() || count;
+  if (on) { $('calls').hidden = !table || !free; $('no').hidden = false; $('no').textContent = 'Ho perso io'; $('yes').textContent = 'Non io'; }
+  if (game !== 'volo') return;
+  const cards = !on ? SAMPLE : table ? fly.cards : Array(over ? 1 : n).fill({c: turned, back: true}), marks = fly.twist?.id !== 'swap' || !table, art = cards.map((x, i) => cardArt(x, i, marks)).join('');
+  if ($('table').innerHTML !== art && $('table').dataset.art !== art) { $('table').dataset.art = art; $('table').innerHTML = art; $('table').setAttribute('viewBox', `-2 -2 ${cards.length * 108 - 4} 140`); }
+  $('table').setAttribute('aria-label', table || !on ? 'Carte: ' + cards.map(x => x.c + (x.no ? ' rossa' : ' blu')).join(', ') : 'Carte coperte');
+  if (table && fly.twist) { $('twist').firstElementChild.textContent = fly.twist.t; $('twist').lastElementChild.textContent = fly.twist.s; }
+  $('losers').className = sc.p.length === 3 ? 'three' : '';
+  if (!$('losers').hidden) keepFocus(() => $('losers').replaceChildren(...sc.p.map(x => {
+    const e = el(table ? 'button' : 'div', {id: 'loser-' + x.id, className: 'loser'}, el('span', {textContent: x.n}), el('b', {textContent: x.k}));
+    if (table) { e.setAttribute('aria-pressed', fly.lost === x.id); e.onclick = () => { if (performance.now() - since > 700) onTable(x.id); }; }
+    e.setAttribute('aria-label', x.n + ', ' + cardsOf(x.k)); return e;
+  })));
+}
+
 /* ---------- the games ---------- */
 // To add a game: a scene function, an entry here, a card in #hub
 const GAME = {
@@ -1061,6 +1204,15 @@ const GAME = {
     scored: x => x.v < LIVES || x.w, zero: x => { x.v = LIVES; x.w = 0; }, running: () => false, scene: () => sceneBomba(),
     enter() { view = 'play'; bomb.phase === 'ready' && many() && alive().length < 2 ? newMatch() : (msg = '', render(), arrive()); },
     leave() { if (bomb.phase === 'boom') onward(); bomb.phase === 'end' ? newMatch() : putOut(); }, aside() { if (bomb.phase === 'boom') onward(); }
+  },
+  volo: {   // val: here the fewest win
+    name: 'Parola al volo', colors: ['#46d6a0', '#1f0a27'], val: 'k', low: true, max: 99, one: 'una carta', side: 'Carte', alone: 'Gioca senza nomi', cleared: 'Partita ricominciata.', clear: 'Ricomincia da capo', opens: 'pick',
+    pick: () => ({title: 'Come giocate?', say: '', options: [
+      ['Un telefono solo', 'In mezzo al tavolo, con tutte le carte. Tiene il conto per tutti.', () => { free = false; show('home'); }],
+      ['Un telefono a testa', 'Ogni telefono è una carta: metteteli vicini e girateli insieme.', () => { free = true; GAME.volo.enter(); }]]}),
+    scored: x => x.k, zero: x => x.k = 0, running: () => false, scene: () => sceneVolo(),
+    enter() { view = 'play'; msg = ''; render(); arrive(); },
+    leave: () => gather(), aside() { if (free || fly.phase === 'count' || fly.lost) gather(); }
   },
   chisono: {
     name: 'Chi sono?', colors: ['#5cc8ff', '#1f0a27'], val: 'c', max: 1e6, one: 'un punto', side: 'Punti', alone: 'Gioca senza punti', cleared: 'Punti azzerati.', clear: 'Azzera i punti', opens: 'pick',
@@ -1180,14 +1332,14 @@ function slot(id, s) {
   acts[id] = live ? finish : s[2];
 }
 function render() {
-  const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', onWho = playing && game === 'chisono', onSpy = playing && game === 'impostore', live = onBomb && bomb.phase === 'lit' || onWho && guessing();
+  const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', onWho = playing && game === 'chisono', onSpy = playing && game === 'impostore', onFly = playing && game === 'volo', live = onBomb && bomb.phase === 'lit' || onWho && guessing() || onFly && fly.phase === 'count';
   const bare = view === 'score' || view === 'rules', quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
-  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase, onWho && round.phase, onSpy && 'spy-' + spy.phase].filter(Boolean).join(' ');
+  $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase, onWho && round.phase, onSpy && 'spy-' + spy.phase, onFly && 'fly-' + fly.phase].filter(Boolean).join(' ');
   $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet; $('help').hidden = !game || live || view === 'rules'; $('help').disabled = !quiet;
   $('title').textContent = s.title;
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
   $('say').hidden = !$('say').textContent;
-  $('side').hidden = !playing || onSpy && !inGame() || onWho && free && !live; $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : onSpy || many() ? G?.side : 'Giocatori';
+  $('side').hidden = !playing || onSpy && !inGame() || onWho && free && !live || onFly && free && (!mine.done || fly.phase !== 'ready' || flyOver()); $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : onFly && free ? 'Ricomincia' : onSpy || many() ? G?.side : 'Giocatori';
   const track = turn ? [STEPS, step, i => i <= far] : onSpy && inGame() ? spyTrack() : null;
   $('steps').hidden = !track;
   if (track) [...$('steps').children].forEach((b, i) => {
@@ -1195,7 +1347,7 @@ function render() {
     i + 1 === track[1] ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
   $('tape').toggleAttribute('hidden', !tape || bare);
-  $('bomb').toggleAttribute('hidden', game !== 'bomba' || bare); drawBomb(onBomb); drawRound(onWho); drawSpy(onSpy);
+  $('bomb').toggleAttribute('hidden', game !== 'bomba' || bare); drawBomb(onBomb); drawRound(onWho); drawSpy(onSpy); drawFly(onFly);
   $('rules').hidden = view !== 'rules';
   if (view === 'rules') $('rules').replaceChildren(...RULES[game].map(([t, d], i) => el('li', {}, el('b', {textContent: i + 1}), el('strong', {textContent: t}), el('span', {textContent: d}))));
   $('options').hidden = !s.options;
@@ -1234,6 +1386,8 @@ $('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); 
 $('side').onclick = () => {
   if (bomb.phase === 'lit') { putOut(); render(); return arrive(); }
   if (guessing()) { stopRound(); render(); return arrive(); }
+  if (fly.phase === 'count') { gather(); render(); return arrive(); }
+  if (game === 'volo' && free) return newFly();
   if (game === 'impostore') return spyTo(goodCode(spy.code) && +spy.code[0] === spy.n ? 'invite' : 'choose');
   GAME[game].aside(); show(many() ? 'score' : 'home');
 };
@@ -1241,7 +1395,7 @@ $('back').onclick = goBack;
 $('help').onclick = () => { intro = false; show('rules'); };
 addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
-$('yes').onclick = () => mark(true); $('no').onclick = () => mark(false);
+for (const [id, ok] of [['yes', true], ['no', false]]) $(id).onclick = () => { if (game !== 'volo') mark(ok); else if (performance.now() - since > 700) endMine(!ok); };
 $('cat').append(...[ALL, ...Object.keys(WORDS)].map(c => el('option', {textContent: c, value: c}))); $('cat').onchange = e => { cat = e.target.value; };
 $('pace').append(...TIMES.map(x => el('option', {value: x, textContent: x + ' secondi'}))); $('pace').value = secs;
 $('pace').onchange = e => { setPace(+e.target.value); try { localStorage.setItem(PACEKEY, secs); } catch {} msg = ''; render(); };
