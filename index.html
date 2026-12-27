@@ -1086,6 +1086,11 @@ const THEMES = {Animali: 'Solo animali', Cibi: 'Solo cose da mangiare', Mestieri
 const BOOK = book([...new Set([...COMMON, ...Object.keys(THEMES).flatMap(k => WORDS[k]).map(w => w.toLowerCase())])]);
 const SWAP = {id: 'swap', t: 'Colori scambiati!', s: 'Blu vietate, rosse obbligatorie.'};
 const VOICES = ['Con accento inglese', 'Con accento francese', 'Con accento tedesco', 'Con accento spagnolo', 'Cantando', 'Sottovoce', 'Con voce da robot'].map(t => ({id: t, t, s: 'Detta in un altro modo non vale.'}));
+// Syllables: only words nobody can argue about, without two vowels in a row (as in "via" or "piano"); "qu" is fine
+const syllables = w => { const g = w.normalize('NFD').replace(/[^a-z]/g, '').replace(/qu/g, 'q').match(/[aeiou]+/g) || []; return g.every(x => x.length === 1) ? g.length : 0; };
+const SYLLABLES = [[2, 'ca-sa'], [3, 'ta-vo-lo'], [4, 'te-le-fo-no']].map(([n, s]) => ({id: 'syl' + n, t: 'Solo ' + n + ' sillabe!', s: 'Come "' + s + '".', words: BOOK.filter(([w]) => syllables(w) === n), few: 4}));
+const TOPICS = Object.keys(THEMES).map(k => ({id: k, t: THEMES[k] + '!', s: 'Le lettere valgono lo stesso.', words: book(WORDS[k]), few: 2}));
+const SPECIALS = [[SWAP], TOPICS, SYLLABLES, VOICES];
 const ROUNDS = 12, FLYKEY = KEY + '-volo';
 // phase: ready | count | table; cards: {c: letter, no: forbidden}; twist: a special card; lost: id of who takes the card, held: the cards of each before that
 let fly = {phase: 'ready', cards: []}, lastTwist = '';
@@ -1105,16 +1110,17 @@ function answers(cards, twist) {
 function lay() {
   const n = many() && played() >= 8 ? 4 : 3;
   let twist = null;
-  if (played() > 1 && Math.random() < .4) do { const r = Math.random(), k = any(Object.keys(THEMES)); twist = r < .35 ? SWAP : r < .65 ? {id: k, t: THEMES[k] + '!', s: 'Le lettere valgono lo stesso.', words: book(WORDS[k])} : any(VOICES); } while (twist.id === lastTwist);
+  if (played() > 1 && Math.random() < .4) do twist = any(any(SPECIALS)); while (twist.id === lastTwist);
   for (let i = 0; ; i++) {
     if (i > 300 && twist?.words) twist = null;
     const no = any(n === 3 ? [1, 1, 2] : [1, 2, 2]), used = new Set(), cards = [];
     while (cards.length < n) { const bad = cards.length < no, c = any(bad ? 'AEIORSTNLC' : 'AEIOURSTNLCPMDGVBF'); if (!used.has(c)) { used.add(c); cards.push({c, no: bad}); } }
-    const a = answers(cards, twist); if (twist?.words ? a.length < 2 : a.length < 8 || a.length > BOOK.length * .2) continue;
+    const a = answers(cards, twist); if (twist?.words ? a.length < twist.few : a.length < 8 || a.length > BOOK.length * .2) continue;
     cards.sort(() => Math.random() - .5); lastTwist = twist?.id || ''; return {cards, twist, words: a};
   }
 }
-// A phone each: every phone draws its own card. In any given minute a letter has the same colour on all of them, so two cards never contradict each other
+// A phone each: every phone draws its own card. In any given minute a letter has the same colour on all of them, so two cards never contradict each other.
+// The special card is the same for half a minute too: two phones never ask for two different ones
 function colours(minute) {
   const roll = dice('volo/' + minute), mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = roll(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const v = mix('AEIO'), k = mix('RSTNLC'); return {must: [...v.slice(0, 2), ...k.slice(0, 3)], not: [...v.slice(2), ...k.slice(3)]};
@@ -1122,7 +1128,8 @@ function colours(minute) {
 function own() {
   const {must, not} = colours(Math.floor(Date.now() / 6e4)), no = Math.random() < .45, l = no ? not : Math.random() < .3 ? [...'PMDGVBU'] : must;
   let c; do c = any(l); while (c === fly.old);
-  return {cards: [{c, no}], twist: mine.done > 1 && Math.random() < .12 ? any([SWAP, ...VOICES, SWAP]) : null};
+  const roll = dice('volo/special/' + Math.floor(Date.now() / 3e4)), kind = SPECIALS[roll(SPECIALS.length)];
+  return {cards: [{c, no}], twist: mine.done > 1 && Math.random() < .14 ? kind[roll(kind.length)] : null};
 }
 function turnCards() {
   msg = '';
