@@ -30,7 +30,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 main{max-width:592px;min-height:100vh;min-height:100dvh;margin:auto;padding:10px 16px 0;display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
-h1{margin:0;font:400 20px/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;transition:transform .35s}
+h1{margin:0;font:400 clamp(15px,4.8vw,20px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;transition:transform .35s}
 .back h1{transform:scaleX(-1)}
 h2{margin:0;font:400 clamp(25px,7.4vw,36px)/1.1 "Dela Gothic One",Figtree,system-ui,sans-serif;text-wrap:balance;overflow-wrap:anywhere;outline:0}
 #head{text-align:center;display:grid;gap:6px}
@@ -101,13 +101,26 @@ footer{margin-top:auto;position:sticky;bottom:0;padding:8px 0 14px;background:va
 header h1{margin-right:auto}.home h1{margin-inline:auto}
 #back{display:grid;place-items:center;width:44px;min-height:44px;padding:0;flex:none}
 #back svg{width:22px;height:22px}
+#help{display:grid;place-items:center;width:44px;min-height:44px;padding:0;flex:none;font:400 20px "Dela Gothic One",Figtree,sans-serif}
+.home #help{position:absolute;right:0}
+@media(max-width:350px){#hues{--cols:3!important}header{gap:8px}.play h1{display:none}#side{margin-left:auto}}
+/* how to play, and the choice between two ways */
+#rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+#rules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:14px 16px;border-radius:20px;background:var(--soft)}
+#rules b{grid-row:span 2;align-self:center;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btnink)}
+#rules strong,#options strong{font:400 21px/1.15 "Dela Gothic One",Figtree,system-ui,sans-serif}
+#options{display:grid;gap:10px}
+#options button{display:grid;gap:6px;padding:16px 18px;border-radius:22px;text-align:left;font-weight:500;line-height:1.35}
+#options button:first-child{background:var(--btn);color:var(--btnink)}
+.pick footer:has([hidden]),.spy-choose footer:has([hidden]),.spy-hue footer{padding:0 0 6px}
 /* the list of games */
 .hub header{padding-top:14px}.hub h1{font-size:clamp(40px,12vw,60px)}
 .hub #head{text-align:left}.hub h2{font:500 19px/1.4 Figtree,system-ui,sans-serif}
 #hub{display:grid;gap:10px;flex:1 0 auto;grid-auto-rows:minmax(112px,1fr);max-height:700px;padding:4px 0 20px}
 .hub footer{display:none}
-.card{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:8px;border-radius:26px;padding:10px 12px 10px 20px;font-size:16px;line-height:1.35;color:#26102e;text-decoration:none;overflow:hidden}
-.card strong{display:block;font:400 clamp(20px,6.4vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:6px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:8px;border-radius:26px;padding:8px 12px 8px 20px;font-size:15px;line-height:1.3;color:#26102e;text-decoration:none;overflow:hidden}
+.card strong{display:block;font:400 clamp(20px,6.4vw,36px)/1.05 "Dela Gothic One",Figtree,system-ui,sans-serif;margin-bottom:4px}
+.card em{display:block;margin-top:5px;font-style:normal;font-weight:700;font-size:14px}
 .card svg{width:100%;height:auto;max-height:98px;display:block}
 .card:active{transform:scale(.985)}.card:focus-visible{outline-color:#fff}
 /* Chi sono? */
@@ -122,6 +135,7 @@ header h1{margin-right:auto}.home h1{margin-inline:auto}
 #no[hidden]+#yes{grid-column:1/-1}
 #yes{background:var(--btn);color:var(--btnink)}
 #kind{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#kind:has(#pace[hidden]){grid-template-columns:minmax(0,1fr)}
 #kind select{padding:0 32px 0 13px;font-size:16px;background-position:right 11px center}
 @media(max-width:350px){#kind select{padding:0 24px 0 8px;background-position:right 6px center}}
 select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;border:0;border-radius:14px;padding:0 44px 0 16px;font:700 17px Figtree,system-ui,sans-serif;color:var(--ink);
@@ -143,9 +157,14 @@ option{color:#26102e;background:#fff}
 #code{min-height:60px;font:400 32px "Dela Gothic One",Figtree,sans-serif;text-align:center;letter-spacing:.24em;text-indent:.24em}
 #code::placeholder{font:500 19px Figtree,system-ui,sans-serif;letter-spacing:0}
 #many{grid-template-columns:repeat(6,minmax(0,1fr))}
+#size{display:grid;gap:6px;font-weight:700}
+#qr{flex:1 1 0;min-height:150px;max-height:330px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:6px;padding:14px;border-radius:26px;background:#fff;color:#26102e}
+#qr svg{height:100%;max-width:100%}
+#qr b{font-size:32px;line-height:1;letter-spacing:.2em;text-indent:.2em}
 #hues,#accuse{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px}
 #hues button,#accuse button{display:grid;justify-items:center;gap:5px;min-height:62px;padding:8px 2px;font-size:15px}
 #accuse #draw{grid-column:1/-1;min-height:48px;align-content:center}
+.spy-hue #hues button{min-height:84px;align-content:center;font-size:17px}
 #hues [aria-pressed=true],#accuse [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dot{width:22px;height:22px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #26102e,0 0 0 4px #fff}
 #peek{flex:1 1 0;min-height:132px;max-height:400px;display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;border-radius:26px;background:var(--shell);color:var(--onshell);font-weight:500;font-size:16px;-webkit-user-select:none;user-select:none}
@@ -164,7 +183,7 @@ option{color:#26102e;background:#fff}
 #turns [aria-current]{background:var(--hi);color:#26102e}
 #turns svg{width:20px;height:20px;display:block}
 .spy-talk #peek{min-height:76px;max-height:190px;gap:4px}
-.spy-vote #spy{min-height:0}
+.spy-vote #spy,.spy-hue #spy{min-height:0}
 @media(max-width:350px){#turns.two li{gap:7px;padding-inline:8px;font-size:14px}#turns.two svg{width:16px}#hues button,#accuse button{font-size:13px}#tally div{gap:5px}}
 /* the bomb */
 #bomb{display:block;width:100%;flex:1 1 0;min-height:120px;max-height:min(82vw,400px)}
@@ -191,14 +210,14 @@ option{color:#26102e;background:#fff}
 .name small{display:block;font-weight:500;font-size:14px}
 .home #tape,.home #bomb,.home #face{order:1}.home #head{order:2}.home #people{order:3}.home footer{order:4}
 .home #say{min-height:0}
-@media(max-height:620px){.spy-setup #spy{display:none}#peek{min-height:100px}.spy-talk #peek{min-height:64px;padding:8px}#turns{gap:6px}#turns li{min-height:42px}#hues button,#accuse button{min-height:54px;padding:5px 2px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
+@media(max-height:620px){#rules li{padding:9px 14px}#rules{gap:7px}#options button{padding:12px 16px}#qr{padding:10px}#qr b{font-size:26px}.spy-hue #hues button{min-height:62px}#peek{min-height:100px}.spy-talk #peek{min-height:64px;padding:8px}#turns{gap:6px}#turns li{min-height:42px}#hues button,#accuse button{min-height:54px;padding:5px 2px}main{gap:7px;padding-top:4px}header{min-height:40px}#side,#steps button{min-height:40px}h2{font-size:23px}#head{gap:2px}
 #tape{min-height:64px}#bomb{min-height:90px}#face{min-height:70px}#tips{line-height:1.15}#tips div{padding:5px 10px}#xw{gap:6px}select{min-height:44px}.life{min-height:40px}.lit #go i{width:96px;height:96px}#go i{width:74px;height:74px}#go i svg{width:30px;height:30px}.slot i{width:52px;height:52px}.slot{gap:4px}.extra{gap:0}#who button{min-height:48px;padding-block:6px}footer{padding:4px 0 8px}#next{min-height:52px}}
 @media(prefers-reduced-motion:reduce){h1{transition:none}.recording #go i,.lit #whole,.lit #spark,.boom #burst,:root:has(.boom) body{animation:none}}
 </style>
 </head>
 <body>
 <main id="app">
-<header><button id="back" aria-label="Torna ai giochi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="logo">Giochini</h1><button id="side"></button></header>
+<header><button id="back" aria-label="Torna ai giochi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 id="logo">Giochini</h1><button id="help" aria-label="Come si gioca">?</button><button id="side"></button></header>
 <nav id="steps" aria-label="Passaggi del turno"></nav>
 <div id="head"><h2 id="title" tabindex="-1"></h2><p id="say" role="status"></p></div>
 
@@ -250,21 +269,24 @@ option{color:#26102e;background:#fff}
 </svg>
 
 <div id="hub">
-  <a class="card" id="open-contrario" href="#contrario" style="background:#ff7a2f"><span><strong>Al contrario</strong>Indovinate la frase ascoltandola al contrario.</span>
+  <a class="card" id="open-contrario" href="#contrario" style="background:#ff7a2f"><span><strong>Al contrario</strong>Indovinate la frase ascoltandola al contrario.<em>Un telefono, da 2 persone</em></span>
     <svg viewBox="0 0 160 110" aria-hidden="true"><g transform="rotate(-7 80 55)"><rect x="8" y="8" width="144" height="94" rx="10" fill="#26102e"/><rect x="19" y="18" width="122" height="58" rx="5" fill="#fff"/><path d="M19 42h122v29a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5z" fill="#ffd83d"/><g fill="#26102e"><rect x="28" y="28" width="4" height="6" rx="2"/><rect x="37" y="24" width="4" height="14" rx="2"/><rect x="46" y="22" width="4" height="18" rx="2"/><rect x="55" y="26" width="4" height="10" rx="2"/><rect x="64" y="23" width="4" height="16" rx="2"/><rect x="73" y="28" width="4" height="6" rx="2"/><rect x="82" y="24" width="4" height="14" rx="2"/><rect x="91" y="22" width="4" height="18" rx="2"/><rect x="100" y="26" width="4" height="10" rx="2"/><rect x="109" y="24" width="4" height="14" rx="2"/><rect x="118" y="28" width="4" height="6" rx="2"/><rect x="127" y="26" width="4" height="10" rx="2"/><rect x="44" y="47" width="72" height="23" rx="11.5"/></g><circle cx="58" cy="58.500" r="7.500" fill="#fff"/><circle cx="102" cy="58.500" r="7.500" fill="#fff"/><path d="M79 52v13l-8-6.500zM88 52v13l-8-6.500z" fill="#ffd83d"/><path d="M38 102l6-17h72l6 17z" fill="#ff7a2f"/></g></svg></a>
-  <a class="card" id="open-bomba" href="#bomba" style="background:#ffd83d"><span><strong>La bomba</strong>Di' una parola e passa il telefono prima che esploda.</span>
+  <a class="card" id="open-bomba" href="#bomba" style="background:#ffd83d"><span><strong>La bomba</strong>Di' una parola e passa il telefono prima che esploda.<em>Un telefono, da 2 persone</em></span>
     <svg viewBox="40 0 330 370" aria-hidden="true"><path d="M268 92C282 52 300 62 318 44" fill="none" stroke="#26102e" stroke-width="11" stroke-linecap="round"/><path d="M318 4l9 25 25-9-13 23 23 13-26 5 4 26-20-17-17 20-1-26-26 3 20-17-17-20 26 4z" fill="#e3203f"/><circle cx="318" cy="45" r="11" fill="#fff"/><rect x="222" y="66" width="70" height="44" rx="9" fill="#3b1d46" transform="rotate(27 257 88)"/><circle cx="190" cy="222" r="142" fill="#26102e"/><path d="M84 196a112 112 0 0 1 62-76" fill="none" stroke="#5a3568" stroke-width="17" stroke-linecap="round"/><text x="190" y="222" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="86" fill="#ffd83d">TRA</text></svg></a>
-  <a class="card" id="open-chisono" href="#chisono" style="background:#5cc8ff"><span><strong>Chi sono?</strong>Telefono sulla fronte: gli altri ti danno indizi.</span>
+  <a class="card" id="open-chisono" href="#chisono" style="background:#5cc8ff"><span><strong>Chi sono?</strong>Telefono sulla fronte: gli altri ti danno indizi.<em>Un telefono, o uno a testa</em></span>
     <svg viewBox="40 0 320 370" aria-hidden="true"><path d="M62 370c0-70 54-96 138-96s138 26 138 96z" fill="#26102e"/><rect x="170" y="236" width="60" height="62" rx="26" fill="#f0b81a"/><circle cx="106" cy="188" r="21" fill="#f0b81a"/><circle cx="294" cy="188" r="21" fill="#f0b81a"/>
     <rect x="108" y="70" width="184" height="206" rx="90" fill="#ffd83d"/><path d="M103 168C88 74 146 40 202 40c62 0 112 38 95 128-10-34-30-52-97-52s-86 18-97 52z" fill="#e3203f"/>
     <circle cx="160" cy="192" r="18" fill="#fff"/><circle cx="240" cy="192" r="18" fill="#fff"/><circle cx="163" cy="184" r="9" fill="#26102e"/><circle cx="237" cy="184" r="9" fill="#26102e"/><path d="M164 230q36 34 72 0z" fill="#26102e"/>
     <g transform="rotate(-6 200 90)"><rect x="152" y="6" width="96" height="158" rx="15" fill="#26102e"/><rect x="160" y="15" width="80" height="140" rx="8" fill="#fff"/><text x="200" y="86" text-anchor="middle" dominant-baseline="central" font-family="Dela Gothic One,Figtree,sans-serif" font-size="82" fill="#26102e">?</text></g></svg></a>
-  <a class="card" id="open-impostore" href="#impostore" style="background:#ff8fc0"><span><strong>L'impostore</strong>Ognuno sul suo telefono: chi non sa la parola?</span>
+  <a class="card" id="open-impostore" href="#impostore" style="background:#ff8fc0"><span><strong>L'impostore</strong>Uno di voi non sa la parola segreta: chi è?<em>Un telefono a testa, da 3 persone</em></span>
     <svg viewBox="40 0 320 370" aria-hidden="true"><path d="M62 370c0-70 54-96 138-96s138 26 138 96z" fill="#26102e"/><rect x="170" y="236" width="60" height="62" rx="26" fill="#f0b81a"/><circle cx="106" cy="196" r="21" fill="#f0b81a"/><circle cx="294" cy="196" r="21" fill="#f0b81a"/>
     <rect x="108" y="70" width="184" height="206" rx="90" fill="#ffd83d"/><path d="M102 172c36-16 160-16 196 0 4 42-30 54-58 48-20-5-28-16-40-16s-20 11-40 16c-28 6-62-6-58-48z" fill="#26102e"/>
     <circle cx="158" cy="193" r="15" fill="#fff"/><circle cx="242" cy="193" r="15" fill="#fff"/><circle cx="165" cy="193" r="8" fill="#26102e"/><circle cx="249" cy="193" r="8" fill="#26102e"/><path d="M168 240q38 18 66-10" fill="none" stroke="#26102e" stroke-width="9" stroke-linecap="round"/>
     <g transform="rotate(-5 200 110)"><path d="M112 116c0-92 34-110 88-94 54-16 88 2 88 94z" fill="#26102e"/><path d="M111 116q0-18 2-32h174q2 14 2 32z" fill="#e3203f"/><rect x="48" y="112" width="304" height="30" rx="15" fill="#26102e"/></g></svg></a>
 </div>
+
+<ol id="rules"></ol>
+<div id="options"></div>
 
 <div id="slots">
   <button class="slot" id="left"><i></i><span></span></button>
@@ -296,11 +318,11 @@ option{color:#26102e;background:#fff}
 </div>
 <div class="extra" id="found" role="group" aria-label="Parole del giro"></div>
 
-<form id="room">
-  <label for="code">Codice uguale per tutti</label><input type="text" id="code" inputmode="numeric" maxlength="4" placeholder="4 cifre a caso" autocomplete="off" enterkeyhint="done">
-  <span id="many-label">Quanti siete?</span><div class="seg" id="many" role="group" aria-labelledby="many-label"></div>
-  <span id="hues-label">Un colore diverso a testa: il tuo?</span><div id="hues" role="group" aria-labelledby="hues-label"></div>
-</form>
+<div id="size"><span id="many-label">Quanti siete?</span><div class="seg" id="many" role="group" aria-labelledby="many-label"></div></div>
+<div id="qr"><svg role="img" aria-label="Quadrato da inquadrare con la fotocamera"><path fill="#26102e"/></svg><b></b></div>
+<div class="links" id="invite"><button id="share">Manda il link</button><button class="plain" id="renew">Nuova partita</button></div>
+<form id="room"><input type="text" id="code" inputmode="numeric" maxlength="4" placeholder="4 cifre" aria-label="Codice della partita" autocomplete="off" enterkeyhint="done"></form>
+<div id="hues" role="group" aria-label="Il tuo colore"></div>
 <ol id="turns" aria-label="Ordine dei turni"></ol>
 <button id="peek"><strong></strong><span></span></button>
 <div id="tally" role="group" aria-label="Punti"></div>
@@ -343,7 +365,7 @@ const ICON = {
 };
 
 let game = null;              // null (the list of games) | contrario | bomba | chisono | impostore
-let view = 'hub';             // hub | home (who plays) | play | score
+let view = 'hub';             // hub | rules (how to play) | pick (which way) | home (who plays) | play | score
 let epoch = 0;                // grows when Al contrario is left: a recording from before is thrown away
 let step = 1, far = 1;        // current step, and the furthest one reached this turn
 let state = 'idle';           // idle | asking | rec | busy
@@ -460,7 +482,77 @@ function goTo(n) {
 }
 function show(v) { view = v; msg = ''; halt(); note(''); undo = null; drawPeople(); render(); arrive(); }
 let since = -1e3;              // when this screen appeared
-function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus({preventScroll: true}); }
+function arrive() { since = performance.now(); scrollTo(0, 0); $('title').focus({preventScroll: true}); remember(); }
+
+/* ---------- where you are: every screen is an entry in the browser history and knows the one it came from,
+   so the arrow and the swipe both go one screen back ---------- */
+let fresh = null;              // while a screen takes the place of the current one: {from}
+let turnKey = Math.random();   // new at every turn of Al contrario, whose old screens cannot be opened again
+const playPlace = () => game === 'contrario' ? {v: 'play', step, key: turnKey} : game === 'chisono' ? {v: 'play', free} : game === 'impostore' ? spyPlace() : {v: 'play'};
+const place = () => !game ? {v: 'hub'} : view === 'play' ? playPlace() : {v: view};
+const same = (a, b) => !!a && !!b && ['v', 'step', 'phase', 'round', 'turn', 'key', 'free'].every(k => a[k] === b[k]);
+const gone = at => at.key !== undefined && at.key !== (game === 'impostore' ? spyKey() : turnKey) || game === 'contrario' && at.step > far;
+function remember() {
+  const at = place(), st = history.state;
+  if (fresh || !st?.at) history.replaceState({at, from: fresh?.from}, '', game ? '#' + game : undefined);
+  else if (!same(st.at, at)) history.pushState({at, from: st.at}, '');
+  if (game) $('back').setAttribute('aria-label', before(history.state?.from).v === 'hub' ? 'Torna ai giochi' : 'Indietro');
+}
+function replacing(fn, from) { fresh = {from}; try { fn(); } finally { fresh = null; } }
+function openAt(at) {
+  const G = GAME[game];
+  if (view === 'play') { if (state !== 'idle') G.leave(); else if (bomb.phase === 'lit') putOut(); else if (guessing()) stopRound(); else if (at.v !== 'play') G.aside(); }
+  if (at.v !== 'play') return show(at.v);
+  if (game === 'contrario') return goTo(at.step);
+  if (game === 'impostore') { view = 'play'; return spyShow(at); }
+  if (game === 'chisono' && free !== at.free) { stopRound(); free = at.free; }
+  G.enter();
+}
+function before(from) {
+  const ok = from && from.v !== 'rules' && !gone(from), first = GAME[game].opens;
+  if (view === 'rules') return from || {v: 'hub'};
+  if (view === 'score') return playPlace();
+  if (view === 'home') return ok ? from : {v: first || 'hub'};
+  if (view === 'pick') return {v: 'hub'};
+  if (game === 'impostore') return spyBefore(ok && from);
+  if (game === 'contrario' && step > 1) return {v: 'play', step: step - 1, key: turnKey};
+  return {v: game === 'chisono' && free ? 'pick' : 'home'};
+}
+function goBack() {
+  if (performance.now() - since < 400) return;   // a double tap goes back once
+  const from = history.state?.from, to = before(from);
+  if (same(from, to)) history.back();
+  else if (to.v === 'hub') location.hash = '';
+  else replacing(() => openAt(to));
+}
+addEventListener('popstate', e => {
+  const st = e.state; if (!game || location.hash.slice(1) !== game || !st?.at) return;   // another game, or the list: route() opens it
+  if (gone(st.at)) return history.back();   // a turn or a game that is over: skip it
+  replacing(() => openAt(st.at), st.from);
+});
+
+function resume() {
+  const steps = {score: -2, play: -1}[history.state?.from?.v]; if (!steps) return GAME[game].enter();
+  if (game === 'chisono') askTilt();   // iPhone allows it only during a tap
+  history.go(steps);
+}
+
+/* ---------- how to play ---------- */
+const RULES = {
+  contrario: [['Registra', 'Uno registra una frase senza farsi sentire.'], ['Imita', 'Gli altri la ascoltano al contrario e provano a rifare quel suono.'], ['Indovina', 'L\'app raddrizza l\'imitazione. Chi capisce la frase prende un punto.']],
+  bomba: [['Di\' una parola', 'Deve contenere la sillaba sulla bomba. Con TRA va bene "strada".'], ['Passa il telefono', 'Tocca il tasto e passalo subito. Le parole già dette non valgono.'], ['Boom!', 'Chi ha il telefono in mano perde una vita. Ne avete tre: vince chi resta.']],
+  chisono: [['Telefono sulla fronte', 'La tua parola la vedono solo gli altri.'], ['Fatti aiutare', 'Con i loro indizi, oppure facendo domande da sì o no.'], ['Indovina', 'Più parole indovini, più punti fai.']],
+  impostore: [['Una parola segreta', 'La vedete tutti, tranne uno: l\'impostore.'], ['Un indizio a testa', 'Una parola sola: fai capire che la sai, senza svelarla. L\'impostore finge.'], ['Si vota', 'Se lo prendete, un punto a testa agli altri. Se scappa, due punti all\'impostore.']]
+};
+const KNOWN = 'al-contrario-regole';
+let known = [], intro = false;   // intro: the rules shown by themselves, the first time a game is opened
+try { const k = JSON.parse(localStorage.getItem(KNOWN)); if (Array.isArray(k)) known = k; } catch {}
+function understood() {
+  if (!known.includes(game)) { known.push(game); try { localStorage.setItem(KNOWN, JSON.stringify(known)); } catch {} }
+  if (!intro) return goBack();
+  intro = false; replacing(openGame, history.state?.from);
+}
+function openGame() { if (game === 'impostore') { view = 'play'; spyShow(spy); } else show(GAME[game].opens || 'home'); }
 
 /* ---------- players and points ---------- */
 const KEY = 'al-contrario';
@@ -626,12 +718,12 @@ const WORDS = {
   Oggetti: `Ombrello|Telecomando|Frigorifero|Lavatrice|Aspirapolvere|Asciugacapelli|Spazzolino|Carta igienica|Specchio|Forbici|Martello|Cacciavite|Scala|Candela|Lampadina|Sveglia|Orologio|Occhiali da sole|Zaino|Valigia|Portafoglio|Chiavi|Cuffie|Caricabatterie|Tastiera|Stampante|Macchina fotografica|Chitarra|Pianoforte|Tamburo|Pallone|Racchetta|Bicicletta|Monopattino|Casco|Skateboard|Aquilone|Dado|Puzzle|Libro|Matita|Gomma da cancellare|Colla|Cuscino|Coperta|Materasso|Divano|Forchetta|Moka|Pentola|Cavatappi|Grattugia|Stuzzicadenti|Rossetto|Ciabatte|Costume da bagno`
 };
 for (const k in WORDS) WORDS[k] = WORDS[k].split('|');
-const ALL = 'Un po\' di tutto', TIMES = [30, 60, 90, 120, 180, 0], COUNT = 3, seen = new Set();
+const ALL = 'Un po\' di tutto', TIMES = [30, 60, 90, 120, 180], COUNT = 3, seen = new Set();
 let round = {phase: 'ready'}, cat = ALL, tilt = false, level = false, askedTilt = false;   // phase: ready | count | guess | result
 let secs = 60;                // seconds in a round, one of TIMES
-let free = false;             // secs is 0, no clock: everyone has a phone on the forehead and asks yes-or-no questions
+let free = false;             // no clock: everyone has a phone on the forehead and asks yes-or-no questions
 const PACEKEY = KEY + '-tempo';
-function setPace(x) { secs = TIMES.includes(x) ? x : 60; free = !secs; }
+function setPace(x) { secs = TIMES.includes(x) ? x : 60; }
 try { setPace(Number(localStorage.getItem(PACEKEY) ?? 60)); } catch {}
 const guessing = () => round.phase === 'count' || round.phase === 'guess';
 const right = () => round.list.filter(x => x.ok).length;
@@ -737,10 +829,10 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 6L20 
 function drawRound(on) {
   const ph = round.phase, live = on && guessing(), text = ph === 'count' ? String(round.n) : round.flash ? (round.flash === 'yes' ? 'Giusta!' : 'Passo') : round.word;
   document.documentElement.dataset.flash = on && round.flash || '';
-  $('face').toggleAttribute('hidden', game !== 'chisono' || view === 'score' || on && ph !== 'ready' && !(free && ph === 'result'));
+  $('face').toggleAttribute('hidden', game !== 'chisono' || view === 'score' || view === 'rules' || on && ph !== 'ready' && !(free && ph === 'result'));
   $('word').hidden = !live; $('calls').hidden = !on || ph !== 'guess'; $('no').hidden = free; $('yes').textContent = free ? 'Indovinata' : 'Giusta';
   if (live && ($('word').textContent !== text || !$('word').style.fontSize)) { $('word').firstElementChild.textContent = text; fit(); }
-  $('xw').hidden = !on || ph !== 'ready'; $('tips').hidden = !tilt || free; $('tap-tip').hidden = tilt && !free;
+  $('xw').hidden = !on || ph !== 'ready'; $('pace').hidden = free; $('tips').hidden = !tilt || free; $('tap-tip').hidden = tilt && !free;
   $('tap-tip').textContent = free ? 'Quando indovini la tua parola, tocca "Indovinata".' : 'Chi ti dà gli indizi tocca "Giusta" o "Passo" sullo schermo.';
   $('found').hidden = !on || ph !== 'result' || free;
   if (on && ph === 'result' && !free) keepFocus(() => $('found').replaceChildren(...round.list.map((x, i) => {
@@ -756,9 +848,13 @@ const SIGNS = ['⭐ Stella', '🌙 Luna', '☀️ Sole', '⚡ Fulmine', '❄️ 
 const SPYKEY = KEY + '-impostore';
 const theHue = i => (HUES[i][0] === 'Arancione' ? 'l\'' : 'il ') + HUES[i][0], toHue = i => (HUES[i][0] === 'Arancione' ? 'all\'' : 'al ') + HUES[i][0];
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5 - .25);   // changes at 6 in the morning: nobody is playing
-const PHASES = ['peek', 'talk', 'vote', 'reveal'], SPYSTEPS = ['Carta', 'Indizi', 'Voto', 'Svela'], CLUES = 2;
-// phase: setup or one of PHASES; turn: how many clues were given; res: per round, who was accused (-1: a draw); last: where to go back to after the setup
-let spy = {phase: 'setup', round: 1, turn: 0, res: {}}, form = {code: '', n: 3, me: -1};
+const PHASES = ['peek', 'talk', 'vote', 'reveal'],   // before them: choose | host | guest | hue, and invite during a game
+  SPYSTEPS = ['Carta', 'Indizi', 'Voto', 'Svela'], CLUES = 2;
+// phase: one of PHASES, or a screen before the game; turn: how many clues were given; res: per round, who was accused (-1: a draw); last: where to go back to after the setup
+let spy = {phase: 'choose', round: 1, turn: 0, res: {}}, form = '', hosted = '';   // form: code of the game being entered; hosted: of the one being made
+const inGame = () => PHASES.includes(spy.phase), hasGame = () => !!spy.code && spy.day === today();
+// The first digit of a code is how many play, so nobody has to say it on every phone
+const goodCode = c => /^[3-8]\d{3}$/.test(c), size = () => hasGame() && spy.code === form ? spy.n : +form[0];
 function dice(text) {   // the same numbers for the same text, on every phone
   let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   return n => { h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, h | 1); t = t + Math.imul(t ^ t >>> 7, t | 61) ^ t; return ((t ^ t >>> 14) >>> 0) % n; };
@@ -772,12 +868,12 @@ function deal(k = spy.round) {
 }
 try {
   const o = JSON.parse(localStorage.getItem(SPYKEY));
-  if (/^\d{4}$/.test(o.code) && o.n >= 3 && o.n <= HUES.length && o.me >= 0 && o.me < o.n && o.round >= 1 && o.res && ['setup', ...PHASES].includes(o.phase)) {
-    form = {code: o.code, n: o.n, me: o.me};
+  if (/^\d{4}$/.test(o.code) && o.n >= 3 && o.n <= HUES.length && o.me >= 0 && o.me < o.n && o.round >= 1 && o.res) {
     if (o.day === today()) {
       spy = {...o, up: false, turn: o.turn >= 0 && o.turn < o.n * CLUES ? o.turn : 0};
       for (const k in o.res) if (typeof o.res[k] === 'boolean') spy.res[k] = o.res[k] ? deal(+k).bad : -1;   // the first version only kept caught or not
       if (spy.phase === 'reveal' && !voted()) spy.phase = 'vote';
+      form = spy.code; if (!inGame()) { spy.phase = 'choose'; spy.last = PHASES.includes(spy.last) ? spy.last : 'peek'; }
     }
   }
 } catch {}
@@ -788,52 +884,107 @@ function points() {   // caught: one each to the others; got away: two to the im
   for (const k in spy.res) { const {bad} = deal(+k), caught = spy.res[k] === bad; p.forEach((_, i) => p[i] += caught ? +(i !== bad) : i === bad ? 2 : 0); }
   return p;
 }
-/* Every screen is a place in the browser history, so swiping back goes one screen back like the arrow */
-const here = () => ({phase: spy.phase, round: spy.round, turn: spy.turn});
-const alike = (a, b) => !!a && a.phase === b.phase && (a.phase === 'setup' || a.round === b.round && (a.phase !== 'talk' || a.turn === b.turn));
-function spyShow(to) {
-  if (to.phase === 'setup') { if (spy.phase !== 'setup') spy.last = spy.phase; spy.phase = 'setup'; }
-  else {
-    if (to.round !== spy.round) { spy.turn = 0; spy.seen = voted(to.round); }
-    Object.assign(spy, to);
-  }
+const spyPlace = () => inGame() ? {v: 'play', phase: spy.phase, round: spy.round, turn: spy.phase === 'talk' ? spy.turn : 0, key: spyKey()} : {v: 'play', phase: spy.phase};
+function spyShow({phase, round, turn}) {
+  if (PHASES.includes(phase)) {
+    if (round !== spy.round) { spy.turn = 0; spy.seen = voted(round); }
+    if (phase === 'talk' && turn !== undefined) spy.turn = turn;
+    spy.phase = phase; spy.round = round; form = spy.code;
+  } else { if (inGame()) spy.last = spy.phase; spy.phase = phase; }
   spy.up = false; msg = ''; keepSpy(); render(); arrive();
 }
-function spyTo(phase, round = spy.round, turn) {
-  const from = here(); spyShow({phase, round, ...(turn === undefined ? {} : {turn})});
-  history.pushState({spy: here(), key: spyKey(), from}, '');
+const spyTo = (phase, round = spy.round, turn) => spyShow({phase, round, turn});
+function spyBefore(from) {
+  const {phase, round, turn} = spy, at = (phase, round = spy.round, turn = 0) => ({v: 'play', phase, round, turn, key: spyKey()}), out = phase => ({v: 'play', phase});
+  if (phase === 'talk') return turn ? at('talk', round, turn - 1) : at('peek');
+  if (phase === 'vote') return at('talk', round, turn);
+  if (phase === 'reveal') return at('vote');
+  if (phase === 'peek') return round > 1 ? at(voted(round - 1) ? 'reveal' : 'peek', round - 1) : out('hue');
+  if (phase === 'choose') return {v: 'hub'};
+  if (phase === 'invite') return from || at(spy.last, round, spy.last === 'talk' ? turn : 0);
+  return phase === 'hue' && from && ['host', 'guest'].includes(from.phase) ? from : out('choose');
 }
-function spyOpen(st) {   // opened, reloaded, or reached with the browser's back and forward
-  if (st?.spy) spyShow(st.key === spyKey() ? st.spy : {phase: 'setup'});
-  else history.replaceState({spy: here(), key: spyKey()}, '');
+function host() {
+  if (!hosted || hosted === spy.code) hosted = 3 + String(Math.random() * 1000 | 0).padStart(3, '0');   // kept if you come back here: somebody may have it already
+  form = hosted; spyTo('host');
 }
-function before() {
-  const {phase, round, turn} = spy;
-  if (phase === 'talk') return turn ? {phase, round, turn: turn - 1} : {phase: 'peek', round};
-  if (phase === 'vote') return {phase: 'talk', round, turn};
-  if (phase === 'reveal') return {phase: 'vote', round};
-  return round > 1 ? {phase: voted(round - 1) ? 'reveal' : 'peek', round: round - 1} : {phase: 'setup'};
+function guest() {   // from the field
+  form = $('code').value; if (goodCode(form)) return spyTo('hue');
+  msg = form.length < 4 ? 'Il codice ha 4 cifre.' : 'Questo codice non esiste: ricontrollalo.'; render();
 }
-function spyBack() {
-  if (performance.now() - since < 400) return;
-  const st = history.state;
-  if (spy.phase === 'setup') { if (st?.from && st.key === spyKey()) history.back(); else location.hash = ''; return; }
-  const to = before();
-  if (alike(st?.from, to)) return history.back();
-  spyShow(to); history.replaceState({spy: here(), key: spyKey()}, '');
+function invited(code) {   // from the link or the camera
+  if (hasGame() && spy.code === code) { if (!inGame()) spy.phase = spy.last || 'peek'; return; }
+  if (inGame()) spy.last = spy.phase;
+  form = code; spy.phase = goodCode(code) ? 'hue' : 'guest';
 }
-const sameGame = () => spy.day === today() && spy.code === form.code && spy.n === form.n;
-function join() {
-  msg = !/^\d{4}$/.test(form.code) ? 'Scrivi le 4 cifre che avete scelto insieme.' : form.me < 0 ? 'Scegli il tuo colore.' : '';
-  if (msg) return render();
-  const same = sameGame();   // back in the same game: round, turn and points stay
-  spy = {...(same ? spy : {round: 1, turn: 0, res: {}}), ...form, day: today(), phase: 'setup'};
-  spyTo(same && spy.last || 'peek');
+function join(me) {
+  const again = hasGame() && spy.code === form;   // back in the same game: round, turn and points stay
+  spy = {...(again ? spy : {round: 1, turn: 0, res: {}}), code: form, n: size(), me, day: today(), phase: 'hue'};
+  spyTo(again && spy.last || 'peek');
+}
+const inviteLink = () => location.origin + location.pathname + '#impostore-' + form;
+async function share() {
+  const url = inviteLink();
+  try {
+    if (navigator.share) return await navigator.share({title: 'L\'impostore', text: 'Entra nella partita ' + form, url});
+    await navigator.clipboard.writeText(url); msg = 'Link copiato: incollalo in chat.';
+  } catch (e) { if (e?.name === 'AbortError') return; msg = 'Non riesco a mandarlo. Dettate il codice.'; }
+  render();
+}
+// A QR code: bytes, level L, versions 1 to 5 (one block of data, up to 106 letters). Returns the rows of dark squares
+function qr(text) {
+  const bytes = [...new TextEncoder().encode(text)], CAP = [19, 34, 55, 80, 108], v = CAP.findIndex(c => bytes.length + 2 <= c); if (v < 0) return null;
+  const cap = CAP[v], ec = [7, 10, 15, 20, 26][v], N = 21 + 4 * v, bits = [], put = (x, n) => { while (n--) bits.push(x >> n & 1); };
+  put(4, 4); put(bytes.length, 8); bytes.forEach(x => put(x, 8)); put(0, 4);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  for (let p = 236; data.length < cap; p ^= 253) data.push(p);
+  // Reed-Solomon
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => a && b ? exp[(log[a] + log[b]) % 255] : 0;
+  let gen = [1]; for (let i = 0; i < ec; i++) gen = [...gen, 0].map((c, k) => c ^ (k ? mul(gen[k - 1], exp[i]) : 0));
+  const rest = [...data, ...Array(ec).fill(0)]; for (let i = 0; i < cap; i++) { const f = rest[i]; gen.forEach((g, k) => rest[i + k] ^= mul(g, f)); }
+  const stream = [...data, ...rest.slice(cap)].flatMap(x => Array.from({length: 8}, (_, i) => x >> 7 - i & 1));
+  // the fixed marks, then the data in a zigzag from the bottom right
+  const base = Array.from({length: N}, () => Array(N).fill(null)), set = (y, x, d) => { if (y >= 0 && x >= 0 && y < N && x < N) base[y][x] = +d; };
+  for (const [cy, cx] of [[3, 3], [3, N - 4], [N - 4, 3]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const m = Math.max(Math.abs(y), Math.abs(x)); set(cy + y, cx + x, m !== 2 && m !== 4); }
+  if (v) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(N - 7 + y, N - 7 + x, Math.max(Math.abs(y), Math.abs(x)) !== 1);
+  for (let i = 8; i < N - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const format = (g, mask) => {
+    const d = 8 | mask; let c = d << 10; for (let i = 14; i > 9; i--) if (c >> i & 1) c ^= 1335 << i - 10;
+    const f = (d << 10 | c) ^ 21522, bit = i => f >> i & 1;
+    for (let i = 0; i < 15; i++) {
+      if (i < 6) g[i][8] = bit(i); else if (i < 8) g[i + 1][8] = bit(i); else if (i === 8) g[8][7] = bit(i); else g[8][14 - i] = bit(i);
+      if (i < 8) g[8][N - 1 - i] = bit(i); else g[N - 15 + i][8] = bit(i);
+    }
+    g[N - 8][8] = 1;
+  };
+  format(base, 0);
+  const MASK = [(y, x) => (y + x) % 2, y => y % 2, (y, x) => x % 3, (y, x) => (y + x) % 3, (y, x) => ((y >> 1) + (x / 3 | 0)) % 2, (y, x) => y * x % 2 + y * x % 3, (y, x) => (y * x % 2 + y * x % 3) % 2, (y, x) => ((y + x) % 2 + y * x % 3) % 2];
+  let best = null, low = Infinity;
+  MASK.forEach((off, mask) => {
+    const g = base.map(l => [...l]); let k = 0;
+    for (let col = N - 1, up = true; col > 0; col -= 2, up = !up) { if (col === 6) col--; for (let i = 0; i < N; i++) for (const x of [col, col - 1]) { const y = up ? N - 1 - i : i; if (base[y][x] === null) g[y][x] = (stream[k++] || 0) ^ !off(y, x); } }
+    format(g, mask);
+    // the plainest pattern reads best: long runs, full squares and too much of one colour cost
+    let cost = Math.abs(g.flat().reduce((a, x) => a + x) / N / N - .5) * 200;
+    for (let y = 0; y < N; y++) for (const at of [x => g[y][x], x => g[x][y]]) for (let x = 1, run = 1; x <= N; x++) { if (x < N && at(x) === at(x - 1)) run++; else { if (run > 4) cost += run - 2; run = 1; } }
+    for (let y = 1; y < N; y++) for (let x = 1; x < N; x++) if (g[y][x] === g[y - 1][x] && g[y][x] === g[y][x - 1] && g[y][x] === g[y - 1][x - 1]) cost += 3;
+    if (cost < low) { low = cost; best = g; }
+  });
+  return best;
 }
 function flip() { if (spy.phase === 'reveal') return; spy.up = !spy.up; if (spy.up) spy.seen = true; since = performance.now(); keepSpy(); render(); }
 const speaker = (d = deal()) => (d.first + spy.turn) % spy.n;
 function sceneSpy() {
-  if (spy.phase === 'setup') return {title: 'Chi non sa la parola?', say: 'Ognuno apre il gioco sul suo telefono. Scrivete tutti lo stesso codice.', next: [sameGame() ? 'Torna al gioco' : 'Entra', join, true]};
+  if (spy.phase === 'choose') return {
+    title: 'Chi crea la partita?', say: 'Basta uno di voi. Gli altri entrano con la fotocamera o con il codice.',
+    options: [['Crea la partita', 'Fai vedere il tuo telefono e gli altri entrano.', host], ['Ho un codice', 'Lo trovi sul telefono di chi ha creato la partita.', () => { spyTo('guest'); $('code').value = ''; $('code').focus(); }]],
+    next: hasGame() && ['Torna alla partita ' + spy.code, () => spyTo(spy.last || 'peek'), true]};
+  if (spy.phase === 'host' || spy.phase === 'invite') return {
+    title: 'Fai entrare gli altri', say: spy.phase === 'invite' && spy.round > 1 ? 'Siete al giro ' + spy.round + ': chi entra adesso tocca › fino a quel giro.' : 'Inquadrano il quadrato con la fotocamera. Oppure aprono il gioco e scrivono il codice.',
+    next: spy.phase === 'host' ? ['Siamo tutti dentro', () => spyTo('hue'), true] : ['Torna al gioco', goBack, true]};
+  if (spy.phase === 'guest') return {title: 'Scrivi il codice', say: 'È sotto il quadrato, sul telefono di chi ha creato la partita.', next: ['Avanti', guest, true]};
+  if (spy.phase === 'hue') return {title: 'Scegli il tuo colore', say: 'Partita ' + form + ', siete in ' + size() + '. Uno diverso a testa: ditelo ad alta voce.'};
   const d = deal();
   if (spy.phase === 'peek') return {
     title: HUES[spy.me][0] + ', guarda la tua carta', say: 'Avete tutti la stessa parola, tranne uno.',
@@ -854,17 +1005,22 @@ function sceneSpy() {
 }
 const dot = i => { const e = el('i', {className: 'dot'}); e.style.background = HUES[i][1]; return e; };
 function drawSpy(on) {
-  const ph = spy.phase, setup = on && ph === 'setup', has = (...a) => on && a.includes(ph);
-  $('spy').toggleAttribute('hidden', !has('setup', 'vote')); $('room').hidden = !setup; $('peek').hidden = !has('peek', 'talk', 'reveal');
-  $('lap').hidden = !has('peek'); $('turns').hidden = !has('talk'); $('accuse').hidden = !has('vote'); $('tally').hidden = !has('reveal');
-  if (setup) {
-    if ($('code').value !== form.code) $('code').value = form.code;
-    $('many-' + form.n).checked = true; $('hues').style.setProperty('--cols', form.n > 4 ? 4 : form.n);
-    keepFocus(() => $('hues').replaceChildren(...HUES.slice(0, form.n).map(([n], i) => {
-      const b = el('button', {type: 'button', id: 'hue-' + i, onclick: () => { form.me = i; msg = ''; render(); }}, dot(i), n); b.setAttribute('aria-pressed', form.me === i); return b;
+  const ph = spy.phase, has = (...a) => on && a.includes(ph);
+  $('spy').toggleAttribute('hidden', !has('choose', 'hue', 'vote')); $('room').hidden = !has('guest'); $('hues').hidden = !has('hue');
+  $('size').hidden = !has('host'); $('qr').hidden = $('invite').hidden = !has('host', 'invite'); $('renew').hidden = !has('invite');
+  $('peek').hidden = !has('peek', 'talk', 'reveal'); $('lap').hidden = !has('peek'); $('turns').hidden = !has('talk'); $('accuse').hidden = !has('vote'); $('tally').hidden = !has('reveal');
+  if (has('host', 'invite')) {
+    $('many-' + form[0]).checked = true;
+    const g = qr(inviteLink()), svg = $('qr').firstElementChild; $('qr').lastElementChild.textContent = form; svg.toggleAttribute('hidden', !g);
+    if (g) { svg.setAttribute('viewBox', `-2 -2 ${g.length + 4} ${g.length + 4}`); svg.firstElementChild.setAttribute('d', g.flatMap((l, y) => l.map((d, x) => d ? `M${x} ${y}h1v1h-1z` : '')).join('')); }
+  }
+  if (has('hue')) {
+    $('hues').style.setProperty('--cols', size() > 4 ? 4 : size() === 4 ? 2 : 3);
+    keepFocus(() => $('hues').replaceChildren(...HUES.slice(0, size()).map(([n], i) => {
+      const b = el('button', {id: 'hue-' + i, onclick: () => { if (performance.now() - since > 400) join(i); }}, dot(i), n); b.setAttribute('aria-pressed', hasGame() && spy.code === form && spy.me === i); return b;
     })));
   }
-  if (!on || setup) return;
+  if (!on || !inGame()) return;
   const d = deal(), end = ph === 'reveal', talk = ph === 'talk', up = spy.up || end, text = !up ? talk ? 'La tua carta' : '?' : !end && d.bad === spy.me ? 'Sei l\'impostore' : d.word;
   // the back, the word and the impostor card look alike from afar
   const [big, small] = $('peek').children; big.textContent = text; small.textContent = end ? 'La parola era questa' : up ? 'Categoria: ' + d.kind + '. Tocca per nascondere.' : talk ? 'Tocca per rivederla' : 'Tocca per girare la carta';
@@ -907,25 +1063,36 @@ const GAME = {
     leave() { if (bomb.phase === 'boom') onward(); bomb.phase === 'end' ? newMatch() : putOut(); }, aside() { if (bomb.phase === 'boom') onward(); }
   },
   chisono: {
-    name: 'Chi sono?', colors: ['#5cc8ff', '#1f0a27'], val: 'c', max: 1e6, one: 'un punto', side: 'Punti', alone: 'Gioca senza punti', cleared: 'Punti azzerati.', clear: 'Azzera i punti',
+    name: 'Chi sono?', colors: ['#5cc8ff', '#1f0a27'], val: 'c', max: 1e6, one: 'un punto', side: 'Punti', alone: 'Gioca senza punti', cleared: 'Punti azzerati.', clear: 'Azzera i punti', opens: 'pick',
+    pick: () => ({title: 'Come giocate?', say: '', options: [
+      ['Un telefono solo', 'A turno: uno indovina più parole che può, gli altri danno indizi. A tempo e con i punti.', () => { free = false; show('home'); }],
+      ['Un telefono a testa', 'Tutti insieme, senza tempo: a turno fate domande da sì o no.', () => { free = true; GAME.chisono.enter(); }]]}),
     scored: x => x.c, zero: x => x.c = 0, running: () => false, scene: () => sceneChiSono(),
-    enter() { askTilt(); view = 'play'; msg = ''; render(); arrive(); },
+    enter() { if (!free) askTilt(); view = 'play'; msg = ''; render(); arrive(); },
     leave: () => closeRound(), aside: () => closeRound()
   },
   impostore: {   // no names here: every phone has one player, known by colour
-    name: 'L\'impostore', colors: ['#ff8fc0', '#1f0a27'], val: 's', max: 1e6, side: 'Codice', opens: 'play',
+    name: 'L\'impostore', colors: ['#ff8fc0', '#1f0a27'], val: 's', max: 1e6, side: 'Codice',
     scored: () => false, zero() {}, running: () => false, scene: () => sceneSpy(), enter() {}, leave() { spy.up = false; }, aside() {}
   }
 };
 // The address says which game is open (#bomba), so a link can point at one and the back gesture works
+let ran = false;
 function route() {
-  const to = location.hash.slice(1);
+  const [to, code] = location.hash.slice(1).split(/-(?=\d{4}$)/), was = game, st = history.state;
   if (game && game !== to) GAME[game].leave();
+  view = 'hub';
   game = Object.hasOwn(GAME, to) ? to : null;
   document.documentElement.dataset.game = game || 'hub';
   document.querySelectorAll('[name=theme-color]').forEach((m, i) => m.content = game ? GAME[game].colors[i] : '#26102e');
-  show(game ? GAME[game].opens || 'home' : 'hub');
-  if (game === 'impostore') spyOpen(history.state);
+  if (game === 'impostore' && code) invited(code);
+  replacing(() => {
+    if (!game) show('hub');
+    else if (ran && st?.at && st.at.v !== 'rules' && !gone(st.at)) openAt(st.at);
+    else if (known.includes(game)) openGame();
+    else { intro = true; show('rules'); }
+  }, st?.at ? (ran || game === 'impostore' ? st.from : undefined) : ran && !was ? {v: 'hub'} : undefined);   // after a reload only L'impostore reopens where it was, so the others forget where they came from
+  ran = true;
 }
 
 /* ---------- drawing ---------- */
@@ -970,8 +1137,10 @@ function scene() {
   const G = GAME[game];
   if (view === 'home') return {
     title: 'Chi gioca?', say: many() ? '' : sc.p.length ? 'Aggiungi almeno un altro nome.' : 'Aggiungi i nomi nell\'ordine in cui vi passate il telefono.',
-    next: [G.running() ? 'Torna al gioco' : scored() ? 'Continua la partita' : sc.p.length ? 'Inizia' : G.alone, () => addName() && G.enter(), true]};
-  if (view === 'score') return {title: G.side, say: '', next: ['Torna al gioco', G.enter, true]};
+    next: [G.running() ? 'Torna al gioco' : scored() ? 'Continua la partita' : sc.p.length ? 'Inizia' : G.alone, () => addName() && resume(), true]};
+  if (view === 'score') return {title: G.side, say: '', next: ['Torna al gioco', goBack, true]};
+  if (view === 'rules') return {title: 'Come si gioca', say: '', next: ['Ho capito', understood, true]};
+  if (view === 'pick') return G.pick();
   return G.scene();
 }
 function sceneContrario() {
@@ -982,12 +1151,12 @@ function sceneContrario() {
     go: [phrase ? 'Rifai' : 'Registra', 'rec', () => record('phrase')], next: phrase && ['Avanti', () => goTo(2), true]};
   if (step === 2) return {
     title: who ? 'Cosa ha detto ' + who + '?' : 'Che frase è?', say: 'Passa il telefono agli altri.',
-    go: ['Ascolta al contrario', 'rev', () => { heard = true; rev(); }, 'rev'], right: ['Manda', 'send', send],
+    go: ['Ascolta al contrario', 'rev', () => { heard = true; rev(); }, 'rev'], right: ['Manda in chat', 'send', send],
     next: ['Avanti: imitate il suono', () => goTo(3), heard]};
   if (step === 3) return {
-    title: 'Imitate il suono', say: t ? 'Ora ascoltate il tentativo: l\'app lo ha raddrizzato.' : 'Riascoltate, poi registrate la vostra imitazione. L\'app la raddrizza.',
+    title: 'Imitate il suono', say: t ? 'Ora ascoltate la vostra: l\'app l\'ha raddrizzata.' : 'Riascoltate, poi registrate la vostra imitazione. L\'app la raddrizza.',
     left: ['Riascolta', 'rev', rev, 'rev'], go: [t ? 'Riprova' : 'Registra', 'rec', () => record('try')],
-    right: ['Tentativo', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1), !!t],
+    right: ['La vostra', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1), !!t],
     next: [t ? 'Avanti: la risposta' : 'Salta: vai alla risposta', () => goTo(4), !!t]};
   if (!revealed) return {
     title: 'Avete indovinato?', say: 'Dite ad alta voce la vostra risposta, poi svelate la frase.',
@@ -995,8 +1164,8 @@ function sceneContrario() {
   return {
     title: who ? 'Chi ha indovinato?' : 'Ecco la frase', say: who ? 'Tocca chi ha indovinato: vale un punto.' : 'Chi ha indovinato registra la prossima.',
     left: ['Al contrario', 'rev', rev, 'rev'], go: ['Riascolta', 'fwd', () => play(phrase, 'fwd', 'orig'), 'orig'],
-    right: t && ['Tentativo', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1)],
-    next: [who ? 'Prossimo turno: ' + after().n : 'Nuovo turno', () => { clearTurn(); change(() => { if (sc.p.length) sc.turn = after().id; }); goTo(1); }, true]};
+    right: t && ['La vostra', 'fwd', () => play(t, 'rev', 'try' + (tries.length - 1)), 'try' + (tries.length - 1)],
+    next: [who ? 'Prossimo turno: ' + after().n : 'Nuovo turno', () => { clearTurn(); turnKey++; change(() => { if (sc.p.length) sc.turn = after().id; }); goTo(1); }, true]};
 }
 let acts = {};
 function slot(id, s) {
@@ -1012,21 +1181,25 @@ function slot(id, s) {
 }
 function render() {
   const s = scene(), G = GAME[game], playing = view === 'play', tape = game === 'contrario', turn = playing && tape, onBomb = playing && game === 'bomba', onWho = playing && game === 'chisono', onSpy = playing && game === 'impostore', live = onBomb && bomb.phase === 'lit' || onWho && guessing();
-  const quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
+  const bare = view === 'score' || view === 'rules', quiet = state === 'idle', at = n => turn && step === n && state !== 'rec';
   $('app').className = [view, state === 'rec' && 'recording', now?.dir === 'rev' && 'back', onBomb && bomb.phase, onWho && round.phase, onSpy && 'spy-' + spy.phase].filter(Boolean).join(' ');
-  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet; $('back').setAttribute('aria-label', onSpy && spy.phase !== 'setup' ? 'Indietro' : 'Torna ai giochi');
+  $('logo').textContent = G ? G.name : 'Giochini'; $('hub').hidden = !!game; $('back').hidden = !game || live; $('back').disabled = !quiet; $('help').hidden = !game || live || view === 'rules'; $('help').disabled = !quiet;
   $('title').textContent = s.title;
   $('say').textContent = msg || (state === 'asking' ? 'Consenti l\'uso del microfono.' : state === 'busy' ? 'Un attimo, giro il nastro.' : state === 'rec' ? 'Sto registrando. Tocca Ferma quando avete finito.'.replace('avete', step === 1 ? 'hai' : 'avete') : s.say);
   $('say').hidden = !$('say').textContent;
-  $('side').hidden = !playing || onSpy && spy.phase === 'setup'; $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : onSpy || many() ? G?.side : 'Giocatori';
-  const track = turn ? [STEPS, step, i => i <= far] : onSpy && spy.phase !== 'setup' ? spyTrack() : null;
+  $('side').hidden = !playing || onSpy && !inGame() || onWho && free && !live; $('side').disabled = !quiet; $('side').textContent = live ? 'Interrompi' : onSpy || many() ? G?.side : 'Giocatori';
+  const track = turn ? [STEPS, step, i => i <= far] : onSpy && inGame() ? spyTrack() : null;
   $('steps').hidden = !track;
   if (track) [...$('steps').children].forEach((b, i) => {
     b.textContent = track[0][i]; b.disabled = !quiet || !track[2](i + 1); b.className = i + 1 < track[1] ? 'done' : '';
     i + 1 === track[1] ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
   });
-  $('tape').toggleAttribute('hidden', !tape || view === 'score');
-  $('bomb').toggleAttribute('hidden', game !== 'bomba' || view === 'score'); drawBomb(onBomb); drawRound(onWho); drawSpy(onSpy);
+  $('tape').toggleAttribute('hidden', !tape || bare);
+  $('bomb').toggleAttribute('hidden', game !== 'bomba' || bare); drawBomb(onBomb); drawRound(onWho); drawSpy(onSpy);
+  $('rules').hidden = view !== 'rules';
+  if (view === 'rules') $('rules').replaceChildren(...RULES[game].map(([t, d], i) => el('li', {}, el('b', {textContent: i + 1}), el('strong', {textContent: t}), el('span', {textContent: d}))));
+  $('options').hidden = !s.options;
+  keepFocus(() => $('options').replaceChildren(...(s.options || []).map(([t, d, f], i) => el('button', {id: 'option-' + i, onclick: () => { if (performance.now() - since > 400) f(); }}, el('strong', {textContent: t}), d))));
   $('slots').hidden = !playing || !s.go; if (playing) for (const id of ['left', 'go', 'right']) slot(id, s[id]);
 
   $('x1').hidden = !at(1);
@@ -1043,7 +1216,7 @@ function render() {
     b.setAttribute('aria-pressed', on); return b;
   })));
 
-  $('people').hidden = playing || !game; $('add').hidden = view !== 'home';
+  $('people').hidden = view !== 'home' && view !== 'score'; $('add').hidden = view !== 'home';
   $('undo').hidden = !undo; $('undo').textContent = undo ? undo.label + ' Annulla' : '';
   $('names').hidden = view !== 'score'; $('zero').hidden = !scored(); $('zero').textContent = G?.clear;
   const n = s.next, f = n && state !== 'rec';
@@ -1054,27 +1227,28 @@ function render() {
 }
 
 /* ---------- controls ---------- */
-$('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), textContent: t, onclick: () => game === 'impostore' ? alike({...here(), phase: PHASES[i]}, here()) || spyTo(PHASES[i]) : goTo(i + 1)})));
+$('steps').append(...STEPS.map((t, i) => el('button', {id: 'step-' + (i + 1), textContent: t, onclick: () => game === 'impostore' ? spy.phase === PHASES[i] || spyTo(PHASES[i]) : goTo(i + 1)})));
 for (const id of ['left', 'go', 'right']) $(id).onclick = () => acts[id]?.();
 // The button stays in the same place on every screen, so a double tap would skip a step
 $('next').onclick = () => { if (performance.now() - since > 400) acts.next?.(); };
 $('side').onclick = () => {
   if (bomb.phase === 'lit') { putOut(); render(); return arrive(); }
   if (guessing()) { stopRound(); render(); return arrive(); }
-  if (game === 'impostore') return spyTo('setup');
+  if (game === 'impostore') return spyTo(goodCode(spy.code) && +spy.code[0] === spy.n ? 'invite' : 'choose');
   GAME[game].aside(); show(many() ? 'score' : 'home');
 };
-$('back').onclick = () => { if (game === 'impostore') spyBack(); else location.hash = ''; };
-addEventListener('popstate', e => { if (game === 'impostore' && location.hash === '#impostore') spyOpen(e.state); });
+$('back').onclick = goBack;
+$('help').onclick = () => { intro = false; show('rules'); };
 addEventListener('hashchange', route);
 $('names').onclick = () => show('home');
 $('yes').onclick = () => mark(true); $('no').onclick = () => mark(false);
 $('cat').append(...[ALL, ...Object.keys(WORDS)].map(c => el('option', {textContent: c, value: c}))); $('cat').onchange = e => { cat = e.target.value; };
-$('pace').append(...TIMES.map(x => el('option', {value: x, textContent: x ? x + ' secondi' : 'Senza tempo'}))); $('pace').value = secs;
+$('pace').append(...TIMES.map(x => el('option', {value: x, textContent: x + ' secondi'}))); $('pace').value = secs;
 $('pace').onchange = e => { setPace(+e.target.value); try { localStorage.setItem(PACEKEY, secs); } catch {} msg = ''; render(); };
-$('many').append(...Array.from({length: HUES.length - 2}, (_, i) => el('label', {}, el('input', {type: 'radio', name: 'many', id: 'many-' + (i + 3), onchange: () => { form.n = i + 3; if (form.me >= form.n) form.me = -1; msg = ''; render(); }}), String(i + 3))));
-$('code').oninput = e => { form.code = e.target.value = e.target.value.replace(/\D/g, ''); msg = ''; if (form.code.length === 4) e.target.blur(); render(); };
-$('room').onsubmit = e => { e.preventDefault(); $('code').blur(); };
+$('many').append(...Array.from({length: HUES.length - 2}, (_, i) => el('label', {}, el('input', {type: 'radio', name: 'many', id: 'many-' + (i + 3), onchange: () => { form = hosted = i + 3 + hosted.slice(1); render(); }}), String(i + 3))));
+$('code').oninput = e => { e.target.value = e.target.value.replace(/\D/g, ''); msg = ''; if (e.target.value.length === 4) guest(); else render(); };
+$('room').onsubmit = e => { e.preventDefault(); guest(); };
+$('share').onclick = share; $('renew').onclick = () => spyTo('choose');
 $('peek').onclick = flip;
 $('lap-prev').onclick = () => spyTo('peek', spy.round - 1); $('lap-next').onclick = () => spyTo('peek', spy.round + 1);
 $('idea').onclick = () => { let n; do n = Math.random() * IDEAS.length | 0; while (n === idea); idea = n; msg = ''; render(); };
